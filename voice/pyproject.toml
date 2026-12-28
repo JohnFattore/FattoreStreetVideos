@@ -1,0 +1,18 @@
+[project]
+name = "fattore-voice"
+version = "0.1.0"
+description = "Kokoro text-to-speech for Fattore Street videos: one WAV per script segment"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "kokoro>=0.9.4",
+    "soundfile>=0.12",
+    "numpy",
+    # Kokoro 0.9.4's English pipeline (via spacy-curated-transformers) still uses torch.jit.script,
+    # which newer torch releases removed.
+    "torch>=2.6,<2.9",
+    # misaki asks spaCy to download this model at runtime with pip, which a uv venv doesn't have.
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+]
+
+[tool.uv]
+package = false

@@ -51,8 +51,11 @@ target_seconds: 60
 **Say:** ...
 ```
 
-- **Screen** is what's written on the slide, in written form ("SQS"). Short. Use `|` between
-  parts.
+- **Screen** is what's written on the slide, in written form ("SQS"). Short. Parts are split by
+  scene type:
+  - `hook-title`: `Title | Subtitle`
+  - `side-by-side`: `Left heading: point; point | Right heading: point; point`
+  - `recap`: `Point | Point | Point`
 - **Say** is exactly what the voice reads, written for the ear: acronyms spelled the way they're
   spoken ("S Q S"), numbers as words where it helps, no symbols, no parentheses.
 - Scene types available now: `hook-title`, `side-by-side`, `recap`. `diagram` is planned and not
