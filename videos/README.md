@@ -54,7 +54,8 @@ target_seconds: 60
 - **Screen** is what's written on the slide, in written form ("SQS"). Short. Parts are split by
   scene type:
   - `hook-title`: `Title | Subtitle`
-  - `side-by-side`: `Left heading: point; point | Right heading: point; point`
+  - `side-by-side`: `Left heading; point; point | Right heading; point; point`. The first `;`
+    part of each column is its heading, so a heading may contain a colon ("SQS: A queue").
   - `recap`: `Point | Point | Point`
 - **Say** is exactly what the voice reads, written for the ear: acronyms spelled the way they're
   spoken ("S Q S"), numbers as words where it helps, no symbols, no parentheses.

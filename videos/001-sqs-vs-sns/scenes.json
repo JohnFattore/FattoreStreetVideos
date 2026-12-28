@@ -1,0 +1,43 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 7.2,
+      "props": { "title": "SQS vs SNS", "subtitle": "Queue or broadcast?" }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/02.wav",
+      "durationSeconds": 15.0,
+      "props": {
+        "left": { "heading": "SQS: A queue", "points": ["Consumers pull", "Usually one consumer per message"] },
+        "right": { "heading": "SNS: A topic", "points": ["Pushes to subscribers", "Everyone gets a copy"] }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/03.wav",
+      "durationSeconds": 19.3,
+      "props": {
+        "left": { "heading": "One worker: SQS", "points": ["Resize each photo", "Safe to repeat"] },
+        "right": { "heading": "Tell everyone: SNS", "points": ["Shipping, email, analytics"] }
+      }
+    },
+    {
+      "type": "hook-title",
+      "audio": "audio/04.wav",
+      "durationSeconds": 12.525,
+      "props": { "title": "Use both", "subtitle": "Fan-out" }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/05.wav",
+      "durationSeconds": 9.1,
+      "props": { "points": ["Queue: one worker", "Topic: tell everyone", "Fan-out: a topic feeding queues"] }
+    }
+  ]
+}
