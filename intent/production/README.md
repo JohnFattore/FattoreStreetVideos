@@ -11,7 +11,12 @@ the pipeline has failed at its main job.
 
 ### The look is voice over simple slides with light animation
 Flashy effects take time to build and pull attention from the explanation. Each scene is a clean
-slide, and motion is used only to introduce or connect things.
+slide, and motion is used only to introduce things, connect them, or show how they behave.
+
+### Behavior is shown moving, not listed as text
+How a message waits, gets copied or gets lost is the thing being taught, and a card of words that
+repeats the narration gives the viewer no reason to look. When the narration explains how something
+works, the scene is a diagram that acts it out.
 
 ### The voice sounds pretty good, not perfect
 A robotic voice loses viewers, but chasing studio quality means paid tools, which *Free tools only*
@@ -24,7 +29,7 @@ TikTok, Reels and Shorts are all vertical, and *One file, every platform* in
 
 ### Every visual appears when the narration mentions it
 A diagram fully drawn before the voice reaches it gets read ahead of the explanation, and the viewer
-stops listening. Each element enters on or near the word that introduces it. (inferred)
+stops listening. Each element enters on or near the word that introduces it.
 
 ### Spoken words are captioned as they're said
 Many short-form viewers watch with the sound off. Captions show the narration word by word, in

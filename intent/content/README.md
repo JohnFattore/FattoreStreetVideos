@@ -17,9 +17,10 @@ usefulness. Other subjects, finance included, wait until the AWS format works.
 A broad topic ("all about SQS") loses to a search for the exact comparison a student is stuck on.
 Each video answers one question phrased the way it would be typed, such as "SQS vs SNS". (inferred)
 
-### A video runs about sixty seconds
-Short-form viewers leave long videos early, and a minute is enough to answer one well-chosen
-question. A topic that needs more is split into several videos. (inferred)
+### A video runs sixty to ninety-five seconds and answers one question
+Short-form viewers leave long videos early, but holding the first video to a minute cut the details
+a student needs to choose correctly. A video uses the extra time only to finish answering its one
+question. A topic that needs more is split into several videos.
 
 ### The topic is clear within the first two seconds
 A viewer who can't tell in two seconds what a video answers swipes past it. The script opens with

@@ -28,7 +28,7 @@ in `videos/README.md`.
   aloud: if it's awkward to say, rewrite it.
 - **Pronunciation.** Every acronym and service name in **Say** is spelled the way the voice should
   say it. Numbers are written as words when that reads more naturally.
-- **Hold the length.** About 150 spoken words. Report the final count.
+- **Hold the length.** About 150 to 230 spoken words. Report the final count.
 - **Screen stays short.** A slide holds what fits at a glance. Keep each **Screen** item to a few
   words.
 - **Keep the meaning.** Don't change the takeaway from `idea.md`.

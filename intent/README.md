@@ -14,7 +14,7 @@ short videos they'd actually use to study. A video the author wouldn't watch isn
 posting.
 
 Second, a real audience: people studying for the same exam who search a short-form platform for a
-specific question ("SQS vs SNS") and want a clear answer in about a minute. (inferred: the audience
+specific question ("SQS vs SNS") and want a clear answer in a minute or so. (inferred: the audience
 beyond the author hasn't been described)
 
 Third, the author's own learning and reach. The channel is a way to learn how social media works

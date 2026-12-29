@@ -25,7 +25,7 @@ short lowercase slug. Create the folder.
 - **Search demand beats convenience.** Prefer a question students commonly ask over one that's
   merely easy to write. Use web search to confirm it's a real, common question. Don't invent
   search numbers.
-- **It fits in sixty seconds.** One takeaway, three to five points. If it needs more, split it and
+- **It fits in sixty to ninety-five seconds.** One takeaway, three to five points. If it needs more, split it and
   propose the first part.
 - **It works with the scene types that exist:** `hook-title`, `side-by-side`, `recap`.
 - **List the accuracy risks** honestly: limits, defaults, pricing, recently changed features. The

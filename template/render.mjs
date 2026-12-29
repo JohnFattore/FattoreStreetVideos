@@ -44,6 +44,8 @@ let total = 0;
 for (const [i, scene] of props.scenes.entries()) {
   const audioPath = join(videoDir, scene.audio);
   if (!existsSync(audioPath)) fail(`scene ${i + 1}: ${scene.audio} not found`);
+  const wordsPath = audioPath.replace(/\.wav$/, ".words.json");
+  if (!existsSync(wordsPath)) fail(`scene ${i + 1}: ${basename(wordsPath)} not found. Run the voice step again`);
   const actual = wavSeconds(audioPath);
   if (Math.abs(actual - scene.durationSeconds) > TOLERANCE_SECONDS) {
     fail(`scene ${i + 1}: durationSeconds is ${scene.durationSeconds} but ${scene.audio} is ${actual.toFixed(2)}s`);

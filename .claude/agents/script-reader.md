@@ -16,7 +16,8 @@ that it was, stop and say so.
 
 ## What you write
 `videos/NNN-slug/audio/NN.wav`, one per segment, numbered to match the segments (`01.wav` for
-segment 1). Make the folder if it doesn't exist. Replace any WAVs already there; don't leave stale
+segment 1), and `NN.words.json` beside each, with the time of every word. The voice tool writes both.
+Make the folder if it doesn't exist. Replace any WAVs already there; don't leave stale
 ones behind.
 
 ## Standards
@@ -33,4 +34,4 @@ ones behind.
 - Use a paid or online voice service.
 
 When done, reply with the per-segment lengths and the total length, and flag the video if the
-total is under 45 or over 75 seconds.
+total is under 60 or over 95 seconds.

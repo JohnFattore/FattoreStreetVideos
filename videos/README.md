@@ -10,7 +10,7 @@ on its own by deleting its output and running it again.
 | `script.md` | script-writer | fact-checker, script-editor |
 | `factcheck.md` | fact-checker | script-editor |
 | `final-script.md` | script-editor | script-reader, visual-creator |
-| `audio/NN.wav` | script-reader | visual-creator, render |
+| `audio/NN.wav`, `audio/NN.words.json` | script-reader | visual-creator, render |
 | `scenes.json` | visual-creator | render |
 | `NNN-slug.mp4` | render | the author |
 
@@ -39,7 +39,7 @@ and one scene.
 ```markdown
 ---
 topic: SQS vs SNS
-target_seconds: 60
+target_seconds: 75
 ---
 
 ## 1 hook-title
@@ -56,12 +56,13 @@ target_seconds: 60
   - `hook-title`: `Title | Subtitle`
   - `side-by-side`: `Left heading; point; point | Right heading; point; point`. The first `;`
     part of each column is its heading, so a heading may contain a colon ("SQS: A queue").
+  - `diagram`: `Title | what happens, in plain words`. The visual-creator turns it into nodes and
+    messages.
   - `recap`: `Point | Point | Point`
 - **Say** is exactly what the voice reads, written for the ear: acronyms spelled the way they're
   spoken ("S Q S"), numbers as words where it helps, no symbols, no parentheses.
-- Scene types available now: `hook-title`, `side-by-side`, `recap`. `diagram` is planned and not
-  yet in the template.
-- The segments' **Say** lines add up to roughly 150 words for a 60-second video.
+- Scene types: `hook-title`, `diagram`, `side-by-side`, `recap`.
+- The segments' **Say** lines add up to roughly 150 words for a 60-second video, and 230 for 95.
 
 ## factcheck.md
 
@@ -99,9 +100,45 @@ must be fixed or cut before the script is approved.
 
 Props per scene type:
 
-- `hook-title`: `title`, `subtitle` (optional)
-- `side-by-side`: `left` and `right`, each `{ "heading": "...", "points": ["..."] }`
-- `recap`: `points` (an array of short strings)
+- `hook-title`: `title`, `subtitle` (optional), `diagram` (optional), `cues` (optional: one, for the
+  subtitle)
+- `diagram`: `title`, `diagram`
+- `side-by-side`: `left` and `right`, each `{ "heading": "...", "points": ["..."] }`, `cues` (optional)
+- `recap`: `points` (short strings, or `{ "text", "icon" }` with icon `queue`, `topic` or
+  `topic-to-queues`), `cues` (optional)
 
 `durationSeconds` is the length of that segment's WAV, measured, never guessed. The template
 defines the true schema. If they ever disagree, the template wins and this file gets fixed.
+
+### Cues
+
+A cue says when something happens. It's a phrase from that scene's narration, meaning the moment it's
+spoken: `"crash"`. `"queue#2"` is the second mention, `"crash+0.4"` is 0.4 seconds after it, and a
+plain number is seconds into the scene. Prefer phrases, because they survive a new recording. The
+render stops if the narration never says the phrase.
+
+### Diagrams
+
+The canvas is 900 px wide and 880 tall unless `height` says otherwise.
+
+```json
+{
+  "nodes": [
+    { "id": "q", "kind": "queue", "x": 450, "y": 300, "label": "SQS queue", "slots": 5 },
+    { "id": "w", "kind": "box", "x": 450, "y": 700, "label": "Consumer", "icon": "worker",
+      "states": [{ "at": "crash", "state": "down" }] }
+  ],
+  "edges": [{ "from": "q", "to": "w" }],
+  "messages": [
+    { "from": "q", "slot": 0, "at": "pulls",
+      "steps": [{ "at": "pulls", "to": "w" }, { "at": "crash", "look": "lost" }] }
+  ],
+  "notes": [{ "text": "timed out", "x": 450, "y": 400, "at": "crash+0.5" }]
+}
+```
+
+- **Nodes** are a `box`, `queue` (gold), `topic` (teal) or `point` (a joint on a line). `x`, `y` is
+  the center. `at` is when it enters. `tone: "problem"` marks a dead-letter queue.
+- **Messages** appear at `from` and follow their `steps`: `to` moves one, `look` makes it `hidden`,
+  `gone`, `lost` or `normal`. Slot 0 is the front of a queue, on the right.
+- **Notes** are short labels that can leave again with `until`.

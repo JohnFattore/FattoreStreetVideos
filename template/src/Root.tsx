@@ -1,5 +1,6 @@
-import { Composition, type CalculateMetadataFunction } from "remotion";
-import { SCENE_TYPES, type VideoProps } from "./types";
+import { Composition, staticFile, type CalculateMetadataFunction } from "remotion";
+import { checkCues } from "./cues";
+import { SCENE_TYPES, type Scene, type VideoProps, type Word } from "./types";
 import { Video, sceneFrames } from "./Video";
 
 // Placeholder shown in the studio when no video's scenes.json is passed in.
@@ -19,13 +20,34 @@ const sample: VideoProps = {
   ],
 };
 
-const calculateMetadata: CalculateMetadataFunction<VideoProps> = ({ props }) => {
+/** The word timings the voice step wrote beside this scene's audio. */
+const loadWords = async (scene: Scene): Promise<Word[]> => {
+  const path = scene.audio.replace(/\.wav$/, ".words.json");
+  const response = await fetch(staticFile(path));
+  if (!response.ok) throw new Error(`${path} not found. Run the voice step again.`);
+  return response.json();
+};
+
+const calculateMetadata: CalculateMetadataFunction<VideoProps> = async ({ props }) => {
   for (const [i, scene] of props.scenes.entries()) {
     if (!SCENE_TYPES.includes(scene.type)) {
       throw new Error(`Scene ${i + 1} has unknown type "${scene.type}". Available: ${SCENE_TYPES.join(", ")}`);
     }
   }
+  // The studio's placeholder has no audio files, so it has no words either.
+  const isSample = JSON.stringify(props.scenes) === JSON.stringify(sample.scenes);
+  const scenes = isSample
+    ? props.scenes
+    : await Promise.all(props.scenes.map(async (scene) => ({ ...scene, words: await loadWords(scene) }) as Scene));
+  for (const [i, scene] of scenes.entries()) {
+    try {
+      checkCues(scene);
+    } catch (error) {
+      throw new Error(`Scene ${i + 1}: ${(error as Error).message}`);
+    }
+  }
   return {
+    props: { ...props, scenes },
     fps: props.fps,
     width: props.width,
     height: props.height,

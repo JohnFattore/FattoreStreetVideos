@@ -32,9 +32,9 @@ graph LR
   the slowest loop in the pipeline. (inferred)
 - **Visuals come after voice,** because visuals are timed to the spoken words, and the timing only
   exists once there's audio. (inferred)
-- **Timing starts coarse.** The voice is made one segment at a time, so each segment's audio length
-  already times its scene. Word-level timing (for word-by-word captions) is added later as its own
-  step, once the rough video works. (inferred)
+- **Timing comes from the voice step.** The voice tool knows when it speaks each word, so it records
+  that beside the audio, and captions and visuals follow it. Even spacing was tried first and put
+  text on screen seconds before the voice reached it.
 
 ## Personas
 
@@ -69,8 +69,7 @@ here, because they change with the code.
 
 | Tool | Carries | Why | Free? |
 |---|---|---|---|
-| Kokoro | Voice | Sounds pretty good, runs locally on CPU, and the author already has a working setup in the Fattore Street repo. Paid voice was judged too pricey. (inferred) | Open weights (Apache 2.0). Check |
-| Whisper | Word-level timing for captions and visual cues | Gives the time of each spoken word, so captions and visuals can land on the word that introduces them. (inferred) | Open source (MIT). Check |
+| Kokoro | Voice, and the time of each spoken word | Sounds pretty good, runs locally on CPU, and the author already has a working setup in the Fattore Street repo. Paid voice was judged too pricey. (inferred) | Open weights (Apache 2.0). Check |
 | Remotion | Rendering the video from code | React and TypeScript, which the author already writes, and outputs MP4 directly. Chosen by the author over Motion Canvas and Manim. | Not open source, but the free license covers individuals and teams of up to 3 people, commercial use included, with no feature limits and no attribution required in the videos. Checked against the Remotion 4.0 license and the upcoming 5.0 terms, late 2026 |
 | Claude | Running the personas | Already the author's working tool, and skills keep each persona in the repo. (inferred) | Uses the author's existing subscription |
 
@@ -86,8 +85,8 @@ per video would mean editing video code for each topic, which is hand editing un
 (inferred)
 
 Scene types to start: hook title, diagram, side by side, recap. Every frame carries a small
-Fattore Street logo at the top and word-by-word captions near the bottom. Diagrams use the official
-AWS architecture icons. (inferred)
+Fattore Street logo at the top and word-by-word captions near the bottom. Diagrams use plain
+shapes, with one color for queues and another for topics, until the AWS icon terms are settled.
 
 ## Key decisions
 
@@ -96,6 +95,11 @@ The working Kokoro setup lives in the Fattore Street repo. Calling it from there
 pipeline break whenever that repo moves or changes, and would mean this repo can't change how the
 voice step works without changing that one too. This repo keeps its own copy and is free to adapt
 it, for example to read the script from a file instead of a command-line argument.
+
+### Word timing comes from the voice tool, not a transcriber
+Whisper was the first proposal. Transcribing audio the pipeline just made adds a second model that
+can mishear the very acronyms the videos are about, and the voice tool already reports the timing.
+(inferred)
 
 ### One rough video before the full system
 Building the whole pipeline before anything renders risks a polished pipeline for a video format

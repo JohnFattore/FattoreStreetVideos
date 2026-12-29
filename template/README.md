@@ -20,6 +20,7 @@ node template/render.mjs videos/001-sqs-vs-sns
 
 - Checks every scene's `durationSeconds` against its WAV's real length (within 0.05 s), and stops
   if they disagree or a file is missing.
+- Stops if a cue isn't in the narration or a diagram names a node that doesn't exist.
 - Writes `videos/001-sqs-vs-sns/001-sqs-vs-sns.mp4`: 1080×1920, H.264.
 
 To measure WAV lengths when filling in `scenes.json`:
@@ -40,12 +41,16 @@ This opens the Remotion studio with a placeholder scene list.
 
 | Type | Props | Notes |
 |---|---|---|
-| `hook-title` | `title`, `subtitle?` | Big title, subtitle in gold |
+| `hook-title` | `title`, `subtitle?`, `diagram?` | Big title, subtitle in gold, small diagram below |
+| `diagram` | `title`, `diagram` | Nodes, lines and messages that act out the narration |
 | `side-by-side` | `left`, `right`: `{ heading, points[] }` | Stacked vertically: two text columns don't fit a phone screen |
-| `recap` | `points[]` | Numbered list |
+| `recap` | `points[]` | Numbered list, or a small icon per point |
 
-Items enter one after another across the first two thirds of each scene. That's an approximation
-of "appears when mentioned" until word-level timing exists.
+Every scene except the diagrams takes optional `cues`, one per item, saying which spoken words bring
+it in. Without them, items are spread evenly, which drifts from the voice. The cue and diagram
+formats are in [videos/README.md](../videos/README.md#cues).
+
+Captions are automatic: they come from the `.words.json` files the voice step writes.
 
 The content stays inside a safe box (see `src/theme.ts`) clear of TikTok's tabs at the top and its
 captions and buttons at the bottom and right.

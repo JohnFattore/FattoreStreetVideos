@@ -1,7 +1,7 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { enter, staggerStarts } from "../anim";
+import { enter, itemStarts } from "../anim";
 import { colors, font } from "../theme";
-import type { Column } from "../types";
+import type { Column, Cue, Word } from "../types";
 import { Frame } from "./Frame";
 
 const Card: React.FC<{ column: Column; starts: number[] }> = ({ column, starts }) => {
@@ -21,9 +21,10 @@ const Card: React.FC<{ column: Column; starts: number[] }> = ({ column, starts }
 
 // Stacked rather than literally side by side: two columns of readable text don't fit a vertical
 // frame. The left column comes first, matching narration order.
-export const SideBySide: React.FC<{ left: Column; right: Column; durationInFrames: number }> = ({ left, right, durationInFrames }) => {
+export const SideBySide: React.FC<{ left: Column; right: Column; cues?: Cue[]; words: Word[]; durationInFrames: number }> = ({ left, right, cues, words, durationInFrames }) => {
+  const { fps } = useVideoConfig();
   const count = 2 + left.points.length + right.points.length;
-  const starts = staggerStarts(count, durationInFrames);
+  const starts = itemStarts(count, durationInFrames, fps, words, cues);
   const leftStarts = starts.slice(0, 1 + left.points.length);
   const rightStarts = starts.slice(1 + left.points.length);
   return (

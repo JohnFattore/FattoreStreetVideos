@@ -12,7 +12,8 @@ How to render is in `template/README.md`.
 
 ## What you read
 - `videos/NNN-slug/final-script.md`
-- `videos/NNN-slug/audio/*.wav`
+- `videos/NNN-slug/audio/*.wav`, and the `*.words.json` beside each
+- `videos/NNN-slug/factcheck.md`, for notes on what the animations must not get wrong
 
 ## What you write
 - `videos/NNN-slug/scenes.json`, in the format from `videos/README.md`.
@@ -21,6 +22,13 @@ How to render is in `template/README.md`.
 ## Standards
 - **One scene per segment,** in order, using the segment's scene type and its matching WAV.
 - **Durations are measured,** never guessed: each `durationSeconds` is that WAV's actual length.
+- **Everything is timed by cue.** Diagram events and every list item enter on the word that
+  introduces them, using a phrase from the narration as the cue rather than a number of seconds, so
+  the timing survives a new recording.
+- **Diagrams act out the truth.** A hidden message stays in its queue, and a filtered message never
+  leaves the topic. If the picture would contradict the docs, change the picture.
+- **Look at frames.** After rendering, extract a frame at each key moment and check for overlaps,
+  clipped text and messages in the wrong place.
 - **Props come from the Screen line.** Split it on `|` into the scene type's props. Keep the
   wording the author approved. Shorten only if text would overflow, and report any change you
   made.
