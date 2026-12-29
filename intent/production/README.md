@@ -1,0 +1,58 @@
+# Production
+
+## Why
+
+The vision promises video made in code with free tools, so the author never opens an editor. This
+branch turns an approved script into a finished file: the voice, the visuals, the captions and the
+final render. If production is manual or inconsistent, every video costs as much as the first, and
+the pipeline has failed at its main job.
+
+## Requirements
+
+### The look is voice over simple slides with light animation
+Flashy effects take time to build and pull attention from the explanation. Each scene is a clean
+slide, and motion is used only to introduce things, connect them, or show how they behave.
+
+### Behavior is shown moving, not listed as text
+How a message waits, gets copied or gets lost is the thing being taught, and a card of words that
+repeats the narration gives the viewer no reason to look. When the narration explains how something
+works, the scene is a diagram that acts it out.
+
+### The voice sounds pretty good, not perfect
+A robotic voice loses viewers, but chasing studio quality means paid tools, which *Free tools only*
+in [principles](../principles.md) rules out. The bar is a voice the author would listen to for a
+minute without wincing.
+
+### Every video is read by the same voice
+A narrator who changes from one video to the next makes the channel feel like unrelated clips. The
+author picks the voice once, and a video uses another only when the author asks for it. (inferred)
+
+### Videos are vertical
+TikTok, Reels and Shorts are all vertical, and *One file, every platform* in
+[principles](../principles.md) needs one format they all accept. (inferred)
+
+### Every visual appears when the narration mentions it
+A diagram fully drawn before the voice reaches it gets read ahead of the explanation, and the viewer
+stops listening. Each element enters on or near the word that introduces it.
+
+### Spoken words are captioned as they're said
+Many short-form viewers watch with the sound off. Captions show the narration word by word, in
+time with the voice. (inferred)
+
+### Every video carries the Fattore Street mark
+A clip shared on its own needs to say where it came from. Each frame shows a small Fattore Street
+logo that doesn't cover the content or the captions. (inferred)
+
+### Every video uses the same template
+Building visuals per video is hand editing under another name. All videos render from one shared
+template, and a video's differences live only in its own scene list. (inferred)
+
+### A video is rebuilt from its folder alone
+Applies *Code over hand editing* from [principles](../principles.md). If a fix needs a manual step,
+the next render loses it. Re-running production on a video's folder produces the same video.
+(inferred)
+
+## Open questions
+
+- **Icons.** Official AWS architecture icons are proposed for diagrams. See *AWS icon terms* in
+  [design](../design.md).

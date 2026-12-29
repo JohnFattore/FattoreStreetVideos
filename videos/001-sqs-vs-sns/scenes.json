@@ -1,0 +1,502 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 5.975,
+      "props": {
+        "title": "SQS vs SNS",
+        "subtitle": "Queue or broadcast?",
+        "cues": ["one"],
+        "diagram": {
+          "height": 380,
+          "nodes": [
+            {"id": "q", "kind": "queue", "x": 200, "y": 200, "label": "SQS", "slots": 4, "at": "SQS"},
+            {"id": "t", "kind": "topic", "x": 600, "y": 200, "at": "SNS"},
+            {"id": "a", "kind": "point", "x": 840, "y": 70, "at": "SNS"},
+            {"id": "b", "kind": "point", "x": 840, "y": 200, "at": "SNS"},
+            {"id": "c", "kind": "point", "x": 840, "y": 330, "at": "SNS"}
+          ],
+          "edges": [{"from": "t", "to": "a"}, {"from": "t", "to": "b"}, {"from": "t", "to": "c"}],
+          "messages": [
+            {"from": "q", "at": "holds+0.0", "slot": 0, "steps": []},
+            {"from": "q", "at": "holds+0.25", "slot": 1, "steps": []},
+            {"from": "q", "at": "holds+0.5", "slot": 2, "steps": []},
+            {"from": "t", "at": "spreads-0.3", "steps": [{"at": "spreads", "to": "a", "seconds": 0.5}]},
+            {"from": "t", "at": "spreads-0.3", "steps": [{"at": "spreads", "to": "b", "seconds": 0.5}]},
+            {"from": "t", "at": "spreads-0.3", "steps": [{"at": "spreads", "to": "c", "seconds": 0.5}]}
+          ],
+          "notes": [{"text": "SNS", "x": 600, "y": 68, "at": "SNS"}]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 10.45,
+      "props": {
+        "title": "SQS: a queue",
+        "diagram": {
+          "height": 880,
+          "nodes": [
+            {"id": "app", "kind": "box", "x": 450, "y": 90, "label": "App", "icon": "app"},
+            {"id": "q", "kind": "queue", "x": 450, "y": 410, "label": "SQS queue", "at": "queue"},
+            {
+              "id": "w1",
+              "kind": "box",
+              "x": 240,
+              "y": 740,
+              "label": "Consumer",
+              "icon": "worker",
+              "at": "consumer",
+              "states": [
+                {"at": "pulls+0.5", "state": "busy"},
+                {"at": "deletes", "state": "ok"},
+                {"at": "it#2+0.1", "state": "busy"},
+                {"at": "crash", "state": "down"}
+              ]
+            },
+            {"id": "w2", "kind": "box", "x": 660, "y": 740, "label": "Consumer", "icon": "worker", "at": "consumer"}
+          ],
+          "edges": [{"from": "app", "to": "q"}, {"from": "q", "to": "w1"}, {"from": "q", "to": "w2"}],
+          "messages": [
+            {
+              "from": "app",
+              "at": "messages-0.2",
+              "steps": [
+                {"at": "messages", "to": "q", "slot": 0, "seconds": 0.5},
+                {"at": "pulls", "look": "hidden", "seconds": 0.3},
+                {"at": "deletes", "look": "gone", "seconds": 0.3}
+              ]
+            },
+            {
+              "from": "app",
+              "at": "messages+0.2",
+              "steps": [
+                {"at": "messages+0.4", "to": "q", "slot": 1, "seconds": 0.5},
+                {"at": "deletes+0.15", "to": "q", "slot": 0, "seconds": 0.25},
+                {"at": "it#2", "look": "hidden", "seconds": 0.2},
+                {"at": "back", "look": "normal", "seconds": 0.4}
+              ]
+            },
+            {
+              "from": "app",
+              "at": "messages+0.6",
+              "steps": [
+                {"at": "messages+0.8", "to": "q", "slot": 2, "seconds": 0.5},
+                {"at": "deletes+0.15", "to": "q", "slot": 1, "seconds": 0.25}
+              ]
+            },
+            {
+              "from": "q",
+              "at": "pulls",
+              "slot": 0,
+              "steps": [{"at": "pulls", "to": "w1", "seconds": 0.5}, {"at": "deletes", "look": "gone", "seconds": 0.3}]
+            },
+            {
+              "from": "q",
+              "at": "it#2",
+              "slot": 0,
+              "steps": [{"at": "it#2", "to": "w1", "seconds": 0.4}, {"at": "crash+0.1", "look": "lost", "seconds": 0.5}]
+            }
+          ],
+          "notes": [
+            {"text": "hidden from others", "x": 450, "y": 480, "at": "hidden", "until": "finish"},
+            {"text": "deleted", "x": 240, "y": 830, "at": "deletes", "until": "it#2+0.3", "tone": "good"},
+            {"text": "timeout, then it returns", "x": 450, "y": 480, "at": "crash+0.5"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 8.0,
+      "props": {
+        "title": "When it goes wrong",
+        "diagram": {
+          "height": 880,
+          "nodes": [
+            {"id": "q", "kind": "queue", "x": 240, "y": 200, "label": "SQS queue"},
+            {"id": "w", "kind": "box", "x": 240, "y": 560, "label": "Consumer", "icon": "worker"},
+            {
+              "id": "d",
+              "kind": "queue",
+              "x": 735,
+              "y": 200,
+              "label": "Dead-letter queue",
+              "slots": 3,
+              "tone": "problem",
+              "at": "dead-letter"
+            }
+          ],
+          "edges": [{"from": "q", "to": "w"}, {"from": "q", "to": "d"}],
+          "messages": [
+            {"from": "q", "at": 0, "slot": 0, "steps": [{"at": "catch", "to": "d", "slot": 0, "seconds": 0.6}]},
+            {
+              "from": "q",
+              "at": "if",
+              "slot": 0,
+              "steps": [{"at": "if", "to": "w", "seconds": 0.35}, {"at": "if+0.4", "look": "lost", "seconds": 0.35}]
+            },
+            {
+              "from": "q",
+              "at": "failing+0.15",
+              "slot": 0,
+              "steps": [{"at": "failing+0.15", "to": "w", "seconds": 0.35}, {"at": "failing+0.55", "look": "lost", "seconds": 0.35}]
+            },
+            {
+              "from": "q",
+              "at": "dead-letter+0.15",
+              "slot": 0,
+              "steps": [
+                {"at": "dead-letter+0.15", "to": "w", "seconds": 0.35},
+                {"at": "dead-letter+0.55", "look": "lost", "seconds": 0.35}
+              ]
+            },
+            {
+              "from": "q",
+              "at": "standard",
+              "slot": 0,
+              "steps": [{"at": "deliver", "look": "hidden", "seconds": 0.3}, {"at": "safe", "look": "gone", "seconds": 0.3}]
+            },
+            {
+              "from": "q",
+              "at": "deliver",
+              "slot": 0,
+              "steps": [{"at": "deliver", "to": "w", "seconds": 0.35}, {"at": "twice-0.05", "look": "gone", "seconds": 0.2}]
+            },
+            {
+              "from": "q",
+              "at": "twice",
+              "slot": 0,
+              "steps": [{"at": "twice", "to": "w", "seconds": 0.4}, {"at": "safe", "look": "gone", "seconds": 0.3}]
+            }
+          ],
+          "notes": [
+            {"text": "failed once", "x": 240, "y": 650, "at": "if+0.4", "until": "failing+0.55", "tone": "problem"},
+            {"text": "failed twice", "x": 240, "y": 650, "at": "failing+0.55", "until": "dead-letter+0.55", "tone": "problem"},
+            {"text": "failed again", "x": 240, "y": 650, "at": "dead-letter+0.55", "until": "standard", "tone": "problem"},
+            {"text": "delivered once", "x": 240, "y": 650, "at": "deliver+0.3", "until": "twice+0.2"},
+            {"text": "same message, twice", "x": 240, "y": 650, "at": "twice+0.2", "until": "safe"},
+            {"text": "safe to repeat", "x": 240, "y": 650, "at": "safe", "tone": "good"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 11.0,
+      "props": {
+        "title": "SNS: a topic",
+        "diagram": {
+          "height": 880,
+          "nodes": [
+            {"id": "app", "kind": "box", "x": 450, "y": 80, "label": "App", "icon": "app"},
+            {"id": "t", "kind": "topic", "x": 450, "y": 350, "label": "SNS topic", "at": "topic"},
+            {"id": "q", "kind": "queue", "x": 150, "y": 750, "label": "Queue", "slots": 3, "at": "pushes"},
+            {
+              "id": "f",
+              "kind": "box",
+              "x": 450,
+              "y": 750,
+              "label": "Lambda",
+              "icon": "function",
+              "at": "pushes",
+              "states": [{"at": "lambda", "state": "busy"}, {"at": "an", "state": "ok"}]
+            },
+            {
+              "id": "m",
+              "kind": "box",
+              "x": 750,
+              "y": 750,
+              "label": "Email",
+              "icon": "email",
+              "at": "pushes",
+              "states": [{"at": "email", "state": "busy"}, {"at": "filter", "state": "ok"}]
+            }
+          ],
+          "edges": [{"from": "app", "to": "t"}, {"from": "t", "to": "q"}, {"from": "t", "to": "f"}, {"from": "t", "to": "m"}],
+          "messages": [
+            {
+              "from": "app",
+              "at": "publish-0.1",
+              "steps": [{"at": "publish", "to": "t", "seconds": 0.6}, {"at": "copy+0.1", "look": "gone", "seconds": 0.2}]
+            },
+            {
+              "from": "t",
+              "at": "copy",
+              "steps": [{"at": "copy", "to": "q", "slot": 0, "seconds": 0.6}, {"at": "filter-0.3", "look": "gone", "seconds": 0.3}]
+            },
+            {
+              "from": "t",
+              "at": "copy",
+              "steps": [{"at": "copy", "to": "f", "seconds": 0.6}, {"at": "filter-0.3", "look": "gone", "seconds": 0.3}]
+            },
+            {
+              "from": "t",
+              "at": "copy",
+              "steps": [{"at": "copy", "to": "m", "seconds": 0.6}, {"at": "filter-0.3", "look": "gone", "seconds": 0.3}]
+            },
+            {
+              "from": "app",
+              "at": "policy",
+              "steps": [{"at": "policy", "to": "t", "seconds": 0.4}, {"at": "lets+0.1", "look": "gone", "seconds": 0.1}]
+            },
+            {"from": "t", "at": "lets", "steps": [{"at": "lets", "to": "q", "slot": 0, "seconds": 0.5}]},
+            {
+              "from": "t",
+              "at": "lets",
+              "steps": [{"at": "lets", "to": "f", "seconds": 0.5}, {"at": "take", "look": "gone", "seconds": 0.3}]
+            },
+            {
+              "from": "t",
+              "at": "lets",
+              "steps": [{"at": "lets", "to": "m", "seconds": 0.5}, {"at": "take", "look": "gone", "seconds": 0.3}]
+            },
+            {
+              "from": "app",
+              "at": "subscriber#2+0.2",
+              "tone": "other",
+              "steps": [{"at": "subscriber#2+0.2", "to": "t", "seconds": 0.4}, {"at": "only+0.1", "look": "gone", "seconds": 0.1}]
+            },
+            {"from": "t", "at": "only", "tone": "other", "steps": [{"at": "only", "to": "q", "slot": 1, "seconds": 0.5}]},
+            {"from": "t", "at": "only", "tone": "other", "steps": [{"at": "only", "to": "f", "seconds": 0.5}]}
+          ],
+          "notes": [{"text": "filter: orders only", "x": 725, "y": 470, "at": "filter", "tone": "good"}]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/05.wav",
+      "durationSeconds": 8.075,
+      "props": {
+        "title": "The catch",
+        "diagram": {
+          "height": 880,
+          "nodes": [
+            {"id": "t", "kind": "topic", "x": 250, "y": 120, "label": "SNS topic"},
+            {"id": "p", "kind": "point", "x": 250, "y": 400},
+            {
+              "id": "s",
+              "kind": "box",
+              "x": 250,
+              "y": 700,
+              "label": "Subscriber",
+              "icon": "app",
+              "states": [{"at": "stays", "state": "down"}]
+            },
+            {
+              "id": "d",
+              "kind": "queue",
+              "x": 710,
+              "y": 400,
+              "label": "Dead-letter queue",
+              "slots": 3,
+              "tone": "problem",
+              "at": "attached"
+            }
+          ],
+          "edges": [{"from": "t", "to": "p"}, {"from": "p", "to": "s"}, {"from": "p", "to": "d"}],
+          "messages": [
+            {
+              "from": "t",
+              "at": "subscriber",
+              "steps": [
+                {"at": "stays", "to": "s", "seconds": 0.5},
+                {"at": "down+0.25", "to": "p", "seconds": 0.25},
+                {"at": "until+0.25", "to": "s", "seconds": 0.3},
+                {"at": "retries+0.2", "to": "p", "seconds": 0.25},
+                {"at": "run", "to": "s", "seconds": 0.25},
+                {"at": "out", "to": "p", "seconds": 0.3},
+                {"at": "discarded", "look": "lost", "seconds": 0.6}
+              ]
+            },
+            {
+              "from": "t",
+              "at": "unless",
+              "steps": [
+                {"at": "unless+0.2", "to": "s", "seconds": 0.45},
+                {"at": "attached+0.1", "to": "p", "seconds": 0.3},
+                {"at": "dead-letter+0.1", "to": "d", "slot": 0, "seconds": 0.6}
+              ]
+            }
+          ],
+          "notes": [
+            {"text": "retrying...", "x": 420, "y": 470, "at": "until", "until": "out"},
+            {"text": "out of retries", "x": 420, "y": 470, "at": "out", "until": "discarded", "tone": "problem"},
+            {"text": "discarded", "x": 420, "y": 470, "at": "discarded", "until": "unless", "tone": "problem"},
+            {"text": "caught", "x": 710, "y": 480, "at": "queue", "tone": "good"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/06.wav",
+      "durationSeconds": 11.275,
+      "props": {
+        "title": "Use both: fan-out",
+        "diagram": {
+          "height": 880,
+          "nodes": [
+            {"id": "app", "kind": "box", "x": 450, "y": 80, "label": "Orders", "icon": "app"},
+            {"id": "t", "kind": "topic", "x": 450, "y": 310, "label": "SNS topic"},
+            {"id": "q-shipping", "kind": "queue", "x": 150, "y": 550, "label": "SQS", "slots": 3, "at": "shipping"},
+            {"id": "shipping", "kind": "box", "x": 150, "y": 780, "label": "Shipping", "icon": "shipping", "at": "shipping"},
+            {"id": "q-email", "kind": "queue", "x": 450, "y": 550, "label": "SQS", "slots": 3, "at": "email"},
+            {"id": "email", "kind": "box", "x": 450, "y": 780, "label": "Email", "icon": "email", "at": "email"},
+            {"id": "q-analytics", "kind": "queue", "x": 750, "y": 550, "label": "SQS", "slots": 3, "at": "analytics"},
+            {
+              "id": "analytics",
+              "kind": "box",
+              "x": 750,
+              "y": 780,
+              "label": "Analytics",
+              "icon": "analytics",
+              "at": "analytics",
+              "states": [{"at": "goes", "state": "down"}]
+            }
+          ],
+          "edges": [
+            {"from": "app", "to": "t"},
+            {"from": "t", "to": "q-shipping"},
+            {"from": "q-shipping", "to": "shipping"},
+            {"from": "t", "to": "q-email"},
+            {"from": "q-email", "to": "email"},
+            {"from": "t", "to": "q-analytics"},
+            {"from": "q-analytics", "to": "analytics"}
+          ],
+          "messages": [
+            {
+              "from": "app",
+              "at": "publish",
+              "steps": [{"at": "order", "to": "t", "seconds": 0.5}, {"at": "each+0.1", "look": "gone", "seconds": 0.1}]
+            },
+            {
+              "from": "t",
+              "at": "each",
+              "steps": [
+                {"at": "each", "to": "q-shipping", "slot": 0, "seconds": 0.5},
+                {"at": "queue", "to": "shipping", "seconds": 0.4},
+                {"at": "queue+0.6", "look": "gone", "seconds": 0.3}
+              ]
+            },
+            {
+              "from": "t",
+              "at": "each",
+              "steps": [
+                {"at": "each", "to": "q-email", "slot": 0, "seconds": 0.5},
+                {"at": "queue", "to": "email", "seconds": 0.4},
+                {"at": "queue+0.6", "look": "gone", "seconds": 0.3}
+              ]
+            },
+            {
+              "from": "t",
+              "at": "each",
+              "steps": [
+                {"at": "each", "to": "q-analytics", "slot": 0, "seconds": 0.5},
+                {"at": "queue", "to": "analytics", "seconds": 0.4},
+                {"at": "queue+0.6", "look": "gone", "seconds": 0.3}
+              ]
+            },
+            {
+              "from": "app",
+              "at": "goes+0.20",
+              "steps": [{"at": "goes+0.20", "to": "t", "seconds": 0.35}, {"at": "goes+0.65", "look": "gone", "seconds": 0.1}]
+            },
+            {
+              "from": "t",
+              "at": "goes+0.60",
+              "steps": [
+                {"at": "goes+0.60", "to": "q-shipping", "slot": 0, "seconds": 0.4},
+                {"at": "goes+1.05", "to": "shipping", "seconds": 0.35},
+                {"at": "goes+1.50", "look": "gone", "seconds": 0.25}
+              ]
+            },
+            {
+              "from": "t",
+              "at": "goes+0.60",
+              "steps": [
+                {"at": "goes+0.60", "to": "q-email", "slot": 0, "seconds": 0.4},
+                {"at": "goes+1.05", "to": "email", "seconds": 0.35},
+                {"at": "goes+1.50", "look": "gone", "seconds": 0.25}
+              ]
+            },
+            {"from": "t", "at": "goes+0.60", "steps": [{"at": "goes+0.60", "to": "q-analytics", "slot": 0, "seconds": 0.4}]},
+            {
+              "from": "app",
+              "at": "goes+1.10",
+              "steps": [{"at": "goes+1.10", "to": "t", "seconds": 0.35}, {"at": "goes+1.55", "look": "gone", "seconds": 0.1}]
+            },
+            {
+              "from": "t",
+              "at": "goes+1.50",
+              "steps": [
+                {"at": "goes+1.50", "to": "q-shipping", "slot": 0, "seconds": 0.4},
+                {"at": "goes+1.95", "to": "shipping", "seconds": 0.35},
+                {"at": "goes+2.40", "look": "gone", "seconds": 0.25}
+              ]
+            },
+            {
+              "from": "t",
+              "at": "goes+1.50",
+              "steps": [
+                {"at": "goes+1.50", "to": "q-email", "slot": 0, "seconds": 0.4},
+                {"at": "goes+1.95", "to": "email", "seconds": 0.35},
+                {"at": "goes+2.40", "look": "gone", "seconds": 0.25}
+              ]
+            },
+            {"from": "t", "at": "goes+1.50", "steps": [{"at": "goes+1.50", "to": "q-analytics", "slot": 1, "seconds": 0.4}]},
+            {
+              "from": "app",
+              "at": "goes+2.00",
+              "steps": [{"at": "goes+2.00", "to": "t", "seconds": 0.35}, {"at": "goes+2.45", "look": "gone", "seconds": 0.1}]
+            },
+            {
+              "from": "t",
+              "at": "goes+2.40",
+              "steps": [
+                {"at": "goes+2.40", "to": "q-shipping", "slot": 0, "seconds": 0.4},
+                {"at": "goes+2.85", "to": "shipping", "seconds": 0.35},
+                {"at": "goes+3.30", "look": "gone", "seconds": 0.25}
+              ]
+            },
+            {
+              "from": "t",
+              "at": "goes+2.40",
+              "steps": [
+                {"at": "goes+2.40", "to": "q-email", "slot": 0, "seconds": 0.4},
+                {"at": "goes+2.85", "to": "email", "seconds": 0.35},
+                {"at": "goes+3.30", "look": "gone", "seconds": 0.25}
+              ]
+            },
+            {"from": "t", "at": "goes+2.40", "steps": [{"at": "goes+2.40", "to": "q-analytics", "slot": 2, "seconds": 0.4}]}
+          ],
+          "notes": [
+            {"text": "waiting", "x": 750, "y": 860, "at": "wait", "tone": "problem"},
+            {"text": "still shipping", "x": 150, "y": 860, "at": "shipping#2", "tone": "good"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/07.wav",
+      "durationSeconds": 16.425,
+      "props": {
+        "points": [
+          {"text": "One worker per message: queue", "icon": "queue"},
+          {"text": "Everyone gets a copy: topic", "icon": "topic"},
+          {"text": "Both: topic into queues", "icon": "topic-to-queues"}
+        ],
+        "cues": ["if each message", "if everyone", "and if everyone"]
+      }
+    }
+  ]
+}

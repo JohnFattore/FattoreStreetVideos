@@ -1,0 +1,58 @@
+# Content
+
+## Why
+
+The vision only works if the videos are worth watching: useful enough for the author to study from,
+and specific enough that someone searching for the answer finds them. Production can make a bad
+script look tidy but can't make it right or interesting. This branch covers what each video says,
+from choosing the topic to the approved final script.
+
+## Requirements
+
+### AWS Solutions Architect exam topics come first
+The author is studying for that exam now, and a video the author needs is the surest test of
+usefulness. Other subjects, finance included, wait until the AWS format works.
+
+### Each topic is a specific question someone would search
+A broad topic ("all about SQS") loses to a search for the exact comparison a student is stuck on.
+Each video answers one question phrased the way it would be typed, such as "SQS vs SNS". (inferred)
+
+### A video runs sixty to ninety-five seconds and answers one question
+Short-form viewers leave long videos early, but holding the first video to a minute cut the details
+a student needs to choose correctly. A video uses the extra time only to finish answering its one
+question. A topic that needs more is split into several videos.
+
+### The topic is clear within the first two seconds
+A viewer who can't tell in two seconds what a video answers swipes past it. The script opens with
+the question or the key contrast, not an introduction. (inferred)
+
+### The recap is announced, and its points have room
+A recap that runs straight on from the last scene sounds like more explanation, and the viewer misses
+the summary. The narration pauses, says it is recapping, and pauses again between the points.
+
+### Every claim is checked against official AWS documentation
+Applies *Accurate or it doesn't ship* from [principles](../principles.md). The check records which
+documentation backs each claim, so the author can verify it when approving the script. (inferred)
+
+### Scripts are written for the ear
+The narration is read by a synthetic voice and heard once, at speed. Sentences are short, acronyms
+are spelled the way they should be spoken, and nothing depends on reading text on screen to make
+sense. (inferred)
+
+### Search demand outranks the author's existing write-ups
+A video nobody searches for finds no audience, however easy it was to write. Topics are picked for
+how often students look for them, and the author's own write-ups for the Fattore Street blog may
+supply examples but don't decide the topic. The first video follows this: a common comparison, not
+the Fargate write-up.
+
+## Non-goals
+
+- **Covering the whole exam guide in order.** Topics are picked for usefulness and searchability,
+  not to complete a syllabus. (inferred)
+
+## Open questions
+
+- **First topic.** The author chose a commonly searched comparison over a topic from their own
+  write-ups. Which one? The leading candidate is "SQS vs SNS".
+- **Script voice.** Should the editor reuse the voice guide from the Fattore Street blog, or does
+  spoken short-form need its own?
