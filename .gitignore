@@ -5,3 +5,4 @@ node_modules/
 template/out/
 videos/*/audio/
 videos/*/*.mp4
+videos/*/thumbnail.png

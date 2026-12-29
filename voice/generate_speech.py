@@ -18,6 +18,7 @@ import soundfile as sf
 SAMPLE_RATE = 24000  # Kokoro's native rate
 TAIL_SILENCE_SECONDS = 0.35  # breathing room before the next scene starts
 SEGMENT = re.compile(r"^## (\d+) (\S+)\s*$", re.MULTILINE)
+PAUSE = re.compile(r"\[pause (\d+(?:\.\d+)?)\]")  # "[pause 0.4]": seconds of added silence
 SAY = re.compile(r"^\*\*Say:\*\*\s*(.+)$", re.MULTILINE)
 
 
@@ -33,6 +34,8 @@ def parse_segments(script: str) -> list[tuple[int, str]]:
         say = SAY.findall(body)
         if len(say) != 1:
             sys.exit(f"error: segment {heading.group(1)} needs exactly one **Say:** line, found {len(say)}")
+        if re.search(r"[\[\]]", PAUSE.sub("", say[0])):
+            sys.exit(f"error: segment {heading.group(1)} has a bad marker in its **Say:** line. Pauses look like [pause 0.4]")
         segments.append((int(heading.group(1)), say[0].strip()))
     numbers = [number for number, _ in segments]
     if numbers != list(range(1, len(numbers) + 1)):
@@ -80,7 +83,7 @@ def spoken_words(tokens, offset: float) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("video_dir", type=Path, help="the video's folder, containing final-script.md")
-    parser.add_argument("--voice", default="af_heart", help="Kokoro voice ID (default: af_heart)")
+    parser.add_argument("--voice", default="am_eric", help="Kokoro voice ID (default: am_eric)")
     parser.add_argument("--lang", default="a", help="Kokoro language code (default: a, American English)")
     args = parser.parse_args()
 
@@ -102,11 +105,16 @@ def main() -> None:
     total = 0.0
     for number, text in segments:
         chunks, spoken = [], []
-        for result in pipeline(text, voice=args.voice):
-            offset = sum(len(chunk) for chunk in chunks) / SAMPLE_RATE
-            spoken += spoken_words(result.tokens, offset)
-            chunks.append(np.asarray(result.audio, dtype=np.float32))
-        if not chunks:
+        # Splitting on a pattern with one group alternates text, pause, text, pause, ..., text.
+        for index, part in enumerate(PAUSE.split(text)):
+            if index % 2:
+                chunks.append(np.zeros(round(SAMPLE_RATE * float(part)), dtype=np.float32))
+            elif part.strip():
+                for result in pipeline(part.strip(), voice=args.voice):
+                    offset = sum(len(chunk) for chunk in chunks) / SAMPLE_RATE
+                    spoken += spoken_words(result.tokens, offset)
+                    chunks.append(np.asarray(result.audio, dtype=np.float32))
+        if not spoken:
             sys.exit(f"error: Kokoro produced no audio for segment {number}")
         audio = np.concatenate([*chunks, tail])
         path = audio_dir / f"{number:02d}.wav"
@@ -114,7 +122,7 @@ def main() -> None:
         (audio_dir / f"{number:02d}.words.json").write_text(json.dumps(spoken, indent=1) + "\n", encoding="utf-8")
         seconds = len(audio) / SAMPLE_RATE
         total += seconds
-        words = len(text.split())
+        words = len(PAUSE.sub("", text).split())
         print(f"{path.name}  {seconds:6.2f}s  {words:3d} words")
     print(f"total     {total:6.2f}s  {len(segments)} segments")
 

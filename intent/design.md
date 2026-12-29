@@ -23,7 +23,8 @@ graph LR
   F --> E[Script edit]
   E -->|author approves| V[Voice]
   V --> VI[Visuals and render]
-  VI -->|author watches| P[Post]
+  VI --> W[Post text]
+  W -->|author watches and reads| P[Post]
 ```
 
 - **Fact-check sits before the edit,** so the editor polishes only claims that survived. Editing
@@ -32,6 +33,8 @@ graph LR
   the slowest loop in the pipeline. (inferred)
 - **Visuals come after voice,** because visuals are timed to the spoken words, and the timing only
   exists once there's audio. (inferred)
+- **Post text comes last,** because it describes the script the video was actually made from, and the
+  author can check it against the video in one sitting. (inferred)
 - **Timing comes from the voice step.** The voice tool knows when it speaks each word, so it records
   that beside the audio, and captions and visuals follow it. Even spacing was tried first and put
   text on screen seconds before the voice reached it.
@@ -52,7 +55,8 @@ change the words.
 | Fact-checker | Checks every claim against official AWS docs, quoting the evidence. Never edits the script | The fact-check |
 | Script editor | Applies the fact-check fixes and tightens for the ear. Adds no new facts | The final script |
 | Script reader | Runs the voice tool on the final script and checks the audio. Never changes the words | One audio file per segment |
-| Visual creator | Fills in the template's scene list from the final script and audio, then renders | The scene list and the MP4 |
+| Visual creator | Fills in the template's scene list from the final script and audio, then renders | The scene list, the MP4 and the thumbnail |
+| Post writer | Writes the title and description from the final script. Adds no new facts | The post text |
 
 The editor is called the script editor so it isn't confused with video editing, which the project
 doesn't do.
@@ -60,7 +64,8 @@ doesn't do.
 ## One folder per video
 
 Each video gets its own folder holding every stage's output: the idea, the draft script, the
-fact-check, the final script, the audio, the scene list and the render. Each stage writes exactly
+fact-check, the final script, the audio, the scene list, the render, the
+thumbnail and the post text. Each stage writes exactly
 one output and never edits another stage's, so any stage can be re-run alone, and the folder is the
 complete record of how a video was made. The file formats are documented beside the videos, not
 here, because they change with the code.
@@ -95,6 +100,22 @@ The working Kokoro setup lives in the Fattore Street repo. Calling it from there
 pipeline break whenever that repo moves or changes, and would mean this repo can't change how the
 voice step works without changing that one too. This repo keeps its own copy and is free to adapt
 it, for example to read the script from a file instead of a command-line argument.
+
+### The narrator is Kokoro's Eric voice
+The author chose Eric, an American male voice, after samples of every English Kokoro voice were made
+reading the same line. It replaces Heart, the voice the pipeline started with. Videos made before
+the change keep the old voice unless they're remade.
+
+### Pauses are written in the script
+The voice runs short sentences together, which buries a change of subject. The script marks where a
+longer pause goes, and the voice step adds the silence, so the pause survives a new recording and
+the captions and visuals stay in time. Adding silence to the audio by hand would be lost the next
+time it's made. (inferred)
+
+### The thumbnail is drawn by the template
+A thumbnail designed per video is hand editing under another name. The template draws it from the
+opening scene once everything in it has arrived, without captions, so it matches the video and costs
+nothing extra to make. (inferred)
 
 ### Word timing comes from the voice tool, not a transcriber
 Whisper was the first proposal. Transcribing audio the pipeline just made adds a second model that

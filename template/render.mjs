@@ -1,5 +1,6 @@
 // Render one video: node template/render.mjs videos/001-sqs-vs-sns
-// Checks scenes.json against the real audio before rendering, then writes <video>/<slug>.mp4.
+// Checks scenes.json against the real audio before rendering, then writes <video>/thumbnail.png and
+// <video>/<slug>.mp4. Add --thumbnail to write only the thumbnail.
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -33,8 +34,10 @@ const fail = (message) => {
   process.exit(1);
 };
 
-const videoArg = process.argv[2];
-if (!videoArg) fail("usage: node template/render.mjs <video-folder>");
+const args = process.argv.slice(2);
+const thumbnailOnly = args.includes("--thumbnail");
+const videoArg = args.find((arg) => !arg.startsWith("--"));
+if (!videoArg) fail("usage: node template/render.mjs <video-folder> [--thumbnail]");
 const videoDir = resolve(videoArg);
 const scenesPath = join(videoDir, "scenes.json");
 if (!existsSync(scenesPath)) fail(`${scenesPath} not found`);
@@ -53,12 +56,19 @@ for (const [i, scene] of props.scenes.entries()) {
   total += actual;
 }
 
-const output = join(videoDir, `${basename(videoDir)}.mp4`);
-console.log(`Rendering ${props.scenes.length} scenes, ${total.toFixed(2)}s of audio -> ${output}`);
-const result = spawnSync(
-  join(templateDir, "node_modules", ".bin", "remotion"),
-  ["render", "src/index.ts", "FattoreVideo", output, `--props=${scenesPath}`, `--public-dir=${videoDir}`, "--codec=h264"],
-  { cwd: templateDir, stdio: "inherit" },
-);
-if (result.status !== 0) fail("render failed");
-console.log(`Done: ${output} (${(statSync(output).size / 1e6).toFixed(1)} MB)`);
+const remotion = (command, composition, output, ...flags) => {
+  const result = spawnSync(
+    join(templateDir, "node_modules", ".bin", "remotion"),
+    [command, "src/index.ts", composition, output, `--props=${scenesPath}`, `--public-dir=${videoDir}`, ...flags],
+    { cwd: templateDir, stdio: "inherit" },
+  );
+  if (result.status !== 0) fail(`${command} failed`);
+  console.log(`Done: ${output} (${(statSync(output).size / 1e6).toFixed(1)} MB)`);
+};
+
+remotion("still", "FattoreThumbnail", join(videoDir, "thumbnail.png"));
+if (!thumbnailOnly) {
+  const output = join(videoDir, `${basename(videoDir)}.mp4`);
+  console.log(`Rendering ${props.scenes.length} scenes, ${total.toFixed(2)}s of audio -> ${output}`);
+  remotion("render", "FattoreVideo", output, "--codec=h264");
+}

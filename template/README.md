@@ -22,6 +22,8 @@ node template/render.mjs videos/001-sqs-vs-sns
   if they disagree or a file is missing.
 - Stops if a cue isn't in the narration or a diagram names a node that doesn't exist.
 - Writes `videos/001-sqs-vs-sns/001-sqs-vs-sns.mp4`: 1080×1920, H.264.
+- Writes `videos/001-sqs-vs-sns/thumbnail.png`: the opening scene with everything in place and no
+  captions, 1080×1920. Add `--thumbnail` to write only this, in a few seconds.
 
 To measure WAV lengths when filling in `scenes.json`:
 

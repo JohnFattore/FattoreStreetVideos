@@ -10,8 +10,7 @@ type Props = { title: string; subtitle?: string; diagram?: DiagramSpec; cues?: C
 export const HookTitle: React.FC<Props> = ({ title, subtitle, diagram, cues, words, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  // The title is up from the first frame: viewers decide to stay in the first two seconds, and the
-  // first frame is also the thumbnail.
+  // The title is up from the first frame: viewers decide to stay in the first two seconds.
   const subtitleStart = cues ? itemStarts(1, durationInFrames, fps, words, cues)[0] : 12;
   return (
     <Frame>

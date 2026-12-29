@@ -28,5 +28,5 @@ target_seconds: 95
 **Say:** So often the answer is both. Publish the order to one topic, and give shipping, email and analytics each their own queue. If analytics goes down, its messages wait, and shipping never notices.
 
 ## 7 recap
-**Screen:** One worker: queue | Tell everyone: topic | Both: topic into queues
-**Say:** One worker: queue. Tell everyone: topic. Tell everyone, and let each work at its own pace: topic into queues. Follow for more A W S.
+**Screen:** One worker per message: queue | Everyone gets a copy: topic | Both: topic into queues
+**Say:** [pause 0.4] Let's recap. [pause 0.5] If each message needs one worker, use a queue. [pause 0.35] If everyone needs a copy, use a topic. [pause 0.35] And if everyone needs a copy at their own pace, put queues behind the topic. [pause 0.35] Follow for more A W S.

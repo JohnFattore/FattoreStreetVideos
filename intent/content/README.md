@@ -26,6 +26,10 @@ question. A topic that needs more is split into several videos.
 A viewer who can't tell in two seconds what a video answers swipes past it. The script opens with
 the question or the key contrast, not an introduction. (inferred)
 
+### The recap is announced, and its points have room
+A recap that runs straight on from the last scene sounds like more explanation, and the viewer misses
+the summary. The narration pauses, says it is recapping, and pauses again between the points.
+
 ### Every claim is checked against official AWS documentation
 Applies *Accurate or it doesn't ship* from [principles](../principles.md). The check records which
 documentation backs each claim, so the author can verify it when approving the script. (inferred)

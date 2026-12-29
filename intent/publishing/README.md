@@ -25,13 +25,27 @@ means turning on its AI-generated content setting for every post. (inferred)
 Applies *A human approves before anything is public* from [principles](../principles.md). The
 author watches each finished video in full before posting it. (inferred)
 
+### Every video comes with its title and description
+A post needs words as well as a file, and writing them in the app at posting time means they're
+rushed, unchecked and lost afterwards. Each video has a written title and description, ready to
+paste. The title leads with the phrase a student would search. (inferred)
+
+### The post text claims nothing the video doesn't
+Applies *Accurate or it doesn't ship* from [principles](../principles.md). The title and description
+are public too, and a claim added there would skip the fact-check. (inferred)
+
+### Every video comes with a thumbnail
+Without one, the platform picks a frame, which may be blank or half animated. The thumbnail shows
+the video's question in type big enough to read in a grid of small pictures, and keeps clear of the
+edges a grid crops off. (inferred)
+
 ### Posting is by hand at first
 Automating posting before the format is proven automates mistakes, and posting by hand is how the
 author learns each platform. Scheduling tools come later, if at all. (inferred)
 
 ## Non-goals
 
-- **Automated posting from the pipeline, for now.** The pipeline ends at a finished, approved file.
+- **Automated posting from the pipeline, for now.** The pipeline ends at a finished, approved file with its thumbnail and post text.
   (inferred)
 
 ## Open questions

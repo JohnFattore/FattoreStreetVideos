@@ -28,6 +28,7 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - Prints each file's length and word count, plus the total.
 - Writes `01.words.json` beside each WAV: when each word is spoken, from Kokoro's own timing.
   Spelled-out acronyms are joined back up ("S Q S" becomes "SQS") because captions show them.
-- `--voice af_heart` is the default. Keep it, so every video sounds the same.
+- `[pause 0.4]` in a Say line becomes 0.4 seconds of silence. The word times account for it.
+- `--voice am_eric` is the default. Keep it, so every video sounds the same.
 
 If a word comes out wrong, fix its spelling in the script's Say line (e.g. "S Q S"), not here.

@@ -6,7 +6,7 @@
     {
       "type": "hook-title",
       "audio": "audio/01.wav",
-      "durationSeconds": 6.65,
+      "durationSeconds": 5.975,
       "props": {
         "title": "SQS vs SNS",
         "subtitle": "Queue or broadcast?",
@@ -36,7 +36,7 @@
     {
       "type": "diagram",
       "audio": "audio/02.wav",
-      "durationSeconds": 12.575,
+      "durationSeconds": 10.45,
       "props": {
         "title": "SQS: a queue",
         "diagram": {
@@ -114,7 +114,7 @@
     {
       "type": "diagram",
       "audio": "audio/03.wav",
-      "durationSeconds": 9.075,
+      "durationSeconds": 8.0,
       "props": {
         "title": "When it goes wrong",
         "diagram": {
@@ -190,7 +190,7 @@
     {
       "type": "diagram",
       "audio": "audio/04.wav",
-      "durationSeconds": 13.2,
+      "durationSeconds": 11.0,
       "props": {
         "title": "SNS: a topic",
         "diagram": {
@@ -274,7 +274,7 @@
     {
       "type": "diagram",
       "audio": "audio/05.wav",
-      "durationSeconds": 9.3,
+      "durationSeconds": 8.075,
       "props": {
         "title": "The catch",
         "diagram": {
@@ -339,7 +339,7 @@
     {
       "type": "diagram",
       "audio": "audio/06.wav",
-      "durationSeconds": 13.25,
+      "durationSeconds": 11.275,
       "props": {
         "title": "Use both: fan-out",
         "diagram": {
@@ -488,14 +488,14 @@
     {
       "type": "recap",
       "audio": "audio/07.wav",
-      "durationSeconds": 9.975,
+      "durationSeconds": 16.425,
       "props": {
         "points": [
-          {"text": "One worker: queue", "icon": "queue"},
-          {"text": "Tell everyone: topic", "icon": "topic"},
+          {"text": "One worker per message: queue", "icon": "queue"},
+          {"text": "Everyone gets a copy: topic", "icon": "topic"},
           {"text": "Both: topic into queues", "icon": "topic-to-queues"}
         ],
-        "cues": ["one worker", "tell everyone", "tell everyone#2"]
+        "cues": ["if each message", "if everyone", "and if everyone"]
       }
     }
   ]

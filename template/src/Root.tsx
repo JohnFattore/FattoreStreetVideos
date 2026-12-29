@@ -1,6 +1,7 @@
 import { Composition, staticFile, type CalculateMetadataFunction } from "remotion";
 import { checkCues } from "./cues";
 import { SCENE_TYPES, type Scene, type VideoProps, type Word } from "./types";
+import { Thumbnail } from "./Thumbnail";
 import { Video, sceneFrames } from "./Video";
 
 // Placeholder shown in the studio when no video's scenes.json is passed in.
@@ -56,14 +57,26 @@ const calculateMetadata: CalculateMetadataFunction<VideoProps> = async ({ props 
 };
 
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="FattoreVideo"
-    component={Video}
-    defaultProps={sample}
-    calculateMetadata={calculateMetadata}
-    fps={30}
-    width={1080}
-    height={1920}
-    durationInFrames={1}
-  />
+  <>
+    <Composition
+      id="FattoreVideo"
+      component={Video}
+      defaultProps={sample}
+      calculateMetadata={calculateMetadata}
+      fps={30}
+      width={1080}
+      height={1920}
+      durationInFrames={1}
+    />
+    <Composition
+      id="FattoreThumbnail"
+      component={Thumbnail}
+      defaultProps={sample}
+      calculateMetadata={calculateMetadata}
+      fps={30}
+      width={1080}
+      height={1920}
+      durationInFrames={1}
+    />
+  </>
 );

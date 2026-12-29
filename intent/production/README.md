@@ -23,6 +23,10 @@ A robotic voice loses viewers, but chasing studio quality means paid tools, whic
 in [principles](../principles.md) rules out. The bar is a voice the author would listen to for a
 minute without wincing.
 
+### Every video is read by the same voice
+A narrator who changes from one video to the next makes the channel feel like unrelated clips. The
+author picks the voice once, and a video uses another only when the author asks for it. (inferred)
+
 ### Videos are vertical
 TikTok, Reels and Shorts are all vertical, and *One file, every platform* in
 [principles](../principles.md) needs one format they all accept. (inferred)

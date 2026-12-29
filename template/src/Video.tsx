@@ -10,7 +10,7 @@ import type { Scene, VideoProps } from "./types";
 
 export const sceneFrames = (scene: Scene, fps: number) => Math.ceil(scene.durationSeconds * fps);
 
-const SceneBody: React.FC<{ scene: Scene; frames: number }> = ({ scene, frames }) => {
+export const SceneBody: React.FC<{ scene: Scene; frames: number }> = ({ scene, frames }) => {
   const words = scene.words ?? [];
   switch (scene.type) {
     case "hook-title":
