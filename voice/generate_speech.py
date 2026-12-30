@@ -29,6 +29,7 @@ MAX_TAKES = 4  # recordings of a line before giving up on a match
 EDGE_SECONDS = 0.04  # kept on each side of trimmed speech, so soft consonants aren't clipped
 SEGMENT = re.compile(r"^## (\d+) (\S+)\s*$", re.MULTILINE)
 PAUSE = re.compile(r"\[pause (\d+(?:\.\d+)?)\]")  # "[pause 0.4]": seconds of added silence
+TAKE = re.compile(r"^\[take ([1-9]\d*)\]\s*")  # "[take 6]" before a line: which reading of it to start from
 SPELLED = re.compile(r"\b[A-Z](?: [A-Z]\b)+")  # "S Q S"
 DIGITS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten"}
 SPOKEN_DIGITS = {"EC two": "EC2", "S three": "S3"}  # names the script spells for the ear
@@ -47,8 +48,9 @@ def parse_segments(script: str) -> list[tuple[int, str]]:
         say = SAY.findall(body)
         if len(say) != 1:
             sys.exit(f"error: segment {heading.group(1)} needs exactly one **Say:** line, found {len(say)}")
-        if re.search(r"[\[\]]", PAUSE.sub("", say[0])):
-            sys.exit(f"error: segment {heading.group(1)} has a bad marker in its **Say:** line. Pauses look like [pause 0.4]")
+        lines = [TAKE.sub("", part.strip()) for part in PAUSE.split(say[0])]
+        if any(re.search(r"[\[\]]", line) for line in lines):
+            sys.exit(f"error: segment {heading.group(1)} has a bad marker in its **Say:** line. Use [pause 0.4], or [take 2] at the start of a line")
         segments.append((int(heading.group(1)), say[0].strip()))
     numbers = [number for number, _ in segments]
     if numbers != list(range(1, len(numbers) + 1)):
@@ -159,6 +161,12 @@ def main() -> None:
         (number, [float(part) if index % 2 else written(part.strip()) for index, part in enumerate(PAUSE.split(text)) if part.strip()])
         for number, text in segments
     ]
+    first_take = {}
+    for number, pieces in planned:
+        for index, piece in enumerate(pieces):
+            if isinstance(piece, str) and (marker := TAKE.match(piece)):
+                first_take[number, index] = int(marker.group(1)) - 1
+                pieces[index] = piece[marker.end() :]
     waiting = {(number, index): piece for number, pieces in planned for index, piece in enumerate(pieces) if isinstance(piece, str)}
     silent = {number for number, _ in planned} - {number for number, _ in waiting}
     if silent:
@@ -170,7 +178,8 @@ def main() -> None:
     for take in range(MAX_TAKES):
         voice = load_voice(VOICE_MODEL)
         for (number, index), line in waiting.items():
-            mx.random.seed(take * 10000 + number * 100 + index)  # the same script gives the same reading
+            reading = first_take.get((number, index), 0) + take
+            mx.random.seed(reading * 10000 + number * 100 + index)  # the same script gives the same reading
             results = voice.generate(text=line, voice=args.voice, lang_code="English", instruct=STYLE, temperature=TEMPERATURE)
             audio = np.concatenate([np.asarray(result.audio, dtype=np.float32).reshape(-1) for result in results])
             spoken[number, index] = speed_up(trim(audio), SPEED)
@@ -182,7 +191,7 @@ def main() -> None:
         mx.clear_cache()
         waiting = {key: line for key, line in waiting.items() if comparable(heard[key]) != comparable(line)}
         for key, line in waiting.items():
-            print(f"take {take + 1}, segment {key[0]}: expected {line!r}, heard {heard[key]!r}")
+            print(f"take {first_take.get(key, 0) + take + 1}, segment {key[0]}: expected {line!r}, heard {heard[key]!r}")
         if not waiting:
             break
     else:
