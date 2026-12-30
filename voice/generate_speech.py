@@ -1,4 +1,4 @@
-"""Read a video's final-script.md and write one WAV per segment with Kokoro.
+"""Read a video's final-script.md and write one WAV per segment with Qwen3-TTS.
 
 Usage: uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 Writes <video>/audio/01.wav, 02.wav, ... and prints each file's length. Beside each WAV it writes
@@ -15,10 +15,23 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-SAMPLE_RATE = 24000  # Kokoro's native rate
-TAIL_SILENCE_SECONDS = 0.35  # breathing room before the next scene starts
+VOICE_MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit"
+ALIGNER_MODEL = "mlx-community/Qwen3-ForcedAligner-0.6B-8bit"
+CHECKER_MODEL = "mlx-community/whisper-large-v3-turbo-asr-fp16"
+STYLE = "Speak in a calm, even, matter-of-fact tone at a steady pace, like a clear technical narrator."
+TEMPERATURE = 0.6  # below the model's 0.9, so readings vary less from line to line
+SAMPLE_RATE = 24000  # Qwen3-TTS's native rate
+LISTENER_RATE = 16000  # what the aligner and the checker expect
+SCENE_GAP_SECONDS = 0.45  # silence at the end of each WAV, before the next scene starts
+MAX_GAP_SECONDS = 0.35  # longest silence the voice may leave inside a line; [pause] markers are separate
+SPEED = 1.5  # how much faster than the voice's own pace; scripted pauses and scene gaps keep their length
+MAX_TAKES = 4  # recordings of a line before giving up on a match
+EDGE_SECONDS = 0.04  # kept on each side of trimmed speech, so soft consonants aren't clipped
 SEGMENT = re.compile(r"^## (\d+) (\S+)\s*$", re.MULTILINE)
 PAUSE = re.compile(r"\[pause (\d+(?:\.\d+)?)\]")  # "[pause 0.4]": seconds of added silence
+SPELLED = re.compile(r"\b[A-Z](?: [A-Z]\b)+")  # "S Q S"
+DIGITS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten"}
+SPOKEN_DIGITS = {"EC two": "EC2", "S three": "S3"}  # names the script spells for the ear
 SAY = re.compile(r"^\*\*Say:\*\*\s*(.+)$", re.MULTILINE)
 
 
@@ -43,48 +56,92 @@ def parse_segments(script: str) -> list[tuple[int, str]]:
     return segments
 
 
-def spoken_words(tokens, offset: float) -> list[dict]:
-    """Turn Kokoro's tokens into caption words: {text, start, end} in seconds.
+def written(text: str) -> str:
+    """Turn the script's spelled-out names back into written ones: "E C S" to "ECS", "E C two" to "EC2".
 
-    Tokens split punctuation and hyphens off, so they're joined until the next space. Acronyms are
-    spelled out for the voice ("S Q S"), so runs of single capitals are joined back into "SQS".
+    Qwen reads the written form correctly, and captions show it.
     """
-    words: list[dict] = []
-    fresh = True
-    for token in tokens:
-        if fresh:
-            words.append({"text": "", "start": None, "end": None})
-        word = words[-1]
-        word["text"] += token.text
-        if token.start_ts is not None and token.end_ts is not None:
-            if word["start"] is None:
-                word["start"] = token.start_ts + offset
-            word["end"] = token.end_ts + offset
-        fresh = bool(token.whitespace)
+    text = SPELLED.sub(lambda match: match.group().replace(" ", ""), text)
+    for spoken, name in SPOKEN_DIGITS.items():
+        text = re.sub(rf"\b{spoken}\b", name, text)
+    return text
 
-    merged: list[dict] = []
-    in_acronym = False
-    for word in words:
-        letter = re.match(r"^[A-Z](?![A-Za-z])", word["text"]) is not None
-        if letter and in_acronym:
-            merged[-1]["text"] += word["text"]
-            merged[-1]["end"] = word["end"] if word["end"] is not None else merged[-1]["end"]
-        else:
-            merged.append(dict(word))
-        in_acronym = letter and len(word["text"]) == 1
 
-    for index, word in enumerate(merged):
-        if word["start"] is None or word["end"] is None:
-            sys.exit(f"error: Kokoro gave no timing for {word['text']!r} (word {index + 1})")
-        word["start"], word["end"] = round(word["start"], 3), round(word["end"], 3)
-    return merged
+def comparable(text: str) -> list[str]:
+    """Reduce text to bare words, so only a real difference in what was said counts."""
+    words = re.sub(r"[^a-z0-9 ]", "", re.sub(r"[-\u2013\u2014]", " ", text.lower())).split()
+    return [DIGITS.get(word, word) for word in words]
+
+
+def resample(audio: np.ndarray) -> np.ndarray:
+    times = np.arange(len(audio) * LISTENER_RATE // SAMPLE_RATE) / LISTENER_RATE
+    return np.interp(times, np.arange(len(audio)) / SAMPLE_RATE, audio).astype(np.float32)
+
+
+def trim(audio: np.ndarray) -> np.ndarray:
+    """Cut the silence the model leaves before and after speech, and shorten long gaps inside it."""
+    frame = SAMPLE_RATE // 100
+    frames = audio[: len(audio) // frame * frame].reshape(-1, frame)
+    loudness = np.sqrt((frames**2).mean(axis=1))
+    loud = np.flatnonzero(loudness > loudness.max() * 0.02)
+    if len(loud) == 0:
+        sys.exit("error: the voice produced only silence")
+    edge = int(SAMPLE_RATE * EDGE_SECONDS)
+    keep = np.ones(len(audio), dtype=bool)
+    keep[: max(0, loud[0] * frame - edge)] = False
+    keep[(loud[-1] + 1) * frame + edge :] = False
+    half = int(SAMPLE_RATE * MAX_GAP_SECONDS / 2)
+    voiced = np.flatnonzero(loudness > loudness.max() * 0.05)  # higher than above, so a breath counts as a gap
+    for before, after in zip(voiced, voiced[1:]):
+        start, end = (before + 1) * frame + half, after * frame - half
+        if end > start:
+            keep[start:end] = False  # from the middle, so the word on each side fades naturally
+    return audio[keep]
+
+
+def speed_up(audio: np.ndarray, rate: float) -> np.ndarray:
+    """Play speech faster at the same pitch, by overlapping short slices that line up (WSOLA)."""
+    size, reach = SAMPLE_RATE * 3 // 100, SAMPLE_RATE // 100  # 30 ms slices, moved up to 10 ms to line up
+    hop = size // 2
+    window = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(size) / size)
+    count = int(len(audio) / rate) // hop
+    source = np.pad(audio, (reach, 2 * size + 2 * reach))
+    result, weight = np.zeros((count + 1) * hop), np.zeros((count + 1) * hop)
+    start = reach
+    for index in range(count):
+        if index:
+            follows = source[start + hop : start + hop + size]  # what would come next at normal speed
+            first = int(index * hop * rate)
+            nearby = source[first : first + size + 2 * reach]
+            energy = np.convolve(nearby**2, np.ones(size), "valid")
+            start = first + int(np.argmax(np.correlate(nearby, follows, "valid") / np.sqrt(energy + 1e-8)))
+        result[index * hop : index * hop + size] += source[start : start + size] * window
+        weight[index * hop : index * hop + size] += window
+    return (result / np.maximum(weight, 0.1)).astype(np.float32)
+
+
+def align(aligner, audio: np.ndarray, text: str, offset: float) -> list[dict]:
+    """Find when each word is spoken: {text, start, end} in seconds, with the script's punctuation."""
+    length = len(audio) / SAMPLE_RATE
+    found = list(aligner.generate(audio=resample(audio), text=text, language="English"))
+    words = text.split()
+    plain = [re.sub(r"[^\w']", "", word) for word in words]
+    if plain != [item.text for item in found]:
+        sys.exit(f"error: the aligner split {text!r} into different words: {[item.text for item in found]}")
+    return [
+        {
+            "text": word,
+            "start": round(min(item.start_time, length) + offset, 3),
+            "end": round(min(item.end_time, length) + offset, 3),
+        }
+        for word, item in zip(words, found)
+    ]
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("video_dir", type=Path, help="the video's folder, containing final-script.md")
-    parser.add_argument("--voice", default="am_eric", help="Kokoro voice ID (default: am_eric)")
-    parser.add_argument("--lang", default="a", help="Kokoro language code (default: a, American English)")
+    parser.add_argument("--voice", default="ryan", help="Qwen3-TTS voice (default: ryan)")
     args = parser.parse_args()
 
     script_path = args.video_dir / "final-script.md"
@@ -92,39 +149,77 @@ def main() -> None:
         sys.exit(f"error: {script_path} not found")
     segments = parse_segments(script_path.read_text(encoding="utf-8"))
 
-    from kokoro import KPipeline  # slow import; only after the script parses
+    import mlx.core as mx  # slow imports; only after the script parses
+    from mlx_audio.stt.utils import load_model as load_listener
+    from mlx_audio.tts.utils import load_model as load_voice
 
-    pipeline = KPipeline(lang_code=args.lang, repo_id="hexgrad/Kokoro-82M", device="cpu")
+    # Each segment is a list of pieces: seconds of silence, or a line to say.
+    # Splitting on a pattern with one group alternates text, pause, text, pause, ..., text.
+    planned = [
+        (number, [float(part) if index % 2 else written(part.strip()) for index, part in enumerate(PAUSE.split(text)) if part.strip()])
+        for number, text in segments
+    ]
+    waiting = {(number, index): piece for number, pieces in planned for index, piece in enumerate(pieces) if isinstance(piece, str)}
+    silent = {number for number, _ in planned} - {number for number, _ in waiting}
+    if silent:
+        sys.exit(f"error: segments with nothing to say: {sorted(silent)}")
 
+    # The voice sometimes adds or drops words, so every line is heard back and retaken until it matches.
+    # The models take turns, because together they don't fit in 8 GB.
+    spoken: dict = {}
+    for take in range(MAX_TAKES):
+        voice = load_voice(VOICE_MODEL)
+        for (number, index), line in waiting.items():
+            mx.random.seed(take * 10000 + number * 100 + index)  # the same script gives the same reading
+            results = voice.generate(text=line, voice=args.voice, lang_code="English", instruct=STYLE, temperature=TEMPERATURE)
+            audio = np.concatenate([np.asarray(result.audio, dtype=np.float32).reshape(-1) for result in results])
+            spoken[number, index] = speed_up(trim(audio), SPEED)
+        del voice
+        mx.clear_cache()
+        checker = load_listener(CHECKER_MODEL)
+        heard = {key: checker.generate(resample(spoken[key]), language="en").text.strip() for key in waiting}
+        del checker
+        mx.clear_cache()
+        waiting = {key: line for key, line in waiting.items() if comparable(heard[key]) != comparable(line)}
+        for key, line in waiting.items():
+            print(f"take {take + 1}, segment {key[0]}: expected {line!r}, heard {heard[key]!r}")
+        if not waiting:
+            break
+    else:
+        sys.exit(f"error: {len(waiting)} line(s) never matched the script in {MAX_TAKES} takes. No audio was replaced.")
+
+    recorded = [
+        (number, [(piece, spoken[number, index]) if isinstance(piece, str) else piece for index, piece in enumerate(pieces)])
+        for number, pieces in planned
+    ]
+    aligner = load_listener(ALIGNER_MODEL)
+
+    finished = []
+    for number, pieces in recorded:
+        chunks, words = [], []
+        for piece in [*pieces, SCENE_GAP_SECONDS]:
+            if isinstance(piece, float):
+                chunks.append(np.zeros(round(SAMPLE_RATE * piece), dtype=np.float32))
+            else:
+                line, audio = piece
+                words += align(aligner, audio, line, sum(len(chunk) for chunk in chunks) / SAMPLE_RATE)
+                chunks.append(audio)
+        finished.append((number, np.concatenate(chunks), words))
+
+    # Old audio is replaced only once all the new audio exists.
     audio_dir = args.video_dir / "audio"
     audio_dir.mkdir(exist_ok=True)
     for stale in [*audio_dir.glob("*.wav"), *audio_dir.glob("*.words.json")]:
         stale.unlink()
-
-    tail = np.zeros(int(SAMPLE_RATE * TAIL_SILENCE_SECONDS), dtype=np.float32)
     total = 0.0
-    for number, text in segments:
-        chunks, spoken = [], []
-        # Splitting on a pattern with one group alternates text, pause, text, pause, ..., text.
-        for index, part in enumerate(PAUSE.split(text)):
-            if index % 2:
-                chunks.append(np.zeros(round(SAMPLE_RATE * float(part)), dtype=np.float32))
-            elif part.strip():
-                for result in pipeline(part.strip(), voice=args.voice):
-                    offset = sum(len(chunk) for chunk in chunks) / SAMPLE_RATE
-                    spoken += spoken_words(result.tokens, offset)
-                    chunks.append(np.asarray(result.audio, dtype=np.float32))
-        if not spoken:
-            sys.exit(f"error: Kokoro produced no audio for segment {number}")
-        audio = np.concatenate([*chunks, tail])
+    for number, audio, words in finished:
         path = audio_dir / f"{number:02d}.wav"
         sf.write(path, audio, SAMPLE_RATE, subtype="PCM_16")
-        (audio_dir / f"{number:02d}.words.json").write_text(json.dumps(spoken, indent=1) + "\n", encoding="utf-8")
+        (audio_dir / f"{number:02d}.words.json").write_text(json.dumps(words, indent=1) + "\n", encoding="utf-8")
         seconds = len(audio) / SAMPLE_RATE
         total += seconds
-        words = len(PAUSE.sub("", text).split())
-        print(f"{path.name}  {seconds:6.2f}s  {words:3d} words")
-    print(f"total     {total:6.2f}s  {len(segments)} segments")
+        print(f"{path.name}  {seconds:6.2f}s  {len(words):3d} words")
+    print(f"total     {total:6.2f}s  {len(finished)} segments")
 
 
 if __name__ == "__main__":

@@ -62,12 +62,12 @@ target_seconds: 75
   - `recap`: `Point | Point | Point`
 - **Say** is exactly what the voice reads, written for the ear: acronyms spelled the way they're
   spoken ("S Q S"), numbers as words where it helps, no symbols, no parentheses.
-- `[pause 0.4]` in a **Say** line adds that many seconds of silence, on top of the voice's natural
-  break between sentences. It isn't spoken or captioned. Put it between sentences, or at the start
+- `[pause 0.4]` in a **Say** line adds that many seconds of silence. Without one, the voice takes its
+  own natural break between sentences. It isn't spoken or captioned. Put it between sentences, or at the start
   of the line. Use it to set off a change of subject, such as the recap: "[pause 0.4] Let's recap.
   [pause 0.5] ..."
 - Scene types: `hook-title`, `diagram`, `side-by-side`, `recap`.
-- The segments' **Say** lines add up to roughly 150 words for a 60-second video, and 230 for 95.
+- The segments' **Say** lines add up to roughly 195 words for a 60-second video, and 305 for 95.
 
 ## factcheck.md
 
