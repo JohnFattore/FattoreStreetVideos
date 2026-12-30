@@ -37,6 +37,11 @@ of subject, such as the recap, gets a clearly longer pause.
 A narrator who changes from one video to the next makes the channel feel like unrelated clips. The
 author picks the voice once, and a video uses another only when the author asks for it. (inferred)
 
+### A symbol shows what the thing really is
+Video 002 first drew containers as envelopes, which tells a student that ECS sends messages to
+Fargate. Anything that moves in a diagram carries a symbol for what it is, so a container never looks
+like a message.
+
 ### Videos are vertical
 TikTok, Reels and Shorts are all vertical, and *One file, every platform* in
 [principles](../principles.md) needs one format they all accept. (inferred)

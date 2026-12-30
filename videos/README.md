@@ -167,4 +167,5 @@ The canvas is 900 px wide and 880 tall unless `height` says otherwise.
   the center. `at` is when it enters. `tone: "problem"` marks a dead-letter queue.
 - **Messages** appear at `from` and follow their `steps`: `to` moves one, `look` makes it `hidden`,
   `gone`, `lost` or `normal`. Slot 0 is the front of a queue, on the right.
+  They're drawn as envelopes. For anything else that moves, set `icon`, such as `"icon": "container"`.
 - **Notes** are short labels that can leave again with `until`.

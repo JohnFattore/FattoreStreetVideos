@@ -18,6 +18,7 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   analytics: <path d="M4 20V11M10 20V5M16 20v-7M21 20H2" />,
+  container: <path d="M2.5 6h19v12h-19zM7.25 9v6M12 9v6M16.75 9v6" />,
   app: <path d="M3 5h18v14H3zM3 9h18M9 13l-2 2 2 2M15 13l2 2-2 2" />,
 };
 

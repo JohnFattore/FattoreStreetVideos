@@ -77,7 +77,7 @@ const Message: React.FC<{ message: DiagramMessage; nodes: Map<string, DiagramNod
         justifyContent: "center",
       }}
     >
-      <Icon name="email" color={colors.background} size={36} />
+      <Icon name={message.icon ?? "email"} color={colors.background} size={36} />
     </div>
   );
 };
