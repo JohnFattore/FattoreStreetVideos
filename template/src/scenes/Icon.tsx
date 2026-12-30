@@ -33,6 +33,17 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   write: <path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4" />,
   app: <path d="M3 5h18v14H3zM3 9h18M9 13l-2 2 2 2M15 13l2 2-2 2" />,
+  file: <path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 12.5h7M8.5 16.5h7" />,
+  bucket: (
+    <>
+      <ellipse cx="12" cy="5.5" rx="8.5" ry="3" />
+      <path d="M3.5 5.5 6 19.5c.3 1.2 2.9 2 6 2s5.7-.8 6-2l2.5-14" />
+    </>
+  ),
+  building: <path d="M5 21.5v-19h14v19M2.5 21.5h19M9 7h1.5M13.5 7H15M9 11.5h1.5M13.5 11.5H15M10 21.5V16h4v5.5" />,
+  routes: <path d="M2.5 12H9M9 12c4 0 4-6 8-6h4M9 12c4 0 4 6 8 6h4M18 3l3 3-3 3M18 15l3 3-3 3" />,
+  gateway: <path d="M2 21.5h20M4.5 21.5V11a7.5 7.5 0 0 1 15 0v10.5M8.5 21.5V11a3.5 3.5 0 0 1 7 0v10.5" />,
+  plug: <path d="M8.5 2.5V8M15.5 2.5V8M5.5 8h13v3.5a6.5 6.5 0 0 1-13 0zM12 18v4" />,
 };
 
 export const Icon: React.FC<{ name: IconName; color: string; size: number }> = ({ name, color, size }) => (

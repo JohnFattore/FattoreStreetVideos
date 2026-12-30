@@ -1,0 +1,791 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 5.685,
+      "props": {
+        "title": "Gateway vs interface endpoint",
+        "subtitle": "A free route, or a private IP you pay for?",
+        "cues": [
+          "One"
+        ],
+        "diagram": {
+          "height": 205,
+          "nodes": [
+            {
+              "id": "r",
+              "kind": "box",
+              "x": 125,
+              "y": 75,
+              "label": "Route",
+              "icon": "routes",
+              "at": "route"
+            },
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 450,
+              "y": 75,
+              "label": "Your app",
+              "icon": "app"
+            },
+            {
+              "id": "ip",
+              "kind": "box",
+              "x": 775,
+              "y": 75,
+              "label": "Private IP",
+              "icon": "plug",
+              "at": "private IP"
+            }
+          ],
+          "edges": [
+            {
+              "from": "app",
+              "to": "r"
+            },
+            {
+              "from": "app",
+              "to": "ip"
+            }
+          ],
+          "notes": [
+            {
+              "text": "free",
+              "x": 125,
+              "y": 152,
+              "at": "route",
+              "tone": "good"
+            },
+            {
+              "text": "paid",
+              "x": 775,
+              "y": 152,
+              "at": "pay",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 18.45,
+      "props": {
+        "title": "Gateway endpoint: a route",
+        "diagram": {
+          "height": 825,
+          "nodes": [
+            {
+              "id": "v0",
+              "kind": "point",
+              "x": 20,
+              "y": 40,
+              "at": "VPC"
+            },
+            {
+              "id": "v1",
+              "kind": "point",
+              "x": 880,
+              "y": 40,
+              "at": "VPC"
+            },
+            {
+              "id": "v2",
+              "kind": "point",
+              "x": 880,
+              "y": 480,
+              "at": "VPC"
+            },
+            {
+              "id": "v3",
+              "kind": "point",
+              "x": 20,
+              "y": 480,
+              "at": "VPC"
+            },
+            {
+              "id": "sub0",
+              "kind": "point",
+              "x": 60,
+              "y": 110,
+              "at": "private subnet"
+            },
+            {
+              "id": "sub1",
+              "kind": "point",
+              "x": 840,
+              "y": 110,
+              "at": "private subnet"
+            },
+            {
+              "id": "sub2",
+              "kind": "point",
+              "x": 840,
+              "y": 330,
+              "at": "private subnet"
+            },
+            {
+              "id": "sub3",
+              "kind": "point",
+              "x": 60,
+              "y": 330,
+              "at": "private subnet"
+            },
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 215,
+              "y": 225,
+              "label": "Order app",
+              "icon": "app",
+              "at": "order app"
+            },
+            {
+              "id": "rt",
+              "kind": "box",
+              "x": 640,
+              "y": 225,
+              "label": "Route table",
+              "icon": "routes",
+              "at": "route table"
+            },
+            {
+              "id": "gw",
+              "kind": "box",
+              "x": 640,
+              "y": 480,
+              "label": " ",
+              "icon": "gateway",
+              "at": "gateway endpoint"
+            },
+            {
+              "id": "s3",
+              "kind": "box",
+              "x": 470,
+              "y": 740,
+              "label": "S3",
+              "icon": "bucket",
+              "at": "S3"
+            },
+            {
+              "id": "ddb",
+              "kind": "box",
+              "x": 765,
+              "y": 740,
+              "label": "DynamoDB",
+              "icon": "database",
+              "at": "DynamoDB"
+            },
+            {
+              "id": "op",
+              "kind": "box",
+              "x": 135,
+              "y": 650,
+              "label": "On premises",
+              "icon": "building",
+              "at": "from on premises"
+            },
+            {
+              "id": "a1",
+              "kind": "point",
+              "x": 370,
+              "y": 225,
+              "at": 999
+            },
+            {
+              "id": "a2",
+              "kind": "point",
+              "x": 482,
+              "y": 225,
+              "at": 999
+            },
+            {
+              "id": "r1",
+              "kind": "point",
+              "x": 640,
+              "y": 325,
+              "at": 999
+            },
+            {
+              "id": "r2",
+              "kind": "point",
+              "x": 640,
+              "y": 382,
+              "at": 999
+            },
+            {
+              "id": "g1",
+              "kind": "point",
+              "x": 592,
+              "y": 555,
+              "at": 999
+            },
+            {
+              "id": "o1",
+              "kind": "point",
+              "x": 290,
+              "y": 598,
+              "at": 999
+            },
+            {
+              "id": "o2",
+              "kind": "point",
+              "x": 472,
+              "y": 537,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "v0",
+              "to": "v1"
+            },
+            {
+              "from": "v1",
+              "to": "v2"
+            },
+            {
+              "from": "v2",
+              "to": "v3"
+            },
+            {
+              "from": "v3",
+              "to": "v0"
+            },
+            {
+              "from": "sub0",
+              "to": "sub1"
+            },
+            {
+              "from": "sub1",
+              "to": "sub2"
+            },
+            {
+              "from": "sub2",
+              "to": "sub3"
+            },
+            {
+              "from": "sub3",
+              "to": "sub0"
+            },
+            {
+              "from": "app",
+              "to": "rt"
+            },
+            {
+              "from": "rt",
+              "to": "gw"
+            },
+            {
+              "from": "gw",
+              "to": "s3",
+              "at": "and on"
+            },
+            {
+              "from": "gw",
+              "to": "ddb"
+            },
+            {
+              "from": "op",
+              "to": "gw",
+              "until": "stopped+0.1"
+            }
+          ],
+          "messages": [
+            {
+              "from": "a1",
+              "icon": "file",
+              "at": "saves",
+              "steps": [
+                {
+                  "at": "sends",
+                  "to": "a2",
+                  "seconds": 0.4
+                },
+                {
+                  "at": "gateway endpoint-0.05",
+                  "to": "a2",
+                  "seconds": 0.2,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "r1",
+              "icon": "file",
+              "at": "gateway endpoint",
+              "steps": [
+                {
+                  "at": "gateway endpoint+0.2",
+                  "to": "r2",
+                  "seconds": 0.4
+                },
+                {
+                  "at": "and on",
+                  "to": "r2",
+                  "seconds": 0.2,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "g1",
+              "icon": "file",
+              "at": "and on+0.1",
+              "steps": [
+                {
+                  "at": "on to",
+                  "to": "s3",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "And only",
+                  "to": "s3",
+                  "seconds": 0.4,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "file",
+              "at": "from on premises+0.2",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "premises",
+                  "to": "o2",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "stopped",
+                  "to": "o2",
+                  "seconds": 0.9,
+                  "look": "lost"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "VPC",
+              "x": 110,
+              "y": 13,
+              "at": "VPC",
+              "until": "inside its own"
+            },
+            {
+              "text": "its own VPC",
+              "x": 180,
+              "y": 13,
+              "at": "inside its own",
+              "tone": "good"
+            },
+            {
+              "text": "Private subnet",
+              "x": 240,
+              "y": 83,
+              "at": "private subnet"
+            },
+            {
+              "text": "AWS services",
+              "x": 617,
+              "y": 712,
+              "at": "AWS services",
+              "until": "S3"
+            },
+            {
+              "text": "Gateway endpoint",
+              "x": 320,
+              "y": 405,
+              "at": "gateway endpoint"
+            },
+            {
+              "text": "stopped",
+              "x": 400,
+              "y": 575,
+              "at": "stopped+0.2",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 14.34,
+      "props": {
+        "title": "Interface endpoint: a private IP",
+        "diagram": {
+          "height": 856,
+          "nodes": [
+            {
+              "id": "sub0",
+              "kind": "point",
+              "x": 20,
+              "y": 215,
+              "at": 0
+            },
+            {
+              "id": "sub1",
+              "kind": "point",
+              "x": 880,
+              "y": 215,
+              "at": 0
+            },
+            {
+              "id": "sub2",
+              "kind": "point",
+              "x": 880,
+              "y": 675,
+              "at": 0
+            },
+            {
+              "id": "sub3",
+              "kind": "point",
+              "x": 20,
+              "y": 675,
+              "at": 0
+            },
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 215,
+              "y": 320,
+              "label": "Order app",
+              "icon": "app"
+            },
+            {
+              "id": "qe",
+              "kind": "box",
+              "x": 215,
+              "y": 530,
+              "label": "SQS endpoint",
+              "icon": "plug",
+              "at": "interface endpoint"
+            },
+            {
+              "id": "qj",
+              "kind": "point",
+              "x": 215,
+              "y": 804,
+              "at": "SQS-0.3"
+            },
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 140,
+              "y": 804,
+              "label": "SQS",
+              "slots": 3,
+              "at": "SQS-0.3"
+            },
+            {
+              "id": "op",
+              "kind": "box",
+              "x": 640,
+              "y": 70,
+              "label": "On premises",
+              "icon": "building",
+              "at": "On-premises"
+            },
+            {
+              "id": "j",
+              "kind": "point",
+              "x": 640,
+              "y": 215,
+              "at": "VPN"
+            },
+            {
+              "id": "se",
+              "kind": "box",
+              "x": 640,
+              "y": 530,
+              "label": "S3 endpoint",
+              "icon": "plug",
+              "at": "through"
+            },
+            {
+              "id": "s3",
+              "kind": "box",
+              "x": 640,
+              "y": 786,
+              "label": "S3",
+              "icon": "bucket",
+              "at": "S3"
+            },
+            {
+              "id": "a1",
+              "kind": "point",
+              "x": 215,
+              "y": 392,
+              "at": 999
+            },
+            {
+              "id": "e1",
+              "kind": "point",
+              "x": 215,
+              "y": 460,
+              "at": 999
+            },
+            {
+              "id": "e2",
+              "kind": "point",
+              "x": 215,
+              "y": 628,
+              "at": 999
+            },
+            {
+              "id": "p1",
+              "kind": "point",
+              "x": 640,
+              "y": 140,
+              "at": 999
+            },
+            {
+              "id": "jin",
+              "kind": "point",
+              "x": 640,
+              "y": 270,
+              "at": 999
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 640,
+              "y": 460,
+              "at": 999
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 640,
+              "y": 628,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "sub0",
+              "to": "sub1"
+            },
+            {
+              "from": "sub1",
+              "to": "sub2"
+            },
+            {
+              "from": "sub2",
+              "to": "sub3"
+            },
+            {
+              "from": "sub3",
+              "to": "sub0"
+            },
+            {
+              "from": "app",
+              "to": "qe",
+              "at": "behind"
+            },
+            {
+              "from": "qe",
+              "to": "qj"
+            },
+            {
+              "from": "op",
+              "to": "j"
+            },
+            {
+              "from": "j",
+              "to": "se"
+            },
+            {
+              "from": "se",
+              "to": "s3"
+            }
+          ],
+          "messages": [
+            {
+              "from": "a1",
+              "icon": "email",
+              "at": "sends",
+              "steps": [
+                {
+                  "at": "sends+0.15",
+                  "to": "e1",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "SQS-0.05",
+                  "to": "e1",
+                  "seconds": 0.15,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "e2",
+              "icon": "email",
+              "at": "SQS",
+              "steps": [
+                {
+                  "at": "SQS+0.2",
+                  "to": "q",
+                  "seconds": 0.45,
+                  "slot": 0
+                }
+              ]
+            },
+            {
+              "from": "p1",
+              "icon": "file",
+              "at": "VPN+0.2",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "Direct",
+                  "to": "jin",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "separate+0.1",
+                  "to": "b1",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "endpoint#2-0.05",
+                  "to": "b1",
+                  "seconds": 0.15,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "b2",
+              "icon": "file",
+              "at": "endpoint#2",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "endpoint#2+0.15",
+                  "to": "s3",
+                  "seconds": 0.4
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Private subnet",
+              "x": 200,
+              "y": 188,
+              "at": 0
+            },
+            {
+              "text": "Private IP",
+              "x": 345,
+              "y": 603,
+              "at": "private IP",
+              "tone": "good"
+            },
+            {
+              "text": "Security group",
+              "x": 215,
+              "y": 397,
+              "at": "security group"
+            },
+            {
+              "text": "Powered by PrivateLink",
+              "x": 615,
+              "y": 502,
+              "at": "powered",
+              "until": "On-premises"
+            },
+            {
+              "text": "many AWS services",
+              "x": 450,
+              "y": 770,
+              "at": "many AWS",
+              "until": "app sends"
+            },
+            {
+              "text": "VPN or Direct Connect",
+              "x": 640,
+              "y": 147,
+              "at": "VPN"
+            },
+            {
+              "text": "Private IP",
+              "x": 771,
+              "y": 603,
+              "at": "through+0.2",
+              "tone": "good"
+            },
+            {
+              "text": "Security group",
+              "x": 640,
+              "y": 397,
+              "at": "through+0.2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/04.wav",
+      "durationSeconds": 10.2,
+      "props": {
+        "left": {
+          "heading": "Gateway endpoint",
+          "points": [
+            "S3 or DynamoDB",
+            "From inside the VPC",
+            "No extra charge"
+          ]
+        },
+        "right": {
+          "heading": "Interface endpoint",
+          "points": [
+            "Many other services",
+            "From on premises",
+            "Pay per hour and per GB"
+          ]
+        },
+        "cues": [
+          "Which",
+          "S3",
+          "from inside",
+          "no extra charge",
+          "one+0.2",
+          "many other",
+          "from on premises",
+          "You pay"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/05.wav",
+      "durationSeconds": 13.515,
+      "props": {
+        "points": [
+          "S3 or DynamoDB, inside the VPC: gateway endpoint",
+          "Many other services, or on premises: interface endpoint",
+          "PrivateLink powers interface endpoints"
+        ],
+        "cues": [
+          "S3",
+          "Many other",
+          "PrivateLink"
+        ]
+      }
+    }
+  ]
+}

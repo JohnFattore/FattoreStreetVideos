@@ -11,7 +11,7 @@ export type Cue = string | number;
 
 export type Column = { heading: string; points: string[] };
 
-export type IconName = "worker" | "function" | "email" | "shipping" | "analytics" | "app" | "container" | "database" | "read" | "write";
+export type IconName = "worker" | "function" | "email" | "shipping" | "analytics" | "app" | "container" | "database" | "read" | "write" | "file" | "bucket" | "building" | "routes" | "gateway" | "plug";
 export type NodeState = "ok" | "busy" | "down";
 
 export type DiagramNode = {

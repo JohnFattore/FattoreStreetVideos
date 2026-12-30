@@ -19,6 +19,8 @@ The author approves `idea.md` before the script is written and `final-script.md`
 is made, and watches the MP4 and reads `post.md` before it's posted. Why each of these exists is in
 [intent](../intent/README.md).
 
+The videos made so far, and ideas for new ones, are listed in [IDEAS.md](IDEAS.md).
+
 ## idea.md
 
 ```markdown

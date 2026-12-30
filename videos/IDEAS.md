@@ -1,0 +1,46 @@
+# Video list
+
+Every video made so far, and ideas for the next ones. A checked box means the video has been made.
+New ideas aren't approved or fact-checked: each one still starts with its own `idea.md`.
+
+## Made
+
+- [x] 001 [SQS vs SNS](001-sqs-vs-sns/idea.md)
+- [x] 002 [EC2 vs ECS vs Fargate](002-ec2-vs-ecs-vs-fargate/idea.md)
+- [x] 003 [RDS Multi-AZ vs read replicas](003-rds-multi-az-vs-read-replicas/idea.md)
+- [x] 004 [Gateway endpoint vs interface endpoint](004-gateway-vs-interface-endpoint/idea.md)
+
+## Up next
+
+- [ ] Internet gateway vs NAT gateway
+
+## Ideas
+
+### Networking
+- [ ] Transit gateway vs VPC peering
+- [ ] VPC endpoint vs NAT gateway
+- [ ] PrivateLink vs VPC peering
+- [ ] Virtual private gateway vs customer gateway
+- [ ] Gateway Load Balancer endpoints
+- [ ] VPC endpoint policies
+- [ ] Private DNS for S3 endpoints
+- [ ] Sharing interface endpoints across VPCs
+
+### Messaging
+- [ ] SQS FIFO vs standard queues
+- [ ] SQS vs EventBridge
+- [ ] Dead-letter queues
+
+### Compute
+- [ ] ECS vs EKS
+- [ ] Fargate vs Lambda
+- [ ] Fargate vs EC2 pricing
+- [ ] ECS Managed Instances
+- [ ] App Runner
+
+### Databases
+- [ ] RDS vs Aurora
+- [ ] Aurora replicas vs RDS read replicas
+- [ ] Multi-AZ DB instance vs Multi-AZ DB cluster
+- [ ] RDS Proxy
+- [ ] Cross-Region disaster recovery for RDS
