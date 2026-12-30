@@ -12,6 +12,7 @@ const BOX = { width: 250, height: 140 };
 const QUEUE_HEIGHT = 104;
 const TOPIC_RADIUS = 78;
 const MOVE_SECONDS = 0.6;
+const RENAME_SECONDS = 0.4;
 
 const slotsOf = (node: DiagramNode) => node.slots ?? 5;
 const queueWidth = (node: DiagramNode) => slotsOf(node) * SLOT + 24;
@@ -94,6 +95,16 @@ const Node: React.FC<{ node: DiagramNode; at: (cue: Cue) => number }> = ({ node,
   const shake = state === "down" && since < 0.4 ? Math.sin(since * 50) * 10 * (1 - since / 0.4) : 0;
   const entrance = enter(frame, fps, Math.round(at(node.at ?? 0) * fps));
 
+  // The old name fades out before the new one fades in, so the two never overlap.
+  let name = node.label;
+  let nameOpacity = 1;
+  for (const rename of node.renames ?? []) {
+    const progress = (seconds - at(rename.at)) / RENAME_SECONDS;
+    if (progress < 0) break;
+    if (progress >= 0.5) name = rename.label;
+    nameOpacity = Math.min(1, Math.abs(progress - 0.5) * 2);
+  }
+
   let body: React.ReactNode;
   let size: { width: number; height: number };
   if (node.kind === "queue") {
@@ -101,9 +112,9 @@ const Node: React.FC<{ node: DiagramNode; at: (cue: Cue) => number }> = ({ node,
     size = { width: queueWidth(node), height: QUEUE_HEIGHT };
     body = (
       <>
-        {node.label && (
+        {name && (
           <div style={{ position: "absolute", bottom: QUEUE_HEIGHT + 10, width: "100%", display: "flex", justifyContent: "center" }}>
-            <div style={{ ...label, fontSize: 38, color, background: colors.background, padding: "0 14px" }}>{node.label}</div>
+            <div style={{ ...label, fontSize: 38, color, opacity: nameOpacity, background: colors.background, padding: "0 14px" }}>{name}</div>
           </div>
         )}
         <div style={{ height: "100%", boxSizing: "border-box", border: `5px solid ${color}`, borderRadius: 24, background: colors.panel, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -118,7 +129,7 @@ const Node: React.FC<{ node: DiagramNode; at: (cue: Cue) => number }> = ({ node,
     body = (
       <>
         <div style={{ height: "100%", boxSizing: "border-box", border: `6px solid ${colors.topic}`, borderRadius: "50%", background: colors.panel }} />
-        <div style={{ ...label, position: "absolute", left: TOPIC_RADIUS * 2 + 24, top: TOPIC_RADIUS - 26, fontSize: 38, color: colors.topic }}>{node.label}</div>
+        <div style={{ ...label, position: "absolute", left: TOPIC_RADIUS * 2 + 24, top: TOPIC_RADIUS - 26, fontSize: 38, opacity: nameOpacity, color: colors.topic }}>{name}</div>
       </>
     );
   } else if (node.kind === "point") {
@@ -134,7 +145,7 @@ const Node: React.FC<{ node: DiagramNode; at: (cue: Cue) => number }> = ({ node,
             <Icon name={node.icon} color={state === "down" ? colors.problem : colors.text} size={48} />
           </div>
         )}
-        <div style={{ ...label, fontSize: 34, color: state === "down" ? colors.problem : colors.text }}>{node.label}</div>
+        <div style={{ ...label, fontSize: 34, opacity: nameOpacity, color: state === "down" ? colors.problem : colors.text }}>{name}</div>
         {state === "down" && (
           <div style={{ position: "absolute", right: -20, top: -20, width: 56, height: 56, borderRadius: "50%", background: colors.problem, color: colors.background, fontFamily: font, fontSize: 44, fontWeight: 800, lineHeight: "54px", textAlign: "center" }}>×</div>
         )}
@@ -161,8 +172,10 @@ export const Diagram: React.FC<{ spec: DiagramSpec; words: Word[] }> = ({ spec, 
           const to = nodes.get(edge.to)!;
           const start = Math.max(at(edge.at ?? 0), at(from.at ?? 0), at(to.at ?? 0));
           const drawn = interpolate(frame / fps, [start, start + 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-          return drawn > 0 && (
-            <line key={i} x1={from.x} y1={from.y} x2={from.x + (to.x - from.x) * drawn} y2={from.y + (to.y - from.y) * drawn} stroke={colors.line} strokeWidth={5} />
+          const end = edge.until === undefined ? Infinity : at(edge.until);
+          const opacity = Math.min(1, Math.max(0, 1 - (frame / fps - end) / 0.35));
+          return drawn > 0 && opacity > 0 && (
+            <line key={i} opacity={opacity} x1={from.x} y1={from.y} x2={from.x + (to.x - from.x) * drawn} y2={from.y + (to.y - from.y) * drawn} stroke={colors.line} strokeWidth={5} />
           );
         })}
       </svg>
