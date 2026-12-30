@@ -9,6 +9,7 @@ New ideas aren't approved or fact-checked: each one still starts with its own `i
 - [x] 002 [EC2 vs ECS vs Fargate](002-ec2-vs-ecs-vs-fargate/idea.md)
 - [x] 003 [RDS Multi-AZ vs read replicas](003-rds-multi-az-vs-read-replicas/idea.md)
 - [x] 004 [Gateway endpoint vs interface endpoint](004-gateway-vs-interface-endpoint/idea.md)
+- [x] 005 [Site-to-Site VPN vs Direct Connect](005-site-to-site-vpn-vs-direct-connect/idea.md)
 
 ## Up next
 

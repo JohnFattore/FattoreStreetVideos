@@ -30,6 +30,8 @@ section per segment with a scene type, a **Screen** line and a **Say** line.
 - **Screen and Say agree.** Every **Screen** item is mentioned in that segment's **Say**, because
   visuals appear when the voice mentions them.
 - **End with a `recap`** of the takeaway from `idea.md`, in three points or fewer.
+- **The scene before the recap adds something new,** such as cost or a common mistake. Leave "which one
+  to pick" to the recap, so the viewer doesn't hear the same answer twice.
 - **Concrete over abstract.** One small real-world example ("an order service that...") beats
   three adjectives.
 - **Only claims you'd stake the video on.** Every factual claim will be checked against official

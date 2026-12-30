@@ -44,6 +44,16 @@ const paths: Record<IconName, React.ReactNode> = {
   routes: <path d="M2.5 12H9M9 12c4 0 4-6 8-6h4M9 12c4 0 4 6 8 6h4M18 3l3 3-3 3M18 15l3 3-3 3" />,
   gateway: <path d="M2 21.5h20M4.5 21.5V11a7.5 7.5 0 0 1 15 0v10.5M8.5 21.5V11a3.5 3.5 0 0 1 7 0v10.5" />,
   plug: <path d="M8.5 2.5V8M15.5 2.5V8M5.5 8h13v3.5a6.5 6.5 0 0 1-13 0zM12 18v4" />,
+  receipt: <path d="M5 2.5h14v19l-2.33-2-2.34 2-2.33-2-2.33 2-2.34-2-2.66 2zM8.5 7.5h7M8.5 11.5h7M8.5 15.5h4" />,
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+      <path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6" />
+    </>
+  ),
+  lock: <path d="M4.5 10.5h15v11h-15zM7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5M12 14.5v3" />,
+  rack: <path d="M4 2.5h16v19H4zM4 8.8h16M4 15.2h16M7.5 5.7H8M7.5 12H8M7.5 18.3H8M12 5.7h4.5M12 12h4.5M12 18.3h4.5" />,
 };
 
 export const Icon: React.FC<{ name: IconName; color: string; size: number }> = ({ name, color, size }) => (

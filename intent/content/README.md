@@ -30,6 +30,12 @@ the question or the key contrast, not an introduction. (inferred)
 A recap that runs straight on from the last scene sounds like more explanation, and the viewer misses
 the summary. The narration pauses, says it is recapping, and pauses again between the points.
 
+### The scene before the recap adds something new
+In video 005 the comparison just before the recap told viewers when to pick each service, and the
+recap then said the same thing again. The viewer hears one answer twice, and the time could have gone
+to something they still need, such as cost. Only the recap sums up which to choose; the scene before it
+covers a point the video hasn't made yet.
+
 ### Every claim is checked against official AWS documentation
 Applies *Accurate or it doesn't ship* from [principles](../principles.md). The check records which
 documentation backs each claim, so the author can verify it when approving the script. (inferred)
