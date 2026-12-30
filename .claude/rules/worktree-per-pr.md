@@ -1,36 +1,46 @@
 # One Worktree per PR
 
-Start every new PR in its own git worktree, branched from a fresh `origin/main`. Don't do it by switching branches in the main checkout. Do this without being asked. (This does not apply inside the `claude-code-action` review job itself.)
+Start every new PR in its own git worktree, branched from a fresh `origin/main`. Don't do it by switching branches in the main checkout. Do this without being asked.
 
-Several Claude sessions often share the main checkout. If one session commits with a broad `git add`, or switches or resets the branch, it sweeps up or moves another session's uncommitted work. That once put a Redis cache change inside an unrelated error-handling PR, which took a revert commit and a rebase to separate.
+Several Claude sessions often share the main checkout. If one session commits with a broad `git add`, or switches or resets the branch, it sweeps up or moves another session's uncommitted work.
 
 ## How
 
-1. Create the worktree as a sibling of the repo. `<dir>` is the branch name with any `/` replaced by `-` (`feature/x` → `FattoreStreet-feature-x`), so the worktree never lands in a nested path:
+1. Create the worktree as a sibling of the repo. `<dir>` is the branch name with any `/` replaced by `-` (`feature/x` → `FattoreStreetVideos-feature-x`), so the worktree never lands in a nested path:
 
    ```bash
    # Run from the main checkout, where each Bash call starts
    main=$(git rev-parse --show-toplevel)
-   wt="$(dirname "$main")/FattoreStreet-<dir>"
+   wt="$(dirname "$main")/FattoreStreetVideos-<dir>"
    git -C "$main" fetch origin
    git -C "$main" worktree add -b <branch> "$wt" origin/main
    ```
 
-2. Copy the git-ignored local env files from the main checkout. Without them, the pre-push hook's Django tests fail on a missing `SECRET_KEY`, and local Spring Boot runs lack their DB settings:
+2. Install only what the change needs. A new worktree has no `template/node_modules` (about 1 GB) or `voice/.venv` (about 500 MB), and a docs, intent or script change needs neither:
 
    ```bash
-   for f in django/mysite/.env springboot/.env; do
-     if [ -f "$main/$f" ]; then cp "$main/$f" "$wt/$f"; else echo "no $f in the main checkout; skipped"; fi
-   done
+   npm ci --prefix "$wt/template"    # to typecheck or render
+   uv sync --project "$wt/voice"     # to make audio
    ```
 
-   A fresh clone may have neither file. Skip the missing ones, and tell the user which tests that leaves unable to run locally.
+   Audio, MP4s and thumbnails are git-ignored too, so existing videos arrive without them. To re-render one, copy its audio from the main checkout first:
 
-   Never export `SECRET_KEY` in the shell to get the hook past the Django tests. Spring Boot's `SecApiApplicationTests` pins its own test value and fails when an environment variable overrides it.
+   ```bash
+   cp -R "$main/videos/<NNN-slug>/audio" "$wt/videos/<NNN-slug>/"
+   ```
 
-3. Do all edits, builds, commits and pushes in the worktree, using absolute paths (each Bash call starts back in the main checkout). Leave the main checkout's branch and working tree alone. Another session may be using them.
+3. Do all edits, audio, renders, commits and pushes in the worktree, using absolute paths (each Bash call starts back in the main checkout). Leave the main checkout's branch and working tree alone. Another session may be using them.
 
-4. After the PR merges, and only once the user confirms or `gh pr view <n> --json state` says `MERGED`, clean up. Shell variables don't carry between Bash calls, so set `main` and `wt` again as in step 1:
+4. After the PR merges, and only once the user confirms or `gh pr view <n> --json state` says `MERGED`, clean up. Shell variables don't carry between Bash calls, so set `main` and `wt` again as in step 1.
+
+   First copy the audio, MP4s and thumbnails back to the main checkout. They exist nowhere else, and `git worktree remove` deletes git-ignored files without warning. `--update` keeps any newer copy already there. If this fails, stop and don't remove the worktree:
+
+   ```bash
+   (cd "$wt" && git ls-files -oi --exclude-standard videos) \
+     | rsync -a --update --files-from=- "$wt/" "$main/"
+   ```
+
+   Then clean up:
 
    ```bash
    git -C "$main" fetch --prune origin
