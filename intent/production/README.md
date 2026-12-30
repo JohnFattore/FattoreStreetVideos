@@ -42,6 +42,18 @@ Video 002 first drew containers as envelopes, which tells a student that ECS sen
 Fargate. Anything that moves in a diagram carries a symbol for what it is, so a container never looks
 like a message.
 
+### The set of symbols grows as videos need them
+Making do with the nearest existing symbol, or a bare box, puts a wrong or vague picture on screen.
+When a video needs a symbol that doesn't exist, a new one is added to the shared set, where every
+later video can use it, without asking the author first. It's drawn in the same plain style as the
+others. (inferred: the author said to add symbols when needed, the reason and the style are guesses)
+
+### A diagram stays true as the story changes
+In video 003 a standby took over from the failed primary but was still called "Standby", with the old
+connections still drawn, so the picture contradicted the voice. When something changes role or a
+connection ends, the diagram shows it: the name changes and the line goes away. (inferred: the author
+approved the change, the reason is a guess)
+
 ### Videos are vertical
 TikTok, Reels and Shorts are all vertical, and *One file, every platform* in
 [principles](../principles.md) needs one format they all accept. (inferred)
