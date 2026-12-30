@@ -11,7 +11,7 @@ export type Cue = string | number;
 
 export type Column = { heading: string; points: string[] };
 
-export type IconName = "worker" | "function" | "email" | "shipping" | "analytics" | "app";
+export type IconName = "worker" | "function" | "email" | "shipping" | "analytics" | "app" | "container";
 export type NodeState = "ok" | "busy" | "down";
 
 export type DiagramNode = {
@@ -41,6 +41,8 @@ export type DiagramMessage = {
   slot?: number;
   at: Cue;
   tone?: "other";
+  /** What the moving thing is. An envelope ("email") unless set. */
+  icon?: IconName;
   /** In time order. `to` moves it, `look` changes it. Seconds default to 0.6. */
   steps?: { at: Cue; to?: string; slot?: number; look?: MessageLook; seconds?: number }[];
 };

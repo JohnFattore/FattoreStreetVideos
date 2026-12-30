@@ -23,9 +23,24 @@ A robotic voice loses viewers, but chasing studio quality means paid tools, whic
 in [principles](../principles.md) rules out. The bar is a voice the author would listen to for a
 minute without wincing.
 
+### The voice says the script's words and nothing else
+A natural-sounding voice can still add or drop a word, and one stray word can turn an approved,
+fact-checked line into a wrong one. Every recording is checked against the script before it's used.
+(inferred)
+
+### Pauses fall where the meaning changes
+Long gaps in the middle of an explanation, or none between ideas, sound unnatural even in a good
+voice. Moving from one scene to the next sounds like the same person carrying on, and only a change
+of subject, such as the recap, gets a clearly longer pause.
+
 ### Every video is read by the same voice
 A narrator who changes from one video to the next makes the channel feel like unrelated clips. The
 author picks the voice once, and a video uses another only when the author asks for it. (inferred)
+
+### A symbol shows what the thing really is
+Video 002 first drew containers as envelopes, which tells a student that ECS sends messages to
+Fargate. Anything that moves in a diagram carries a symbol for what it is, so a container never looks
+like a message.
 
 ### Videos are vertical
 TikTok, Reels and Shorts are all vertical, and *One file, every platform* in

@@ -30,6 +30,16 @@ A post needs words as well as a file, and writing them in the app at posting tim
 rushed, unchecked and lost afterwards. Each video has a written title and description, ready to
 paste. The title leads with the phrase a student would search. (inferred)
 
+### The post text pastes as one block
+The title, the description and the hashtags follow each other with nothing labelling the parts.
+Labels in between have to be cut out by hand on every platform, and one missed ends up in a public
+post. (inferred: the format is the author's, the reason is a guess)
+
+### The post text doesn't announce its audience
+There is no "for anyone studying for the exam" line. The description answers the question and stops,
+because a stock line repeated on every post pads it without telling the reader anything. (inferred:
+the author cut the line, the reason is a guess)
+
 ### The post text claims nothing the video doesn't
 Applies *Accurate or it doesn't ship* from [principles](../principles.md). The title and description
 are public too, and a claim added there would skip the fact-check. (inferred)

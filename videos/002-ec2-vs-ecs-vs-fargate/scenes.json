@@ -1,0 +1,218 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 6.645,
+      "props": {
+        "title": "EC2 vs ECS vs Fargate",
+        "subtitle": "Two layers, not three choices",
+        "cues": ["two layers"],
+        "diagram": {
+          "height": 440,
+          "nodes": [
+            {"id": "ecs", "kind": "box", "x": 450, "y": 80, "label": "ECS", "icon": "worker", "at": "ECS"},
+            {"id": "ec2", "kind": "box", "x": 250, "y": 350, "label": "EC2", "at": "EC2"},
+            {"id": "far", "kind": "box", "x": 650, "y": 350, "label": "Fargate", "at": "Fargate"}
+          ],
+          "edges": [{"from": "ecs", "to": "ec2", "at": "sit"}, {"from": "ecs", "to": "far", "at": "sit"}]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 13.44,
+      "props": {
+        "title": "The layers",
+        "diagram": {
+          "height": 880,
+          "nodes": [
+            {
+              "id": "ecs",
+              "kind": "box",
+              "x": 450,
+              "y": 110,
+              "label": "ECS",
+              "icon": "worker",
+              "at": "ECS",
+              "states": [{"at": "ECS starts", "state": "busy"}, {"at": "replacement+0.6", "state": "ok"}]
+            },
+            {"id": "ec2", "kind": "box", "x": 250, "y": 560, "label": "EC2", "at": "EC2"},
+            {"id": "far", "kind": "box", "x": 650, "y": 560, "label": "Fargate", "at": "Fargate"},
+            {"id": "e1", "kind": "point", "x": 180, "y": 534, "at": 999},
+            {"id": "e2", "kind": "point", "x": 250, "y": 534, "at": 999},
+            {"id": "e3", "kind": "point", "x": 320, "y": 534, "at": 999}
+          ],
+          "edges": [{"from": "ecs", "to": "ec2"}, {"from": "ecs", "to": "far"}],
+          "messages": [
+            {"from": "ecs", "icon": "container", "at": "places", "steps": [{"at": "places", "to": "e1", "seconds": 0.6}]},
+            {
+              "from": "ecs",
+              "icon": "container",
+              "at": "three",
+              "steps": [{"at": "three", "to": "e2", "seconds": 0.6}, {"at": "fails", "look": "lost", "seconds": 0.7}]
+            },
+            {"from": "ecs", "icon": "container", "at": "three+0.35", "steps": [{"at": "three+0.35", "to": "e3", "seconds": 0.6}]},
+            {"from": "ecs", "icon": "container", "at": "starts", "steps": [{"at": "starts", "to": "e2", "seconds": 0.6}]}
+          ],
+          "notes": [
+            {"text": "virtual server", "x": 250, "y": 650, "at": "virtual server", "until": "places"},
+            {"text": "container", "x": 250, "y": 650, "at": "places", "until": "three"},
+            {"text": "two common choices", "x": 450, "y": 770, "at": "Fargate+0.3"},
+            {"text": "3 order containers", "x": 250, "y": 650, "at": "order service", "until": "fails"},
+            {"text": "one failed", "x": 250, "y": 650, "at": "fails", "until": "starts", "tone": "problem"},
+            {"text": "replacement", "x": 250, "y": 650, "at": "replacement", "tone": "good"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 10.56,
+      "props": {
+        "title": "Question 1: server or containers?",
+        "diagram": {
+          "height": 820,
+          "nodes": [
+            {"id": "sw", "kind": "box", "x": 225, "y": 90, "label": "Software", "icon": "app", "at": "software"},
+            {"id": "ec2", "kind": "box", "x": 225, "y": 600, "label": "Plain EC2", "at": "plain"},
+            {"id": "app", "kind": "box", "x": 675, "y": 90, "label": "App", "at": "app"},
+            {"id": "a1", "kind": "point", "x": 605, "y": 64, "at": 999},
+            {"id": "a2", "kind": "point", "x": 675, "y": 64, "at": 999},
+            {"id": "a3", "kind": "point", "x": 745, "y": 64, "at": 999},
+            {
+              "id": "ecs",
+              "kind": "box",
+              "x": 675,
+              "y": 480,
+              "label": "ECS",
+              "icon": "worker",
+              "at": "ECS",
+              "states": [{"at": "built", "state": "busy"}]
+            }
+          ],
+          "edges": [{"from": "sw", "to": "ec2"}, {"from": "app", "to": "ecs"}],
+          "messages": [
+            {"from": "a1", "icon": "container", "at": "containers+0.00"},
+            {"from": "a2", "icon": "container", "at": "containers+0.15"},
+            {"from": "a3", "icon": "container", "at": "containers+0.30"}
+          ],
+          "notes": [
+            {"text": "needs its own server", "x": 225, "y": 190, "at": "its own server"},
+            {"text": "or full OS control", "x": 225, "y": 242, "at": "full control"},
+            {"text": "yours to look after", "x": 225, "y": 690, "at": "yours"},
+            {"text": "in containers", "x": 675, "y": 190, "at": "containers"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 13.905,
+      "props": {
+        "title": "Question 2: who looks after the servers?",
+        "diagram": {
+          "height": 700,
+          "nodes": [
+            {"id": "ecs", "kind": "box", "x": 450, "y": 75, "label": "ECS", "icon": "worker", "at": "ECS"},
+            {"id": "far", "kind": "box", "x": 225, "y": 390, "label": "Fargate", "at": "Fargate"},
+            {"id": "f1", "kind": "point", "x": 155, "y": 364, "at": 999},
+            {"id": "f2", "kind": "point", "x": 225, "y": 364, "at": 999},
+            {"id": "f3", "kind": "point", "x": 295, "y": 364, "at": 999},
+            {"id": "ec2b", "kind": "box", "x": 691, "y": 374, "at": "EC2"},
+            {"id": "ec2", "kind": "box", "x": 675, "y": 390, "label": "Your EC2", "at": "EC2"},
+            {"id": "e1", "kind": "point", "x": 605, "y": 364, "at": 999},
+            {"id": "e2", "kind": "point", "x": 675, "y": 364, "at": 999},
+            {"id": "e3", "kind": "point", "x": 745, "y": 364, "at": 999}
+          ],
+          "edges": [{"from": "ecs", "to": "far"}, {"from": "ecs", "to": "ec2"}],
+          "messages": [
+            {
+              "from": "ecs",
+              "icon": "container",
+              "at": "Fargate+0.3",
+              "steps": [{"at": "Fargate+0.3", "to": "f1", "seconds": 0.6}, {"at": "Or run", "look": "gone", "seconds": 0.6}]
+            },
+            {
+              "from": "ecs",
+              "icon": "container",
+              "at": "Fargate+0.5",
+              "steps": [{"at": "Fargate+0.5", "to": "f2", "seconds": 0.6}, {"at": "Or run", "look": "gone", "seconds": 0.6}]
+            },
+            {
+              "from": "ecs",
+              "icon": "container",
+              "at": "Fargate+0.7",
+              "steps": [{"at": "Fargate+0.7", "to": "f3", "seconds": 0.6}, {"at": "Or run", "look": "gone", "seconds": 0.6}]
+            },
+            {"from": "ecs", "icon": "container", "at": "instances+0.0", "steps": [{"at": "instances+0.0", "to": "e1", "seconds": 0.6}]},
+            {"from": "ecs", "icon": "container", "at": "instances+0.2", "steps": [{"at": "instances+0.2", "to": "e2", "seconds": 0.6}]},
+            {"from": "ecs", "icon": "container", "at": "instances+0.4", "steps": [{"at": "instances+0.4", "to": "e3", "seconds": 0.6}]}
+          ],
+          "notes": [
+            {"text": "no servers to manage", "x": 225, "y": 480, "at": "none"},
+            {"text": "CPU + memory per task", "x": 225, "y": 545, "at": "CPU"},
+            {"text": "your jobs", "x": 675, "y": 480, "at": "You pick"},
+            {"text": "pick", "x": 558, "y": 545, "at": "pick"},
+            {"text": "patch", "x": 675, "y": 545, "at": "patch"},
+            {"text": "scale", "x": 797, "y": 545, "at": "scale"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/05.wav",
+      "durationSeconds": 8.985,
+      "props": {
+        "title": "Our rule of thumb",
+        "diagram": {
+          "height": 780,
+          "nodes": [
+            {"id": "ecs", "kind": "box", "x": 450, "y": 110, "label": "ECS", "icon": "worker"},
+            {"id": "far", "kind": "box", "x": 225, "y": 540, "label": "Fargate", "at": "Fargate"},
+            {"id": "f1", "kind": "point", "x": 155, "y": 514, "at": 999},
+            {"id": "f2", "kind": "point", "x": 225, "y": 514, "at": 999},
+            {"id": "f3", "kind": "point", "x": 295, "y": 514, "at": 999},
+            {"id": "ec2", "kind": "box", "x": 675, "y": 540, "label": "EC2", "at": "EC2"},
+            {"id": "e1", "kind": "point", "x": 605, "y": 514, "at": 999},
+            {"id": "e2", "kind": "point", "x": 675, "y": 514, "at": 999},
+            {"id": "e3", "kind": "point", "x": 745, "y": 514, "at": 999}
+          ],
+          "edges": [{"from": "ecs", "to": "far"}, {"from": "ecs", "to": "ec2"}],
+          "messages": [
+            {"from": "ecs", "icon": "container", "at": "Fargate+0.2", "steps": [{"at": "Fargate+0.2", "to": "f1", "seconds": 0.6}]},
+            {"from": "ecs", "icon": "container", "at": "Fargate+0.4", "steps": [{"at": "Fargate+0.4", "to": "f2", "seconds": 0.6}]},
+            {
+              "from": "ecs",
+              "icon": "container",
+              "at": "Fargate+0.6",
+              "steps": [{"at": "Fargate+0.6", "to": "f3", "seconds": 0.6}, {"at": "GPU+0.45", "look": "gone", "seconds": 0.6}]
+            },
+            {"from": "ecs", "icon": "container", "at": "EC2+0.35", "steps": [{"at": "EC2+0.35", "to": "e2", "seconds": 0.6}]}
+          ],
+          "notes": [
+            {"text": "one needs a GPU", "x": 225, "y": 630, "at": "GPU", "until": "EC2"},
+            {"text": "with a GPU", "x": 675, "y": 630, "at": "EC2"},
+            {"text": "stays on top", "x": 730, "y": 82, "at": "stays"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 8.605,
+      "props": {
+        "points": ["EC2: a server", "ECS: runs your containers", "Fargate: no servers to manage"],
+        "cues": ["EC2", "ECS", "Fargate"]
+      }
+    }
+  ]
+}

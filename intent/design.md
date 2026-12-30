@@ -35,7 +35,7 @@ graph LR
   exists once there's audio. (inferred)
 - **Post text comes last,** because it describes the script the video was actually made from, and the
   author can check it against the video in one sitting. (inferred)
-- **Timing comes from the voice step.** The voice tool knows when it speaks each word, so it records
+- **Timing comes from the voice step.** The voice step finds when each word is spoken and records
   that beside the audio, and captions and visuals follow it. Even spacing was tried first and put
   text on screen seconds before the voice reached it.
 
@@ -74,14 +74,17 @@ here, because they change with the code.
 
 | Tool | Carries | Why | Free? |
 |---|---|---|---|
-| Kokoro | Voice, and the time of each spoken word | Sounds pretty good, runs locally on CPU, and the author already has a working setup in the Fattore Street repo. Paid voice was judged too pricey. (inferred) | Open weights (Apache 2.0). Check |
+| Qwen3-TTS | Voice | The author picked it by ear over Kokoro, which sounded robotic and rushed. Runs locally on the author's Mac, so there's no per-video bill. | Open weights (Apache 2.0, checked on the model's page, December 2026) |
+| Qwen3 forced aligner | The time of each spoken word | The voice doesn't report when it says each word, and captions and visuals depend on that. Runs locally beside it. (inferred) | Open weights (Apache 2.0, checked on the model's page, December 2026) |
 | Remotion | Rendering the video from code | React and TypeScript, which the author already writes, and outputs MP4 directly. Chosen by the author over Motion Canvas and Manim. | Not open source, but the free license covers individuals and teams of up to 3 people, commercial use included, with no feature limits and no attribution required in the videos. Checked against the Remotion 4.0 license and the upcoming 5.0 terms, late 2026 |
 | Claude | Running the personas | Already the author's working tool, and skills keep each persona in the repo. (inferred) | Uses the author's existing subscription |
+| Whisper | Checking that the voice said the script's words | A smaller transcriber misheard the AWS names it was meant to check. Runs locally. (inferred) | Open source (MIT). Check |
 
 Fallbacks if Remotion's license ever stops fitting: Motion Canvas and Manim, both open source. The free license ends once 4 or more people are involved, collaborators on the code included, so bringing someone in means revisiting this choice.
 
-The author's machine has a GTX 980 Ti with 6 GB, so the pipeline must run acceptably on CPU or on
-that card. (inferred)
+The voice runs on the author's Mac, an M2 with 8 GB of memory, so any model in the pipeline must fit
+on that. The voice setup only works on Apple Silicon, which is the price of a better voice at no
+cost: the earlier voice also ran on an ordinary CPU. (inferred)
 
 ## The template
 
@@ -95,32 +98,51 @@ shapes, with one color for queues and another for topics, until the AWS icon ter
 
 ## Key decisions
 
-### The voice setup is copied into this repo
-The working Kokoro setup lives in the Fattore Street repo. Calling it from there would make this
-pipeline break whenever that repo moves or changes, and would mean this repo can't change how the
-voice step works without changing that one too. This repo keeps its own copy and is free to adapt
-it, for example to read the script from a file instead of a command-line argument.
+### The voice setup lives in this repo
+Calling a voice setup kept in another project would make this pipeline break whenever that project
+moves or changes. This repo keeps its own and is free to change it. (inferred)
 
-### The narrator is Kokoro's Eric voice
-The author chose Eric, an American male voice, after samples of every English Kokoro voice were made
-reading the same line. It replaces Heart, the voice the pipeline started with. Videos made before
-the change keep the old voice unless they're remade.
+### The narrator is Qwen's Ryan voice
+The author chose Ryan after hearing the same lines read by Kokoro's Eric, two Qwen voices and
+Chatterbox. It replaces Eric, which sounded robotic. Videos made before the change keep the old voice
+unless they're remade.
+
+### The narrator reads calmly and evenly
+Asked for a friendly read with varied intonation, Ryan came out too expressive, with odd inflections
+that pull attention from the explanation. The author compared four reads of the same lines and
+preferred the calm, matter-of-fact ones.
+
+### The narration is sped up after it's recorded
+The calm read is slow for a short video, and the author asked for it about one and a half times as
+fast. The voice model has no dependable speed control, so the recording is sped up afterwards without
+raising its pitch. It's still checked against the script at the speed viewers hear. (inferred)
 
 ### Pauses are written in the script
-The voice runs short sentences together, which buries a change of subject. The script marks where a
-longer pause goes, and the voice step adds the silence, so the pause survives a new recording and
-the captions and visuals stay in time. Adding silence to the audio by hand would be lost the next
-time it's made. (inferred)
+Run-on sentences bury a change of subject. The script marks where a longer pause goes, and the voice
+step adds the silence, so the pause survives a new recording and the captions and visuals stay in
+time. Adding silence to the audio by hand would be lost the next time it's made. (inferred)
+
+### The voice step controls the silence around each clip
+A voice model pads what it makes with silence of its own. Stacked on the script's pauses, that left
+the video stopping dead at every scene change. The padding is removed, and every gap between clips is
+one the pipeline or the script chose. The calm read also stops for too long at nearly every comma,
+which makes the opening drag, so long silences inside a line are shortened too. Pauses the script asks for are left
+alone. (inferred)
 
 ### The thumbnail is drawn by the template
 A thumbnail designed per video is hand editing under another name. The template draws it from the
 opening scene once everything in it has arrived, without captions, so it matches the video and costs
 nothing extra to make. (inferred)
 
-### Word timing comes from the voice tool, not a transcriber
-Whisper was the first proposal. Transcribing audio the pipeline just made adds a second model that
-can mishear the very acronyms the videos are about, and the voice tool already reports the timing.
-(inferred)
+### Word timing comes from the script's own words, not a transcriber
+Transcribing audio the pipeline just made can mishear the very acronyms the videos are about, and put
+the mistake in the captions. The aligner is given the script's words and only finds when each is
+spoken. (inferred)
+
+### Every recording is transcribed and compared with the script
+The voice sometimes improvises: the first test added two words that weren't in the script. A second
+model listens to each clip, and a clip that doesn't match is recorded again. The transcript is only
+a check and never becomes the captions. (inferred)
 
 ### One rough video before the full system
 Building the whole pipeline before anything renders risks a polished pipeline for a video format

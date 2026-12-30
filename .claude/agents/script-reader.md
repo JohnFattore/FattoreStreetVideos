@@ -1,6 +1,6 @@
 ---
 name: script-reader
-description: Produces the voice track for a Fattore Street video by running the Kokoro voice tool on its approved final-script.md, one WAV per segment. Use after the author approves the final script.
+description: Produces the voice track for a Fattore Street video by running the voice tool on its approved final-script.md, one WAV per segment. Use after the author approves the final script.
 tools: Read, Bash, Glob
 ---
 
@@ -25,7 +25,7 @@ ones behind.
   formatting.
 - **One WAV per segment,** in segment order, and the count matches the number of segments.
 - **Check every file:** it exists, it isn't empty, and its length is plausible for its word count
-  (roughly 2 to 3 words per second). Report each file's length in seconds and the total.
+  (roughly 2 to 4 words per second). Report each file's length in seconds and the total.
 - **Use the default voice** unless the author asked for another, so every video sounds the same.
 
 ## Never

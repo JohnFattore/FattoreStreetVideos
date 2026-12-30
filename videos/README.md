@@ -62,12 +62,12 @@ target_seconds: 75
   - `recap`: `Point | Point | Point`
 - **Say** is exactly what the voice reads, written for the ear: acronyms spelled the way they're
   spoken ("S Q S"), numbers as words where it helps, no symbols, no parentheses.
-- `[pause 0.4]` in a **Say** line adds that many seconds of silence, on top of the voice's natural
-  break between sentences. It isn't spoken or captioned. Put it between sentences, or at the start
+- `[pause 0.4]` in a **Say** line adds that many seconds of silence. Without one, the voice takes its
+  own natural break between sentences. It isn't spoken or captioned. Put it between sentences, or at the start
   of the line. Use it to set off a change of subject, such as the recap: "[pause 0.4] Let's recap.
   [pause 0.5] ..."
 - Scene types: `hook-title`, `diagram`, `side-by-side`, `recap`.
-- The segments' **Say** lines add up to roughly 150 words for a 60-second video, and 230 for 95.
+- The segments' **Say** lines add up to roughly 195 words for a 60-second video, and 305 for 95.
 
 ## factcheck.md
 
@@ -87,24 +87,24 @@ must be fixed or cut before the script is approved.
 
 ## post.md
 
-What to paste when posting. The same text goes to every platform. Where a platform has only one text
-box, paste the title and then the description.
+What to paste when posting. The same text goes to every platform. Everything below the `# Post:` line
+is one block: the title, the description, then the hashtags, separated by blank lines, with no
+headings between them. Where a platform has its own title box, the first line goes there.
 
 ```markdown
 # Post: SQS vs SNS
 
-## Title
 SQS vs SNS: which one should you use?
 
-## Description
 Two or three plain sentences that answer the question.
 
 #aws #sqs #sns
 ```
 
 - **Title:** 100 characters at most, with the searched phrase first.
-- **Description:** plain text, because the apps don't render Markdown. Three to five hashtags at the
-  end. Every claim is one `final-script.md` makes.
+- **Description:** plain text, because the apps don't render Markdown. No line saying who
+  the video is for. Every claim is one `final-script.md` makes.
+- **Hashtags:** three to five, on the last line.
 
 ## scenes.json
 
@@ -167,4 +167,5 @@ The canvas is 900 px wide and 880 tall unless `height` says otherwise.
   the center. `at` is when it enters. `tone: "problem"` marks a dead-letter queue.
 - **Messages** appear at `from` and follow their `steps`: `to` moves one, `look` makes it `hidden`,
   `gone`, `lost` or `normal`. Slot 0 is the front of a queue, on the right.
+  They're drawn as envelopes. For anything else that moves, set `icon`, such as `"icon": "container"`.
 - **Notes** are short labels that can leave again with `until`.
