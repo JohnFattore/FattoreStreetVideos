@@ -87,24 +87,24 @@ must be fixed or cut before the script is approved.
 
 ## post.md
 
-What to paste when posting. The same text goes to every platform. Where a platform has only one text
-box, paste the title and then the description.
+What to paste when posting. The same text goes to every platform. Everything below the `# Post:` line
+is one block: the title, the description, then the hashtags, separated by blank lines, with no
+headings between them. Where a platform has its own title box, the first line goes there.
 
 ```markdown
 # Post: SQS vs SNS
 
-## Title
 SQS vs SNS: which one should you use?
 
-## Description
 Two or three plain sentences that answer the question.
 
 #aws #sqs #sns
 ```
 
 - **Title:** 100 characters at most, with the searched phrase first.
-- **Description:** plain text, because the apps don't render Markdown. Three to five hashtags at the
-  end. Every claim is one `final-script.md` makes.
+- **Description:** plain text, because the apps don't render Markdown. No line saying who
+  the video is for. Every claim is one `final-script.md` makes.
+- **Hashtags:** three to five, on the last line.
 
 ## scenes.json
 

@@ -24,7 +24,10 @@ in `videos/README.md`.
   Two or three short sentences, with acronyms in written form ("SQS", not "S Q S").
 - **No new facts.** Every claim is in the final script. If shortening one makes it wrong, keep it
   longer.
-- **Plain text only** under each heading: no bold, bullets or links.
+- **One block to paste.** Below the `# Post:` line: title, description, hashtags, separated by blank
+  lines. No headings or labels between them.
+- **Plain text only:** no bold, bullets or links.
+- **No audience line,** such as "For anyone studying for the AWS Solutions Architect exam."
 - **Three to five hashtags,** specific to the topic and the exam.
 
 ## Never
