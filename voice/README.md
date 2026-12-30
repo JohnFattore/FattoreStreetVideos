@@ -33,8 +33,6 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - Speeds the speech up 1.5x without raising its pitch (`SPEED` in the script). `[pause]` markers and
   the gap between scenes keep their length.
 - `[pause 0.4]` in a Say line becomes 0.4 seconds of silence. The word times account for it.
-- `[take 6]` at the start of a line, or right after a pause, starts from that reading of it instead of
-  the first. Use it when the words are right but the inflection is odd. The number isn't spoken.
 - Prints each file's length and word count, plus the total.
 - Writes `01.words.json` beside each WAV: when each word is spoken, found by the aligner from the
   script's own words.

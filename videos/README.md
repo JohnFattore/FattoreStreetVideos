@@ -66,8 +66,6 @@ target_seconds: 75
   own natural break between sentences. It isn't spoken or captioned. Put it between sentences, or at the start
   of the line. Use it to set off a change of subject, such as the recap: "[pause 0.4] Let's recap.
   [pause 0.5] ..."
-- `[take 6]` at the start of a line, or right after a pause, picks a different reading of that line.
-  Use it when the words are right but the inflection is odd. See [voice/README.md](../voice/README.md).
 - Scene types: `hook-title`, `diagram`, `side-by-side`, `recap`.
 - The segments' **Say** lines add up to roughly 195 words for a 60-second video, and 305 for 95.
 
@@ -167,8 +165,6 @@ The canvas is 900 px wide and 880 tall unless `height` says otherwise.
 
 - **Nodes** are a `box`, `queue` (gold), `topic` (teal) or `point` (a joint on a line). `x`, `y` is
   the center. `at` is when it enters. `tone: "problem"` marks a dead-letter queue.
-  `renames` changes a node's name when its role changes: `[{ "at": "fails over", "label": "New primary" }]`.
-- **Edges** are lines between nodes. `at` draws one, and `until` fades it out when a connection ends.
 - **Messages** appear at `from` and follow their `steps`: `to` moves one, `look` makes it `hidden`,
   `gone`, `lost` or `normal`. Slot 0 is the front of a queue, on the right.
   They're drawn as envelopes. For anything else that moves, set `icon`, such as `"icon": "container"`.

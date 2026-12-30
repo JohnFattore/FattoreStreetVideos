@@ -19,19 +19,6 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   analytics: <path d="M4 20V11M10 20V5M16 20v-7M21 20H2" />,
   container: <path d="M2.5 6h19v12h-19zM7.25 9v6M12 9v6M16.75 9v6" />,
-  database: (
-    <>
-      <ellipse cx="12" cy="5.5" rx="8" ry="3" />
-      <path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
-    </>
-  ),
-  read: (
-    <>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M15 15l6 6" />
-    </>
-  ),
-  write: <path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4" />,
   app: <path d="M3 5h18v14H3zM3 9h18M9 13l-2 2 2 2M15 13l2 2-2 2" />,
 };
 

@@ -30,8 +30,8 @@ export const checkCues = (scene: Scene) => {
   const known = (id: string) => {
     if (!ids.has(id)) throw new Error(`Diagram refers to unknown node "${id}"`);
   };
-  diagram.nodes.forEach((n) => [n.at, ...(n.states ?? []).map((s) => s.at), ...(n.renames ?? []).map((r) => r.at)].forEach(at));
-  diagram.edges?.forEach((e) => (known(e.from), known(e.to), at(e.at), at(e.until)));
+  diagram.nodes.forEach((n) => [n.at, ...(n.states ?? []).map((s) => s.at)].forEach(at));
+  diagram.edges?.forEach((e) => (known(e.from), known(e.to), at(e.at)));
   diagram.notes?.forEach((n) => (at(n.at), at(n.until)));
   diagram.messages?.forEach((m) => {
     known(m.from);

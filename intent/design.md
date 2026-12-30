@@ -122,13 +122,6 @@ Run-on sentences bury a change of subject. The script marks where a longer pause
 step adds the silence, so the pause survives a new recording and the captions and visuals stay in
 time. Adding silence to the audio by hand would be lost the next time it's made. (inferred)
 
-### A line that sounds wrong is retaken from the script
-The transcript check catches wrong words, not odd inflection, which only a listener hears. In video 003
-the closing line rose at the end like a question. The same script always gives the same reading, so
-the script can name a different take for a line. The author's choice then survives the next recording,
-where a clip swapped in by hand would be lost. (inferred: the author asked for the re-record, the
-approach is a suggestion)
-
 ### The voice step controls the silence around each clip
 A voice model pads what it makes with silence of its own. Stacked on the script's pauses, that left
 the video stopping dead at every scene change. The padding is removed, and every gap between clips is

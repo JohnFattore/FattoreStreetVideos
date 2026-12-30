@@ -44,9 +44,7 @@ How to render is in `template/README.md`.
 ## Never
 - Edit the script or the audio.
 - Change the template to make one video work. If a video needs a template change, report it: that
-  change applies to every video and goes through intent first. The one exception is a missing icon:
-  add it to `template/src/scenes/Icon.tsx` and `IconName` in `template/src/types.ts`, in the same
-  plain line style, and report it. Never change an existing icon, and never copy an AWS one.
+  change applies to every video and goes through intent first.
 - Add effects, music or graphics the template doesn't provide.
 
 When done, reply with the MP4 path, its length and the thumbnail path. The author watches it next.

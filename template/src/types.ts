@@ -11,7 +11,7 @@ export type Cue = string | number;
 
 export type Column = { heading: string; points: string[] };
 
-export type IconName = "worker" | "function" | "email" | "shipping" | "analytics" | "app" | "container" | "database" | "read" | "write";
+export type IconName = "worker" | "function" | "email" | "shipping" | "analytics" | "app" | "container";
 export type NodeState = "ok" | "busy" | "down";
 
 export type DiagramNode = {
@@ -29,12 +29,9 @@ export type DiagramNode = {
   tone?: "problem";
   at?: Cue;
   states?: { at: Cue; state: NodeState }[];
-  /** New names, in time order, for a node whose role changes: a standby that becomes the primary. */
-  renames?: { at: Cue; label: string }[];
 };
 
-/** `until` fades the line out, for a connection that ends. */
-export type DiagramEdge = { from: string; to: string; at?: Cue; until?: Cue };
+export type DiagramEdge = { from: string; to: string; at?: Cue };
 
 export type MessageLook = "normal" | "hidden" | "gone" | "lost";
 
