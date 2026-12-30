@@ -27,7 +27,8 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - Writes `audio/01.wav`, `02.wav`, ... (24 kHz mono), replacing any old ones once all the new audio
   is made.
 - Listens back to every line with Whisper, and records it again if the words don't match the script.
-  If a line never matches, it stops and leaves the old audio alone.
+  Spacing doesn't count ("onto" matches "on to"). If a line never matches, it stops and leaves the old
+  audio alone.
 - Trims the silence the model adds around each clip, then ends each WAV with a short, fixed gap.
 - Shortens any silence over 0.35 seconds inside a line. `[pause]` markers aren't affected.
 - Speeds the speech up 1.5x without raising its pitch (`SPEED` in the script). `[pause]` markers and
@@ -39,7 +40,7 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - Writes `01.words.json` beside each WAV: when each word is spoken, found by the aligner from the
   script's own words.
 - Turns spelled-out names back into written ones before speaking ("S Q S" to "SQS", "E C two" to
-  "EC2"). The voice reads those correctly, and captions show them.
+  "EC2", "Dynamo D B" to "DynamoDB"). The voice reads those correctly, and captions show them.
 - `--voice ryan` is the default. Keep it, so every video sounds the same.
 
 If a word comes out wrong, fix its spelling in the script's Say line, not here.

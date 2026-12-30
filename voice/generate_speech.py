@@ -32,7 +32,7 @@ PAUSE = re.compile(r"\[pause (\d+(?:\.\d+)?)\]")  # "[pause 0.4]": seconds of ad
 TAKE = re.compile(r"^\[take ([1-9]\d*)\]\s*")  # "[take 6]" before a line: which reading of it to start from
 SPELLED = re.compile(r"\b[A-Z](?: [A-Z]\b)+")  # "S Q S"
 DIGITS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten"}
-SPOKEN_DIGITS = {"EC two": "EC2", "S three": "S3"}  # names the script spells for the ear
+SPOKEN_NAMES = {"EC two": "EC2", "S three": "S3", "Dynamo DB": "DynamoDB", "Private Link": "PrivateLink"}  # names the script spells for the ear
 SAY = re.compile(r"^\*\*Say:\*\*\s*(.+)$", re.MULTILINE)
 
 
@@ -64,15 +64,18 @@ def written(text: str) -> str:
     Qwen reads the written form correctly, and captions show it.
     """
     text = SPELLED.sub(lambda match: match.group().replace(" ", ""), text)
-    for spoken, name in SPOKEN_DIGITS.items():
+    for spoken, name in SPOKEN_NAMES.items():
         text = re.sub(rf"\b{spoken}\b", name, text)
     return text
 
 
-def comparable(text: str) -> list[str]:
-    """Reduce text to bare words, so only a real difference in what was said counts."""
+def comparable(text: str) -> str:
+    """Reduce text to its bare letters, so only a real difference in what was said counts.
+
+    Spacing is dropped because nobody can hear it: Whisper writes "onto" for "on to".
+    """
     words = re.sub(r"[^a-z0-9 ]", "", re.sub(r"[-\u2013\u2014]", " ", text.lower())).split()
-    return [DIGITS.get(word, word) for word in words]
+    return "".join(DIGITS.get(word, word) for word in words)
 
 
 def resample(audio: np.ndarray) -> np.ndarray:
