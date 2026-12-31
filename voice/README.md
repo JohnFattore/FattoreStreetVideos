@@ -39,8 +39,8 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - Prints each file's length and word count, plus the total.
 - Writes `01.words.json` beside each WAV: when each word is spoken, found by the aligner from the
   script's own words.
-- Turns spelled-out names back into written ones before speaking ("S Q S" to "SQS", "E C two" to
-  "EC2", "Dynamo D B" to "DynamoDB"). The voice reads those correctly, and captions show them.
+- Turns spelled-out names back into written ones before speaking ("S Q S" to "SQS", "V P Cs" to "VPCs",
+  "E C two" to "EC2", "Dynamo D B" to "DynamoDB"). The voice reads those correctly, and captions show them.
 - Says "cider" but captions it "CIDR" (`CAPTIONED` in the script). A cue in `scenes.json` uses the
   caption's spelling.
 - The listen-back check treats "10.0.0.0/16" and "ten dot zero dot zero dot zero, slash sixteen" as the same.

@@ -1,0 +1,652 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 6.165,
+      "props": {
+        "title": "Transit Gateway vs VPC peering",
+        "subtitle": "Central hub, or direct link?",
+        "cues": [
+          "One is"
+        ],
+        "diagram": {
+          "height": 300,
+          "nodes": [
+            {
+              "id": "a",
+              "kind": "point",
+              "x": 45,
+              "y": 28,
+              "at": "your VPCs+0.3"
+            },
+            {
+              "id": "b",
+              "kind": "point",
+              "x": 435,
+              "y": 28,
+              "at": "your VPCs+0.3"
+            },
+            {
+              "id": "c",
+              "kind": "point",
+              "x": 45,
+              "y": 272,
+              "at": "your VPCs+0.3"
+            },
+            {
+              "id": "d",
+              "kind": "point",
+              "x": 435,
+              "y": 272,
+              "at": "your VPCs+0.3"
+            },
+            {
+              "id": "e",
+              "kind": "point",
+              "x": 710,
+              "y": 28,
+              "at": "your VPCs+0.3"
+            },
+            {
+              "id": "f",
+              "kind": "point",
+              "x": 710,
+              "y": 272,
+              "at": "your VPCs+0.3"
+            },
+            {
+              "id": "hub",
+              "kind": "box",
+              "x": 240,
+              "y": 150,
+              "label": "Hub",
+              "icon": "routes",
+              "at": "central hub"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "hub",
+              "at": "hub+0.1"
+            },
+            {
+              "from": "b",
+              "to": "hub",
+              "at": "hub+0.1"
+            },
+            {
+              "from": "c",
+              "to": "hub",
+              "at": "hub+0.1"
+            },
+            {
+              "from": "d",
+              "to": "hub",
+              "at": "hub+0.1"
+            },
+            {
+              "from": "e",
+              "to": "f",
+              "at": "direct link"
+            }
+          ],
+          "notes": [
+            {
+              "text": "VPC",
+              "x": 45,
+              "y": 1,
+              "at": "your VPCs"
+            },
+            {
+              "text": "VPC",
+              "x": 435,
+              "y": 1,
+              "at": "your VPCs"
+            },
+            {
+              "text": "VPC",
+              "x": 45,
+              "y": 245,
+              "at": "your VPCs"
+            },
+            {
+              "text": "VPC",
+              "x": 435,
+              "y": 245,
+              "at": "your VPCs"
+            },
+            {
+              "text": "VPC",
+              "x": 710,
+              "y": 1,
+              "at": "your VPCs"
+            },
+            {
+              "text": "VPC",
+              "x": 710,
+              "y": 245,
+              "at": "your VPCs"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 15.39,
+      "props": {
+        "title": "VPC peering: a direct link",
+        "diagram": {
+          "height": 870,
+          "nodes": [
+            {
+              "id": "orders",
+              "kind": "box",
+              "x": 135,
+              "y": 145,
+              "label": "Orders",
+              "at": "two VPCs"
+            },
+            {
+              "id": "payments",
+              "kind": "box",
+              "x": 765,
+              "y": 145,
+              "label": "Payments",
+              "at": "two VPCs+0.2"
+            },
+            {
+              "id": "reports",
+              "kind": "box",
+              "x": 765,
+              "y": 545,
+              "label": "Reports",
+              "at": "third VPC"
+            },
+            {
+              "id": "in-orders",
+              "kind": "point",
+              "x": 135,
+              "y": 123,
+              "at": 999
+            },
+            {
+              "id": "in-payments",
+              "kind": "point",
+              "x": 765,
+              "y": 123,
+              "at": 999
+            },
+            {
+              "id": "in-reports",
+              "kind": "point",
+              "x": 765,
+              "y": 523,
+              "at": 999
+            },
+            {
+              "id": "payments-edge",
+              "kind": "point",
+              "x": 596,
+              "y": 145,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "orders",
+              "to": "payments",
+              "at": "like"
+            },
+            {
+              "from": "payments",
+              "to": "reports",
+              "at": "reports"
+            },
+            {
+              "from": "orders",
+              "to": "reports",
+              "at": "needs"
+            }
+          ],
+          "messages": [
+            {
+              "from": "in-orders",
+              "at": "orders can reach payments",
+              "steps": [
+                {
+                  "at": "reach payments",
+                  "seconds": 0.7,
+                  "to": "in-payments"
+                },
+                {
+                  "at": "Now",
+                  "seconds": 0.4,
+                  "to": "in-payments",
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "in-orders",
+              "at": "orders reach",
+              "steps": [
+                {
+                  "at": "reach reports",
+                  "seconds": 0.8,
+                  "to": "payments-edge"
+                },
+                {
+                  "at": "No",
+                  "seconds": 0.7,
+                  "look": "lost"
+                }
+              ]
+            },
+            {
+              "from": "in-orders",
+              "at": "link",
+              "steps": [
+                {
+                  "at": "to reports",
+                  "seconds": 0.7,
+                  "to": "in-reports"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Routes on both sides",
+              "x": 450,
+              "y": 232,
+              "at": "routes on",
+              "until": "Now"
+            },
+            {
+              "text": "Not passed along",
+              "x": 450,
+              "y": 232,
+              "at": "doesn't pass",
+              "until": "needs",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 8.43,
+      "props": {
+        "title": "Every pair needs a link",
+        "diagram": {
+          "height": 870,
+          "nodes": [
+            {
+              "id": "orders",
+              "kind": "box",
+              "x": 135,
+              "y": 145,
+              "label": "Orders",
+              "at": 0
+            },
+            {
+              "id": "payments",
+              "kind": "box",
+              "x": 765,
+              "y": 145,
+              "label": "Payments",
+              "at": 0
+            },
+            {
+              "id": "reports",
+              "kind": "box",
+              "x": 765,
+              "y": 545,
+              "label": "Reports",
+              "at": 0
+            },
+            {
+              "id": "shipping",
+              "kind": "box",
+              "x": 135,
+              "y": 545,
+              "label": "Shipping",
+              "at": "fourth VPC"
+            }
+          ],
+          "edges": [
+            {
+              "from": "orders",
+              "to": "payments",
+              "at": 0
+            },
+            {
+              "from": "payments",
+              "to": "reports",
+              "at": 0
+            },
+            {
+              "from": "orders",
+              "to": "reports",
+              "at": 0
+            },
+            {
+              "from": "shipping",
+              "to": "orders",
+              "at": "Three links+0.1"
+            },
+            {
+              "from": "shipping",
+              "to": "reports",
+              "at": "become"
+            },
+            {
+              "from": "shipping",
+              "to": "payments",
+              "at": "six-0.1"
+            }
+          ],
+          "notes": [
+            {
+              "text": "3 links",
+              "x": 450,
+              "y": 190,
+              "at": "If they",
+              "until": "six+0.3"
+            },
+            {
+              "text": "6 links",
+              "x": 450,
+              "y": 190,
+              "at": "six+0.3"
+            },
+            {
+              "text": "10 VPCs = 45 links",
+              "x": 450,
+              "y": 730,
+              "at": "it's forty-five"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 13.125,
+      "props": {
+        "title": "Transit Gateway: a hub",
+        "diagram": {
+          "height": 870,
+          "nodes": [
+            {
+              "id": "orders",
+              "kind": "box",
+              "x": 135,
+              "y": 145,
+              "label": "Orders",
+              "at": 0
+            },
+            {
+              "id": "payments",
+              "kind": "box",
+              "x": 765,
+              "y": 145,
+              "label": "Payments",
+              "at": 0
+            },
+            {
+              "id": "reports",
+              "kind": "box",
+              "x": 765,
+              "y": 545,
+              "label": "Reports",
+              "at": 0
+            },
+            {
+              "id": "shipping",
+              "kind": "box",
+              "x": 135,
+              "y": 545,
+              "label": "Shipping",
+              "at": 0
+            },
+            {
+              "id": "hub",
+              "kind": "box",
+              "x": 450,
+              "y": 345,
+              "label": "Hub",
+              "icon": "routes",
+              "at": "Gateway"
+            },
+            {
+              "id": "office",
+              "kind": "box",
+              "x": 225,
+              "y": 790,
+              "label": "Office",
+              "icon": "building",
+              "at": "office"
+            },
+            {
+              "id": "in-orders",
+              "kind": "point",
+              "x": 135,
+              "y": 123,
+              "at": 999
+            },
+            {
+              "id": "in-payments",
+              "kind": "point",
+              "x": 765,
+              "y": 123,
+              "at": 999
+            },
+            {
+              "id": "in-reports",
+              "kind": "point",
+              "x": 765,
+              "y": 523,
+              "at": 999
+            },
+            {
+              "id": "in-shipping",
+              "kind": "point",
+              "x": 135,
+              "y": 523,
+              "at": 999
+            },
+            {
+              "id": "office-door",
+              "kind": "point",
+              "x": 268,
+              "y": 705,
+              "at": 999
+            },
+            {
+              "id": "hub-in",
+              "kind": "point",
+              "x": 407,
+              "y": 430,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "orders",
+              "to": "hub",
+              "at": "each VPC"
+            },
+            {
+              "from": "payments",
+              "to": "hub",
+              "at": "each VPC+0.25"
+            },
+            {
+              "from": "reports",
+              "to": "hub",
+              "at": "each VPC+0.5"
+            },
+            {
+              "from": "shipping",
+              "to": "hub",
+              "at": "each VPC+0.75"
+            },
+            {
+              "from": "office",
+              "to": "hub",
+              "at": "connect"
+            }
+          ],
+          "messages": [
+            {
+              "from": "in-orders",
+              "at": "orders",
+              "steps": [
+                {
+                  "at": "can reach",
+                  "seconds": 0.5,
+                  "to": "hub"
+                },
+                {
+                  "at": "through",
+                  "seconds": 0.6,
+                  "to": "in-reports"
+                },
+                {
+                  "at": "connect",
+                  "seconds": 0.4,
+                  "to": "in-reports",
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "office-door",
+              "at": "and the",
+              "steps": [
+                {
+                  "at": "VPCs can share",
+                  "seconds": 0.6,
+                  "to": "hub-in"
+                },
+                {
+                  "at": "share",
+                  "seconds": 0.65,
+                  "to": "in-payments"
+                }
+              ]
+            },
+            {
+              "from": "office-door",
+              "at": "share",
+              "steps": [
+                {
+                  "at": "share+0.1",
+                  "seconds": 0.6,
+                  "to": "hub-in"
+                },
+                {
+                  "at": "connection+0.3",
+                  "seconds": 0.6,
+                  "to": "in-shipping"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Routes set up",
+              "x": 450,
+              "y": 120,
+              "at": "routes set",
+              "until": "Your office"
+            },
+            {
+              "text": "VPN or Direct Connect",
+              "x": 600,
+              "y": 650,
+              "at": "over a VPN"
+            },
+            {
+              "text": "Peering can't share a VPN",
+              "x": 450,
+              "y": 0,
+              "at": "VPCs can't",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/05.wav",
+      "durationSeconds": 10.995,
+      "props": {
+        "left": {
+          "heading": "VPC peering bill",
+          "points": [
+            "No hourly charge",
+            "Pay for data that crosses Availability Zones or Regions"
+          ]
+        },
+        "right": {
+          "heading": "Transit Gateway bill",
+          "points": [
+            "Hourly charge per attachment",
+            "Plus each GB it processes"
+          ]
+        },
+        "cues": [
+          "Peering",
+          "no hourly",
+          "pay for data",
+          "Transit Gateway",
+          "by the hour",
+          "It also"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 13.905,
+      "props": {
+        "title": "Which one?",
+        "picks": [
+          {
+            "when": "A few VPCs",
+            "use": "VPC peering"
+          },
+          {
+            "when": "Many VPCs",
+            "use": "Transit Gateway"
+          },
+          {
+            "when": "Many VPCs sharing one VPN or Direct Connect",
+            "use": "Transit Gateway"
+          }
+        ],
+        "cues": [
+          "a few",
+          "VPC peering",
+          "many",
+          "Transit Gateway",
+          "many VPCs",
+          "Transit Gateway#2"
+        ]
+      }
+    }
+  ]
+}
