@@ -1,0 +1,1036 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 6.06,
+      "props": {
+        "title": "Fargate vs Lambda",
+        "subtitle": "Keep running, or run per event?",
+        "cues": [
+          "One keeps"
+        ],
+        "diagram": {
+          "height": 360,
+          "nodes": [
+            {
+              "id": "far",
+              "kind": "box",
+              "x": 225,
+              "y": 80,
+              "label": "Fargate",
+              "at": "Fargate"
+            },
+            {
+              "id": "lam",
+              "kind": "box",
+              "x": 675,
+              "y": 80,
+              "label": "Lambda",
+              "at": "Lambda"
+            },
+            {
+              "id": "fp",
+              "kind": "point",
+              "x": 225,
+              "y": 230,
+              "at": 999
+            },
+            {
+              "id": "lp",
+              "kind": "point",
+              "x": 675,
+              "y": 230,
+              "at": 999
+            }
+          ],
+          "messages": [
+            {
+              "from": "fp",
+              "icon": "container",
+              "at": "container",
+              "steps": []
+            },
+            {
+              "from": "lp",
+              "icon": "function",
+              "at": "function",
+              "steps": []
+            }
+          ],
+          "notes": [
+            {
+              "text": "keeps running",
+              "x": 225,
+              "y": 275,
+              "at": "running"
+            },
+            {
+              "text": "runs per event",
+              "x": 675,
+              "y": 275,
+              "at": "something"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 16.455,
+      "props": {
+        "title": "Lambda: runs per event",
+        "diagram": {
+          "height": 830,
+          "nodes": [
+            {
+              "id": "L0",
+              "kind": "point",
+              "x": 150,
+              "y": 300,
+              "at": 0
+            },
+            {
+              "id": "L1",
+              "kind": "point",
+              "x": 750,
+              "y": 300,
+              "at": 0
+            },
+            {
+              "id": "L2",
+              "kind": "point",
+              "x": 750,
+              "y": 520,
+              "at": 0
+            },
+            {
+              "id": "L3",
+              "kind": "point",
+              "x": 150,
+              "y": 520,
+              "at": 0
+            },
+            {
+              "id": "ev",
+              "kind": "point",
+              "x": 450,
+              "y": 200,
+              "at": 999
+            },
+            {
+              "id": "c0",
+              "kind": "point",
+              "x": 280,
+              "y": 410,
+              "at": 999
+            },
+            {
+              "id": "c1",
+              "kind": "point",
+              "x": 450,
+              "y": 410,
+              "at": 999
+            },
+            {
+              "id": "c2",
+              "kind": "point",
+              "x": 620,
+              "y": 410,
+              "at": 999
+            },
+            {
+              "id": "up",
+              "kind": "point",
+              "x": 90,
+              "y": 20,
+              "at": 999
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 370,
+              "y": 20,
+              "at": 999
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 450,
+              "y": 20,
+              "at": 999
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 530,
+              "y": 20,
+              "at": 999
+            },
+            {
+              "id": "ft",
+              "kind": "point",
+              "x": 450,
+              "y": 300,
+              "at": "S3"
+            },
+            {
+              "id": "fb",
+              "kind": "point",
+              "x": 450,
+              "y": 520,
+              "at": "thumbnail"
+            },
+            {
+              "id": "photos",
+              "kind": "box",
+              "x": 450,
+              "y": 90,
+              "label": "S3 photos",
+              "at": "customer",
+              "icon": "bucket"
+            },
+            {
+              "id": "th",
+              "kind": "box",
+              "x": 450,
+              "y": 740,
+              "label": "Thumbnails",
+              "at": "thumbnail-0.3",
+              "icon": "bucket"
+            },
+            {
+              "id": "t0",
+              "kind": "point",
+              "x": 370,
+              "y": 670,
+              "at": 999
+            },
+            {
+              "id": "t1",
+              "kind": "point",
+              "x": 450,
+              "y": 670,
+              "at": 999
+            },
+            {
+              "id": "t2",
+              "kind": "point",
+              "x": 530,
+              "y": 670,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "L0",
+              "to": "L1"
+            },
+            {
+              "from": "L1",
+              "to": "L2"
+            },
+            {
+              "from": "L2",
+              "to": "L3"
+            },
+            {
+              "from": "L3",
+              "to": "L0"
+            },
+            {
+              "from": "photos",
+              "to": "ft"
+            },
+            {
+              "from": "fb",
+              "to": "th"
+            }
+          ],
+          "messages": [
+            {
+              "from": "ev",
+              "icon": "email",
+              "at": "event",
+              "steps": [
+                {
+                  "at": "arrives",
+                  "seconds": 0.5,
+                  "to": "c1",
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "function",
+              "at": "arrives+0.4",
+              "steps": [
+                {
+                  "at": "Say a",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "up",
+              "icon": "photo",
+              "at": "uploads",
+              "steps": [
+                {
+                  "at": "uploads+0.2",
+                  "seconds": 0.6,
+                  "to": "b1"
+                },
+                {
+                  "at": "Three uploads-0.3",
+                  "seconds": 0.25,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "photos",
+              "icon": "email",
+              "at": "triggers",
+              "steps": [
+                {
+                  "at": "triggers+0.1",
+                  "seconds": 0.5,
+                  "to": "c1",
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "function",
+              "at": "your function#2",
+              "steps": [
+                {
+                  "at": "scales",
+                  "seconds": 1.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "photo",
+              "at": "thumbnail",
+              "steps": [
+                {
+                  "at": "thumbnail+0.1",
+                  "seconds": 0.6,
+                  "to": "t1"
+                },
+                {
+                  "at": "Three uploads-0.3",
+                  "seconds": 0.25,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "up",
+              "icon": "photo",
+              "at": "Three uploads+0.0",
+              "steps": [
+                {
+                  "at": "Three uploads+0.1",
+                  "seconds": 0.6,
+                  "to": "b2"
+                },
+                {
+                  "at": "When the uploads",
+                  "seconds": 0.4,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "photos",
+              "icon": "email",
+              "at": "Lambda runs three",
+              "steps": [
+                {
+                  "at": "Lambda runs three+0.1",
+                  "seconds": 0.5,
+                  "to": "c0",
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "function",
+              "at": "three copies",
+              "steps": [
+                {
+                  "at": "scales",
+                  "seconds": 1.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "photo",
+              "at": "copies+0.2",
+              "steps": [
+                {
+                  "at": "copies+0.3",
+                  "seconds": 0.6,
+                  "to": "t0"
+                },
+                {
+                  "at": "scales",
+                  "seconds": 0.6,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "up",
+              "icon": "photo",
+              "at": "Three uploads+0.1",
+              "steps": [
+                {
+                  "at": "Three uploads+0.2",
+                  "seconds": 0.6,
+                  "to": "b1"
+                },
+                {
+                  "at": "When the uploads",
+                  "seconds": 0.4,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "photos",
+              "icon": "email",
+              "at": "Lambda runs three",
+              "steps": [
+                {
+                  "at": "Lambda runs three+0.1",
+                  "seconds": 0.5,
+                  "to": "c1",
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "photo",
+              "at": "copies+0.2",
+              "steps": [
+                {
+                  "at": "copies+0.3",
+                  "seconds": 0.6,
+                  "to": "t1"
+                },
+                {
+                  "at": "scales",
+                  "seconds": 0.6,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "up",
+              "icon": "photo",
+              "at": "Three uploads+0.2",
+              "steps": [
+                {
+                  "at": "Three uploads+0.3",
+                  "seconds": 0.6,
+                  "to": "b0"
+                },
+                {
+                  "at": "When the uploads",
+                  "seconds": 0.4,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "photos",
+              "icon": "email",
+              "at": "Lambda runs three",
+              "steps": [
+                {
+                  "at": "Lambda runs three+0.1",
+                  "seconds": 0.5,
+                  "to": "c2",
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "function",
+              "at": "three copies",
+              "steps": [
+                {
+                  "at": "scales",
+                  "seconds": 1.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "photo",
+              "at": "copies+0.2",
+              "steps": [
+                {
+                  "at": "copies+0.3",
+                  "seconds": 0.6,
+                  "to": "t2"
+                },
+                {
+                  "at": "scales",
+                  "seconds": 0.6,
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Lambda",
+              "x": 250,
+              "y": 273,
+              "at": 0
+            },
+            {
+              "text": "event",
+              "x": 590,
+              "y": 175,
+              "at": "event",
+              "until": "Say a"
+            },
+            {
+              "text": "3 copies",
+              "x": 590,
+              "y": 540,
+              "at": "three copies",
+              "until": "scales"
+            },
+            {
+              "text": "Scales to zero",
+              "x": 450,
+              "y": 385,
+              "at": "zero",
+              "until": "Each run",
+              "tone": "good"
+            },
+            {
+              "text": "30 min max per run",
+              "x": 450,
+              "y": 345,
+              "at": "thirty",
+              "tone": "good"
+            },
+            {
+              "text": "was 15 min",
+              "x": 450,
+              "y": 415,
+              "at": "fifteen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 17.145,
+      "props": {
+        "title": "Fargate: keeps running",
+        "diagram": {
+          "height": 800,
+          "nodes": [
+            {
+              "id": "F0",
+              "kind": "point",
+              "x": 60,
+              "y": 290,
+              "at": 0
+            },
+            {
+              "id": "F1",
+              "kind": "point",
+              "x": 840,
+              "y": 290,
+              "at": 0
+            },
+            {
+              "id": "F2",
+              "kind": "point",
+              "x": 840,
+              "y": 510,
+              "at": 0
+            },
+            {
+              "id": "F3",
+              "kind": "point",
+              "x": 60,
+              "y": 510,
+              "at": 0
+            },
+            {
+              "id": "ecs",
+              "kind": "box",
+              "x": 450,
+              "y": 80,
+              "label": "ECS",
+              "at": "ECS",
+              "icon": "worker"
+            },
+            {
+              "id": "ft",
+              "kind": "point",
+              "x": 450,
+              "y": 290,
+              "at": "ECS"
+            },
+            {
+              "id": "svc",
+              "kind": "box",
+              "x": 450,
+              "y": 400,
+              "label": "Order service",
+              "at": "order service",
+              "icon": "container"
+            },
+            {
+              "id": "l",
+              "kind": "point",
+              "x": 180,
+              "y": 400,
+              "at": 999
+            },
+            {
+              "id": "r",
+              "kind": "point",
+              "x": 720,
+              "y": 400,
+              "at": 999
+            },
+            {
+              "id": "q0",
+              "kind": "point",
+              "x": 210,
+              "y": 690,
+              "at": 999
+            },
+            {
+              "id": "d0",
+              "kind": "point",
+              "x": 330,
+              "y": 498,
+              "at": 999
+            },
+            {
+              "id": "q1",
+              "kind": "point",
+              "x": 370,
+              "y": 690,
+              "at": 999
+            },
+            {
+              "id": "d1",
+              "kind": "point",
+              "x": 410,
+              "y": 498,
+              "at": 999
+            },
+            {
+              "id": "q2",
+              "kind": "point",
+              "x": 530,
+              "y": 690,
+              "at": 999
+            },
+            {
+              "id": "d2",
+              "kind": "point",
+              "x": 490,
+              "y": 498,
+              "at": 999
+            },
+            {
+              "id": "q3",
+              "kind": "point",
+              "x": 690,
+              "y": 690,
+              "at": 999
+            },
+            {
+              "id": "d3",
+              "kind": "point",
+              "x": 570,
+              "y": 498,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "F0",
+              "to": "F1"
+            },
+            {
+              "from": "F1",
+              "to": "F2"
+            },
+            {
+              "from": "F2",
+              "to": "F3"
+            },
+            {
+              "from": "F3",
+              "to": "F0"
+            },
+            {
+              "from": "ecs",
+              "to": "ft"
+            }
+          ],
+          "messages": [
+            {
+              "from": "q1",
+              "icon": "request",
+              "at": "requests",
+              "steps": [
+                {
+                  "at": "requests+0.2",
+                  "seconds": 0.6,
+                  "to": "d1"
+                },
+                {
+                  "at": "ECS",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "q0",
+              "icon": "request",
+              "at": "handle+0.00",
+              "steps": [
+                {
+                  "at": "handle+0.15",
+                  "seconds": 0.6,
+                  "to": "d0"
+                },
+                {
+                  "at": "There's-0.3",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "q1",
+              "icon": "request",
+              "at": "handle+0.12",
+              "steps": [
+                {
+                  "at": "handle+0.27",
+                  "seconds": 0.6,
+                  "to": "d1"
+                },
+                {
+                  "at": "There's-0.3",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "q2",
+              "icon": "request",
+              "at": "handle+0.24",
+              "steps": [
+                {
+                  "at": "handle+0.39",
+                  "seconds": 0.6,
+                  "to": "d2"
+                },
+                {
+                  "at": "There's-0.3",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "q3",
+              "icon": "request",
+              "at": "handle+0.36",
+              "steps": [
+                {
+                  "at": "handle+0.51",
+                  "seconds": 0.6,
+                  "to": "d3"
+                },
+                {
+                  "at": "There's-0.3",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "l",
+              "icon": "container",
+              "at": "adding",
+              "steps": []
+            },
+            {
+              "from": "r",
+              "icon": "container",
+              "at": "adding+0.3",
+              "steps": []
+            }
+          ],
+          "notes": [
+            {
+              "text": "Fargate",
+              "x": 170,
+              "y": 263,
+              "at": 0
+            },
+            {
+              "text": "keeps it",
+              "x": 700,
+              "y": 35,
+              "at": "keeps",
+              "until": "There's"
+            },
+            {
+              "text": "running",
+              "x": 700,
+              "y": 85,
+              "at": "keeps",
+              "until": "There's"
+            },
+            {
+              "text": "No 30-minute limit",
+              "x": 450,
+              "y": 560,
+              "at": "no thirty",
+              "tone": "good"
+            },
+            {
+              "text": "You set: CPU and memory",
+              "x": 450,
+              "y": 640,
+              "at": "CPU"
+            },
+            {
+              "text": "and the scaling rules",
+              "x": 450,
+              "y": 705,
+              "at": "the rules"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/04.wav",
+      "durationSeconds": 11.37,
+      "props": {
+        "left": {
+          "heading": "Lambda bill",
+          "points": [
+            "Per request",
+            "Plus the time your code runs",
+            "No requests, no compute charge"
+          ]
+        },
+        "right": {
+          "heading": "Fargate bill",
+          "points": [
+            "CPU and memory",
+            "For as long as the container runs",
+            "Idle time still costs"
+          ]
+        },
+        "cues": [
+          "Lambda",
+          "per request",
+          "plus",
+          "No requests",
+          "Fargate",
+          "CPU",
+          "for as long",
+          "idle"
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/05.wav",
+      "durationSeconds": 9.285,
+      "props": {
+        "title": "The trap: “it’s a container”",
+        "diagram": {
+          "height": 790,
+          "nodes": [
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 450,
+              "y": 80,
+              "label": "Your app",
+              "at": "Your app",
+              "icon": "app"
+            },
+            {
+              "id": "far",
+              "kind": "box",
+              "x": 225,
+              "y": 440,
+              "label": "Fargate",
+              "at": "Fargate"
+            },
+            {
+              "id": "lam",
+              "kind": "box",
+              "x": 675,
+              "y": 440,
+              "label": "Lambda",
+              "at": "Lambda"
+            }
+          ],
+          "edges": [
+            {
+              "from": "app",
+              "to": "far"
+            },
+            {
+              "from": "app",
+              "to": "lam"
+            }
+          ],
+          "messages": [
+            {
+              "from": "app",
+              "icon": "container",
+              "at": "container image",
+              "steps": [
+                {
+                  "at": "Fargate+0.2",
+                  "seconds": 0.6,
+                  "to": "far"
+                }
+              ]
+            },
+            {
+              "from": "app",
+              "icon": "container",
+              "at": "Lambda",
+              "steps": [
+                {
+                  "at": "Lambda+0.3",
+                  "seconds": 0.6,
+                  "to": "lam"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "container",
+              "x": 710,
+              "y": 35,
+              "at": "container image"
+            },
+            {
+              "text": "image",
+              "x": 710,
+              "y": 85,
+              "at": "container image"
+            },
+            {
+              "text": "only Fargate?",
+              "x": 225,
+              "y": 530,
+              "at": "right",
+              "until": "No"
+            },
+            {
+              "text": "works",
+              "x": 225,
+              "y": 530,
+              "at": "No",
+              "tone": "good"
+            },
+            {
+              "text": "works too",
+              "x": 675,
+              "y": 530,
+              "at": "too",
+              "tone": "good"
+            },
+            {
+              "text": "if it's built for it",
+              "x": 675,
+              "y": 580,
+              "at": "if"
+            },
+            {
+              "text": "How does the work run?",
+              "x": 450,
+              "y": 670,
+              "at": "how the work"
+            },
+            {
+              "text": "not how it's packaged",
+              "x": 450,
+              "y": 730,
+              "at": "not how"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 9.405,
+      "props": {
+        "title": "Which one?",
+        "picks": [
+          {
+            "when": "Starts with an event, done within 30 minutes",
+            "use": "Lambda",
+            "icon": "function"
+          },
+          {
+            "when": "Stays on, or runs longer",
+            "use": "Fargate",
+            "icon": "container"
+          }
+        ],
+        "cues": [
+          "If an event",
+          "Lambda",
+          "If it has",
+          "Fargate"
+        ]
+      }
+    }
+  ]
+}

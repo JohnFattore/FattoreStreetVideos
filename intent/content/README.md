@@ -26,9 +26,12 @@ question. A topic that needs more is split into several videos.
 A viewer who can't tell in two seconds what a video answers swipes past it. The script opens with
 the question or the key contrast, not an introduction. (inferred)
 
-### The recap is announced, and its points have room
-A recap that runs straight on from the last scene sounds like more explanation, and the viewer misses
-the summary. The narration pauses, says it is recapping, and pauses again between the points.
+### The recap answers the question in full sentences
+Early recaps were lists of fragments ("Lambda? Short work, started by events.") with a pause after each,
+and the author found them clunky and the narration awkward. The recap asks the video's question again,
+then answers it the way a person would say it, naming the situation and then the choice. The sentences
+run on from each other without added pauses, because a voice given one fragment at a time never settles
+into a rhythm. (inferred: the author gave the complaint, the fix is a proposal)
 
 ### The scene before the recap adds something new
 In video 005 the comparison just before the recap told viewers when to pick each service, and the

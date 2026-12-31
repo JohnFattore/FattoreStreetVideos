@@ -46,7 +46,7 @@ This opens the Remotion studio with a placeholder scene list.
 | `hook-title` | `title`, `subtitle?`, `diagram?` | Big title, subtitle in gold, small diagram below |
 | `diagram` | `title`, `diagram` | Nodes, lines and messages that act out the narration |
 | `side-by-side` | `left`, `right`: `{ heading, points[] }` | Stacked vertically: two text columns don't fit a phone screen |
-| `recap` | `points[]` | Numbered list, or a small icon per point |
+| `recap` | `title?`, `picks[]`: `{ when, use, icon? }` | Each situation, then its answer in large type. Videos 001 to 006 use `points[]`, a numbered list |
 
 Every scene except the diagrams takes optional `cues`, one per item, saying which spoken words bring
 it in. Without them, items are spread evenly, which drifts from the voice. The cue and diagram
