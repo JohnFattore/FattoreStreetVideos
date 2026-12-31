@@ -110,7 +110,7 @@
     {
       "type": "diagram",
       "audio": "audio/03.wav",
-      "durationSeconds": 37.89,
+      "durationSeconds": 30.6,
       "props": {
         "title": "CIDR block: a range of addresses",
         "diagram": {
@@ -375,13 +375,6 @@
               "x": 805,
               "y": 143,
               "at": "slash sixteen",
-              "until": "Slash sixteen#2"
-            },
-            {
-              "text": "/16",
-              "x": 805,
-              "y": 143,
-              "at": "Slash sixteen#2",
               "until": "take"
             },
             {
@@ -452,68 +445,33 @@
               "x": 632,
               "y": 143,
               "at": "last one+0.3",
-              "until": "last one+0.8"
+              "until": "last one+0.7"
             },
             {
               "text": "87",
               "x": 632,
               "y": 143,
-              "at": "last one+0.8",
-              "until": "last one+1.3"
+              "at": "last one+0.7",
+              "until": "last one+1.1"
             },
             {
               "text": "255",
               "x": 632,
               "y": 143,
-              "at": "last one+1.3",
-              "until": "just"
+              "at": "last one+1.1",
+              "until": "256+0.6"
             },
             {
               "text": "0",
               "x": 632,
               "y": 143,
-              "at": "just",
-              "until": "fewer"
-            },
-            {
-              "text": "46",
-              "x": 632,
-              "y": 143,
-              "at": "fewer",
-              "until": "fewer+0.5"
-            },
-            {
-              "text": "163",
-              "x": 632,
-              "y": 143,
-              "at": "fewer+0.5",
-              "until": "fewer+1.0"
-            },
-            {
-              "text": "255",
-              "x": 632,
-              "y": 143,
-              "at": "fewer+1.0",
-              "until": "fewer+1.6"
-            },
-            {
-              "text": "0",
-              "x": 632,
-              "y": 143,
-              "at": "fewer+1.6"
+              "at": "256+0.6"
             },
             {
               "text": "/24",
               "x": 805,
               "y": 143,
-              "at": "slash twenty",
-              "until": "bigger"
-            },
-            {
-              "text": "/24",
-              "x": 805,
-              "y": 143,
-              "at": "bigger"
+              "at": "slash twenty"
             },
             {
               "text": "Fixed",
