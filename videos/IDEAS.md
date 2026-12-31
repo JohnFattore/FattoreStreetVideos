@@ -10,10 +10,9 @@ New ideas aren't approved or fact-checked: each one still starts with its own `i
 - [x] 003 [RDS Multi-AZ vs read replicas](003-rds-multi-az-vs-read-replicas/idea.md)
 - [x] 004 [Gateway endpoint vs interface endpoint](004-gateway-vs-interface-endpoint/idea.md)
 - [x] 005 [Site-to-Site VPN vs Direct Connect](005-site-to-site-vpn-vs-direct-connect/idea.md)
+- [x] 006 [Internet gateway vs NAT gateway](006-internet-gateway-vs-nat-gateway/idea.md)
 
 ## Up next
-
-- [ ] Internet gateway vs NAT gateway
 
 ## Ideas
 

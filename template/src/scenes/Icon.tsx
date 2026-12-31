@@ -54,6 +54,7 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   lock: <path d="M4.5 10.5h15v11h-15zM7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5M12 14.5v3" />,
   rack: <path d="M4 2.5h16v19H4zM4 8.8h16M4 15.2h16M7.5 5.7H8M7.5 12H8M7.5 18.3H8M12 5.7h4.5M12 12h4.5M12 18.3h4.5" />,
+  request: <path d="M2.5 3.5h19v13H12l-5 4.5v-4.5H2.5zM9.5 8a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.8-1.1 1.4M12 13.7v.1" />,
 };
 
 export const Icon: React.FC<{ name: IconName; color: string; size: number }> = ({ name, color, size }) => (

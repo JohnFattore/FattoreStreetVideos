@@ -1,0 +1,827 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 5.505,
+      "props": {
+        "title": "Internet gateway vs NAT gateway",
+        "subtitle": "Two-way door, or outbound only?",
+        "cues": [
+          "One is"
+        ],
+        "diagram": {
+          "height": 216,
+          "nodes": [
+            {
+              "id": "a0",
+              "kind": "point",
+              "x": 125,
+              "y": 76,
+              "at": 0.3
+            },
+            {
+              "id": "a1",
+              "kind": "point",
+              "x": 775,
+              "y": 76,
+              "at": 0.3
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 125,
+              "y": 186,
+              "at": "NAT gateway"
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 775,
+              "y": 186,
+              "at": "NAT gateway"
+            },
+            {
+              "id": "vpc",
+              "kind": "box",
+              "x": 125,
+              "y": 131,
+              "label": "Your VPC",
+              "at": 0
+            },
+            {
+              "id": "net",
+              "kind": "box",
+              "x": 775,
+              "y": 131,
+              "label": "Internet",
+              "at": 0
+            },
+            {
+              "id": "al",
+              "kind": "point",
+              "x": 279,
+              "y": 76,
+              "at": 999
+            },
+            {
+              "id": "ar",
+              "kind": "point",
+              "x": 621,
+              "y": 76,
+              "at": 999
+            },
+            {
+              "id": "bl",
+              "kind": "point",
+              "x": 279,
+              "y": 186,
+              "at": 999
+            },
+            {
+              "id": "br",
+              "kind": "point",
+              "x": 621,
+              "y": 186,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "a0",
+              "to": "a1"
+            },
+            {
+              "from": "b0",
+              "to": "b1"
+            }
+          ],
+          "messages": [
+            {
+              "from": "al",
+              "icon": "request",
+              "at": "One is",
+              "steps": [
+                {
+                  "at": "One is+0.1",
+                  "to": "ar",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "door-0.05",
+                  "seconds": 0.15,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "ar",
+              "icon": "request",
+              "at": "door+0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "door+0.2",
+                  "to": "al",
+                  "seconds": 0.6
+                }
+              ]
+            },
+            {
+              "from": "bl",
+              "icon": "request",
+              "at": "private servers",
+              "steps": [
+                {
+                  "at": "reach out",
+                  "to": "br",
+                  "seconds": 0.5
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Internet gateway",
+              "x": 450,
+              "y": -12,
+              "at": 0
+            },
+            {
+              "text": "NAT gateway",
+              "x": 450,
+              "y": 113,
+              "at": "NAT gateway"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 11.76,
+      "props": {
+        "title": "Internet gateway: both ways",
+        "diagram": {
+          "height": 835,
+          "nodes": [
+            {
+              "id": "v0",
+              "kind": "point",
+              "x": 20,
+              "y": 30,
+              "at": "VPC"
+            },
+            {
+              "id": "v1",
+              "kind": "point",
+              "x": 880,
+              "y": 30,
+              "at": "VPC"
+            },
+            {
+              "id": "v2",
+              "kind": "point",
+              "x": 880,
+              "y": 500,
+              "at": "VPC"
+            },
+            {
+              "id": "v3",
+              "kind": "point",
+              "x": 20,
+              "y": 500,
+              "at": "VPC"
+            },
+            {
+              "id": "s0",
+              "kind": "point",
+              "x": 60,
+              "y": 100,
+              "at": "subnet is"
+            },
+            {
+              "id": "s1",
+              "kind": "point",
+              "x": 840,
+              "y": 100,
+              "at": "subnet is"
+            },
+            {
+              "id": "s2",
+              "kind": "point",
+              "x": 840,
+              "y": 330,
+              "at": "subnet is"
+            },
+            {
+              "id": "s3",
+              "kind": "point",
+              "x": 60,
+              "y": 330,
+              "at": "subnet is"
+            },
+            {
+              "id": "out",
+              "kind": "point",
+              "x": 250,
+              "y": 330,
+              "at": "route table"
+            },
+            {
+              "id": "web",
+              "kind": "box",
+              "x": 250,
+              "y": 205,
+              "label": "Web server",
+              "icon": "app",
+              "at": "web server"
+            },
+            {
+              "id": "igw",
+              "kind": "box",
+              "x": 250,
+              "y": 500,
+              "label": " ",
+              "icon": "gateway",
+              "at": "internet gateway"
+            },
+            {
+              "id": "net",
+              "kind": "box",
+              "x": 250,
+              "y": 760,
+              "label": "Internet",
+              "at": "goes out"
+            },
+            {
+              "id": "m_web",
+              "kind": "point",
+              "x": 250,
+              "y": 305,
+              "at": 999
+            },
+            {
+              "id": "m_edge",
+              "kind": "point",
+              "x": 250,
+              "y": 380,
+              "at": 999
+            },
+            {
+              "id": "m_net",
+              "kind": "point",
+              "x": 250,
+              "y": 728,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "v0",
+              "to": "v1"
+            },
+            {
+              "from": "v1",
+              "to": "v2"
+            },
+            {
+              "from": "v2",
+              "to": "v3"
+            },
+            {
+              "from": "v3",
+              "to": "v0"
+            },
+            {
+              "from": "s0",
+              "to": "s1"
+            },
+            {
+              "from": "s1",
+              "to": "s2"
+            },
+            {
+              "from": "s2",
+              "to": "s3"
+            },
+            {
+              "from": "s3",
+              "to": "s0"
+            },
+            {
+              "from": "out",
+              "to": "igw"
+            },
+            {
+              "from": "web",
+              "to": "out"
+            },
+            {
+              "from": "igw",
+              "to": "net"
+            }
+          ],
+          "messages": [
+            {
+              "from": "m_web",
+              "icon": "request",
+              "at": "request",
+              "steps": [
+                {
+                  "at": "out through",
+                  "to": "m_net",
+                  "seconds": 0.9
+                },
+                {
+                  "at": "visitor's-0.1",
+                  "seconds": 0.2,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "m_net",
+              "icon": "request",
+              "at": "visitor's request+0.2",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "come in",
+                  "to": "m_edge",
+                  "seconds": 0.9
+                },
+                {
+                  "at": "allow it-0.1",
+                  "to": "m_web",
+                  "seconds": 0.4
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Internet gateway",
+              "x": 575,
+              "y": 515,
+              "at": "internet gateway"
+            },
+            {
+              "text": "VPC",
+              "x": 110,
+              "y": 3,
+              "at": "VPC"
+            },
+            {
+              "text": "Subnet",
+              "x": 190,
+              "y": 73,
+              "at": "subnet is",
+              "until": "points to"
+            },
+            {
+              "text": "Public subnet",
+              "x": 240,
+              "y": 73,
+              "at": "points to",
+              "tone": "good"
+            },
+            {
+              "text": "Route",
+              "x": 355,
+              "y": 352,
+              "at": "route table"
+            },
+            {
+              "text": "Public IP",
+              "x": 600,
+              "y": 136,
+              "at": "public IP",
+              "tone": "good"
+            },
+            {
+              "text": "If security",
+              "x": 600,
+              "y": 200,
+              "at": "security rules"
+            },
+            {
+              "text": "rules allow",
+              "x": 600,
+              "y": 250,
+              "at": "security rules"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 17.415,
+      "props": {
+        "title": "NAT gateway: private servers out",
+        "diagram": {
+          "height": 835,
+          "nodes": [
+            {
+              "id": "v0",
+              "kind": "point",
+              "x": 10,
+              "y": 40,
+              "at": 0
+            },
+            {
+              "id": "v1",
+              "kind": "point",
+              "x": 890,
+              "y": 40,
+              "at": 0
+            },
+            {
+              "id": "v2",
+              "kind": "point",
+              "x": 890,
+              "y": 500,
+              "at": 0
+            },
+            {
+              "id": "v3",
+              "kind": "point",
+              "x": 10,
+              "y": 500,
+              "at": 0
+            },
+            {
+              "id": "p0",
+              "kind": "point",
+              "x": 40,
+              "y": 110,
+              "at": "private subnet"
+            },
+            {
+              "id": "p1",
+              "kind": "point",
+              "x": 395,
+              "y": 110,
+              "at": "private subnet"
+            },
+            {
+              "id": "p2",
+              "kind": "point",
+              "x": 395,
+              "y": 395,
+              "at": "private subnet"
+            },
+            {
+              "id": "p3",
+              "kind": "point",
+              "x": 40,
+              "y": 395,
+              "at": "private subnet"
+            },
+            {
+              "id": "u0",
+              "kind": "point",
+              "x": 435,
+              "y": 110,
+              "at": "public subnet"
+            },
+            {
+              "id": "u1",
+              "kind": "point",
+              "x": 860,
+              "y": 110,
+              "at": "public subnet"
+            },
+            {
+              "id": "u2",
+              "kind": "point",
+              "x": 860,
+              "y": 395,
+              "at": "public subnet"
+            },
+            {
+              "id": "u3",
+              "kind": "point",
+              "x": 435,
+              "y": 395,
+              "at": "public subnet"
+            },
+            {
+              "id": "l0",
+              "kind": "point",
+              "x": 190,
+              "y": 208,
+              "at": "NAT gateway+0.2"
+            },
+            {
+              "id": "l1",
+              "kind": "point",
+              "x": 620,
+              "y": 208,
+              "at": "NAT gateway+0.2"
+            },
+            {
+              "id": "srv",
+              "kind": "box",
+              "x": 190,
+              "y": 240,
+              "label": "Order server",
+              "icon": "app",
+              "at": "order server"
+            },
+            {
+              "id": "nat",
+              "kind": "box",
+              "x": 620,
+              "y": 240,
+              "label": "NAT gateway",
+              "at": "NAT gateway",
+              "states": [
+                {
+                  "at": "need both",
+                  "state": "busy"
+                },
+                {
+                  "at": "The reply",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "igw",
+              "kind": "box",
+              "x": 620,
+              "y": 500,
+              "label": " ",
+              "icon": "gateway",
+              "at": "then out",
+              "states": [
+                {
+                  "at": "need both",
+                  "state": "busy"
+                },
+                {
+                  "at": "The reply",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "net",
+              "kind": "box",
+              "x": 620,
+              "y": 760,
+              "label": "Internet",
+              "at": "then out"
+            },
+            {
+              "id": "m_srv",
+              "kind": "point",
+              "x": 350,
+              "y": 208,
+              "at": 999
+            },
+            {
+              "id": "m_nat",
+              "kind": "point",
+              "x": 620,
+              "y": 208,
+              "at": 999
+            },
+            {
+              "id": "m_stop",
+              "kind": "point",
+              "x": 620,
+              "y": 343,
+              "at": 999
+            },
+            {
+              "id": "m_net",
+              "kind": "point",
+              "x": 620,
+              "y": 728,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "v0",
+              "to": "v1"
+            },
+            {
+              "from": "v1",
+              "to": "v2"
+            },
+            {
+              "from": "v2",
+              "to": "v3"
+            },
+            {
+              "from": "v3",
+              "to": "v0"
+            },
+            {
+              "from": "p0",
+              "to": "p1"
+            },
+            {
+              "from": "p1",
+              "to": "p2"
+            },
+            {
+              "from": "p2",
+              "to": "p3"
+            },
+            {
+              "from": "p3",
+              "to": "p0"
+            },
+            {
+              "from": "u0",
+              "to": "u1"
+            },
+            {
+              "from": "u1",
+              "to": "u2"
+            },
+            {
+              "from": "u2",
+              "to": "u3"
+            },
+            {
+              "from": "u3",
+              "to": "u0"
+            },
+            {
+              "from": "l0",
+              "to": "l1"
+            },
+            {
+              "from": "nat",
+              "to": "igw"
+            },
+            {
+              "from": "igw",
+              "to": "net"
+            }
+          ],
+          "messages": [
+            {
+              "from": "m_srv",
+              "icon": "request",
+              "at": "The request",
+              "steps": [
+                {
+                  "at": "goes to",
+                  "to": "m_nat",
+                  "seconds": 0.65
+                },
+                {
+                  "at": "through the internet",
+                  "to": "m_net",
+                  "seconds": 0.9
+                },
+                {
+                  "at": "The reply-0.2",
+                  "seconds": 0.2,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "m_net",
+              "icon": "file",
+              "at": "reply",
+              "steps": [
+                {
+                  "at": "comes back",
+                  "to": "m_nat",
+                  "seconds": 0.55
+                },
+                {
+                  "at": "same way+0.1",
+                  "to": "m_srv",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "m_net",
+              "icon": "request",
+              "at": "internet can't",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "start a connection",
+                  "to": "m_stop",
+                  "seconds": 1.0
+                },
+                {
+                  "at": "through the NAT",
+                  "seconds": 0.9,
+                  "look": "lost"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "VPC",
+              "x": 100,
+              "y": 13,
+              "at": 0
+            },
+            {
+              "text": "Private subnet",
+              "x": 215,
+              "y": 83,
+              "at": "private subnet"
+            },
+            {
+              "text": "Public subnet",
+              "x": 600,
+              "y": 83,
+              "at": "public subnet"
+            },
+            {
+              "text": "Internet gateway",
+              "x": 310,
+              "y": 515,
+              "at": "then out"
+            },
+            {
+              "text": "New connection",
+              "x": 430,
+              "y": 625,
+              "at": "start a connection",
+              "tone": "problem"
+            },
+            {
+              "text": "stopped",
+              "x": 755,
+              "y": 315,
+              "at": "through the NAT",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/04.wav",
+      "durationSeconds": 12.945,
+      "props": {
+        "left": {
+          "heading": "Internet gateway",
+          "points": [
+            "Reached directly from the internet",
+            "Server needs a public IP",
+            "No charge for the gateway itself"
+          ]
+        },
+        "right": {
+          "heading": "NAT gateway",
+          "points": [
+            "Private servers reach out",
+            "Keep the internet gateway",
+            "Pay per hour and per GB"
+          ]
+        },
+        "cues": [
+          "Which one",
+          "reach a server",
+          "public IP",
+          "no charge",
+          "If a private",
+          "reach out",
+          "Keep",
+          "You pay"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/05.wav",
+      "durationSeconds": 12.555,
+      "props": {
+        "points": [
+          "Internet gateway: connections start from either side",
+          "NAT gateway: private servers start connections out",
+          "Private servers going out: use both"
+        ],
+        "cues": [
+          "Internet gateway",
+          "NAT gateway",
+          "Private servers going"
+        ]
+      }
+    }
+  ]
+}
