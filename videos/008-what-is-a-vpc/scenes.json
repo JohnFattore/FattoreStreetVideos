@@ -1,0 +1,820 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 3.285,
+      "props": {
+        "title": "What is a VPC?",
+        "subtitle": "And what does /16 mean?",
+        "cues": [
+          "And what"
+        ],
+        "diagram": {
+          "height": 230,
+          "nodes": [
+            {
+              "id": "vpc",
+              "kind": "box",
+              "x": 450,
+              "y": 70,
+              "label": "VPC",
+              "at": "VPC"
+            }
+          ],
+          "notes": [
+            {
+              "text": "10.0.0.0/16",
+              "x": 450,
+              "y": 165,
+              "at": "slash sixteen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 8.19,
+      "props": {
+        "title": "VPC: your private network",
+        "diagram": {
+          "height": 700,
+          "nodes": [
+            {
+              "id": "vpc",
+              "kind": "box",
+              "x": 450,
+              "y": 150,
+              "label": "VPC",
+              "at": "VPC"
+            },
+            {
+              "id": "web",
+              "kind": "box",
+              "x": 220,
+              "y": 480,
+              "label": "Web server",
+              "at": "web server",
+              "icon": "app"
+            },
+            {
+              "id": "db",
+              "kind": "box",
+              "x": 680,
+              "y": 480,
+              "label": "Database",
+              "at": "database",
+              "icon": "database"
+            }
+          ],
+          "edges": [
+            {
+              "from": "vpc",
+              "to": "web",
+              "at": "inside"
+            },
+            {
+              "from": "vpc",
+              "to": "db",
+              "at": "inside"
+            }
+          ],
+          "notes": [
+            {
+              "text": "Your private network",
+              "x": 450,
+              "y": 5,
+              "at": "private network"
+            },
+            {
+              "text": "One Region",
+              "x": 725,
+              "y": 123,
+              "at": "one Region"
+            },
+            {
+              "text": "Needs an IP address",
+              "x": 450,
+              "y": 590,
+              "at": "IP address"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 37.89,
+      "props": {
+        "title": "CIDR block: a range of addresses",
+        "diagram": {
+          "height": 690,
+          "nodes": [
+            {
+              "id": "t0",
+              "kind": "point",
+              "x": 20,
+              "y": 100,
+              "at": "range+0.00"
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 20,
+              "y": 240,
+              "at": "range+0.00"
+            },
+            {
+              "id": "t1",
+              "kind": "point",
+              "x": 195,
+              "y": 100,
+              "at": "range+0.12"
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 195,
+              "y": 240,
+              "at": "range+0.12"
+            },
+            {
+              "id": "t2",
+              "kind": "point",
+              "x": 370,
+              "y": 100,
+              "at": "range+0.24"
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 370,
+              "y": 240,
+              "at": "range+0.24"
+            },
+            {
+              "id": "t3",
+              "kind": "point",
+              "x": 545,
+              "y": 100,
+              "at": "range+0.36"
+            },
+            {
+              "id": "b3",
+              "kind": "point",
+              "x": 545,
+              "y": 240,
+              "at": "range+0.36"
+            },
+            {
+              "id": "t4",
+              "kind": "point",
+              "x": 720,
+              "y": 100,
+              "at": "range+0.48"
+            },
+            {
+              "id": "b4",
+              "kind": "point",
+              "x": 720,
+              "y": 240,
+              "at": "range+0.48"
+            }
+          ],
+          "edges": [
+            {
+              "from": "t0",
+              "to": "b0"
+            },
+            {
+              "from": "t1",
+              "to": "b1"
+            },
+            {
+              "from": "t0",
+              "to": "t1"
+            },
+            {
+              "from": "b0",
+              "to": "b1"
+            },
+            {
+              "from": "t2",
+              "to": "b2"
+            },
+            {
+              "from": "t1",
+              "to": "t2"
+            },
+            {
+              "from": "b1",
+              "to": "b2"
+            },
+            {
+              "from": "t3",
+              "to": "b3"
+            },
+            {
+              "from": "t2",
+              "to": "t3"
+            },
+            {
+              "from": "b2",
+              "to": "b3"
+            },
+            {
+              "from": "t4",
+              "to": "b4"
+            },
+            {
+              "from": "t3",
+              "to": "t4"
+            },
+            {
+              "from": "b3",
+              "to": "b4"
+            }
+          ],
+          "notes": [
+            {
+              "text": "IPv4: 4 numbers, 8 bits each",
+              "x": 450,
+              "y": 5,
+              "at": "four numbers"
+            },
+            {
+              "text": "8 bits",
+              "x": 107,
+              "y": 262,
+              "at": "eight bits+0.00"
+            },
+            {
+              "text": "8 bits",
+              "x": 282,
+              "y": 262,
+              "at": "eight bits+0.12"
+            },
+            {
+              "text": "8 bits",
+              "x": 457,
+              "y": 262,
+              "at": "eight bits+0.24"
+            },
+            {
+              "text": "8 bits",
+              "x": 632,
+              "y": 262,
+              "at": "eight bits+0.36"
+            },
+            {
+              "text": "10",
+              "x": 107,
+              "y": 143,
+              "at": "ten",
+              "until": "take"
+            },
+            {
+              "text": "0",
+              "x": 282,
+              "y": 143,
+              "at": "zero",
+              "until": "take"
+            },
+            {
+              "text": "0",
+              "x": 457,
+              "y": 143,
+              "at": "zero#2",
+              "until": "free to+0.3"
+            },
+            {
+              "text": "14",
+              "x": 457,
+              "y": 143,
+              "at": "free to+0.3",
+              "until": "free to+0.9"
+            },
+            {
+              "text": "92",
+              "x": 457,
+              "y": 143,
+              "at": "free to+0.9",
+              "until": "free to+1.5"
+            },
+            {
+              "text": "200",
+              "x": 457,
+              "y": 143,
+              "at": "free to+1.5",
+              "until": "free to+2.1"
+            },
+            {
+              "text": "255",
+              "x": 457,
+              "y": 143,
+              "at": "free to+2.1",
+              "until": "free to+3.0"
+            },
+            {
+              "text": "0",
+              "x": 457,
+              "y": 143,
+              "at": "free to+3.0",
+              "until": "take"
+            },
+            {
+              "text": "0",
+              "x": 632,
+              "y": 143,
+              "at": "zero#3",
+              "until": "free to+0.3"
+            },
+            {
+              "text": "37",
+              "x": 632,
+              "y": 143,
+              "at": "free to+0.3",
+              "until": "free to+0.9"
+            },
+            {
+              "text": "8",
+              "x": 632,
+              "y": 143,
+              "at": "free to+0.9",
+              "until": "free to+1.5"
+            },
+            {
+              "text": "121",
+              "x": 632,
+              "y": 143,
+              "at": "free to+1.5",
+              "until": "free to+2.1"
+            },
+            {
+              "text": "255",
+              "x": 632,
+              "y": 143,
+              "at": "free to+2.1",
+              "until": "free to+3.0"
+            },
+            {
+              "text": "0",
+              "x": 632,
+              "y": 143,
+              "at": "free to+3.0",
+              "until": "take"
+            },
+            {
+              "text": "/16",
+              "x": 805,
+              "y": 143,
+              "at": "slash sixteen",
+              "until": "Slash sixteen#2"
+            },
+            {
+              "text": "/16",
+              "x": 805,
+              "y": 143,
+              "at": "Slash sixteen#2",
+              "until": "take"
+            },
+            {
+              "text": "Fixed",
+              "x": 107,
+              "y": 338,
+              "at": "fixed",
+              "until": "take"
+            },
+            {
+              "text": "Fixed",
+              "x": 282,
+              "y": 338,
+              "at": "fixed+0.2",
+              "until": "take"
+            },
+            {
+              "text": "Free",
+              "x": 457,
+              "y": 338,
+              "at": "last two",
+              "until": "take",
+              "tone": "good"
+            },
+            {
+              "text": "Free",
+              "x": 632,
+              "y": 338,
+              "at": "last two+0.2",
+              "until": "take",
+              "tone": "good"
+            },
+            {
+              "text": "65,536 addresses",
+              "x": 450,
+              "y": 450,
+              "at": "65,536",
+              "until": "take",
+              "tone": "good"
+            },
+            {
+              "text": "10",
+              "x": 107,
+              "y": 143,
+              "at": "ten#2"
+            },
+            {
+              "text": "0",
+              "x": 282,
+              "y": 143,
+              "at": "zero#4"
+            },
+            {
+              "text": "1",
+              "x": 457,
+              "y": 143,
+              "at": "dot one+0.32"
+            },
+            {
+              "text": "0",
+              "x": 632,
+              "y": 143,
+              "at": "zero#5",
+              "until": "last one+0.3"
+            },
+            {
+              "text": "9",
+              "x": 632,
+              "y": 143,
+              "at": "last one+0.3",
+              "until": "last one+0.8"
+            },
+            {
+              "text": "87",
+              "x": 632,
+              "y": 143,
+              "at": "last one+0.8",
+              "until": "last one+1.3"
+            },
+            {
+              "text": "255",
+              "x": 632,
+              "y": 143,
+              "at": "last one+1.3",
+              "until": "just"
+            },
+            {
+              "text": "0",
+              "x": 632,
+              "y": 143,
+              "at": "just",
+              "until": "fewer"
+            },
+            {
+              "text": "46",
+              "x": 632,
+              "y": 143,
+              "at": "fewer",
+              "until": "fewer+0.5"
+            },
+            {
+              "text": "163",
+              "x": 632,
+              "y": 143,
+              "at": "fewer+0.5",
+              "until": "fewer+1.0"
+            },
+            {
+              "text": "255",
+              "x": 632,
+              "y": 143,
+              "at": "fewer+1.0",
+              "until": "fewer+1.6"
+            },
+            {
+              "text": "0",
+              "x": 632,
+              "y": 143,
+              "at": "fewer+1.6"
+            },
+            {
+              "text": "/24",
+              "x": 805,
+              "y": 143,
+              "at": "slash twenty",
+              "until": "bigger"
+            },
+            {
+              "text": "/24",
+              "x": 805,
+              "y": 143,
+              "at": "bigger"
+            },
+            {
+              "text": "Fixed",
+              "x": 107,
+              "y": 338,
+              "at": "three numbers+0.0"
+            },
+            {
+              "text": "Fixed",
+              "x": 282,
+              "y": 338,
+              "at": "three numbers+0.2"
+            },
+            {
+              "text": "Fixed",
+              "x": 457,
+              "y": 338,
+              "at": "three numbers+0.4"
+            },
+            {
+              "text": "Free",
+              "x": 632,
+              "y": 338,
+              "at": "last one",
+              "tone": "good"
+            },
+            {
+              "text": "256 addresses",
+              "x": 450,
+              "y": 450,
+              "at": "256",
+              "tone": "good"
+            },
+            {
+              "text": "Bigger number,",
+              "x": 450,
+              "y": 570,
+              "at": "bigger"
+            },
+            {
+              "text": "smaller range",
+              "x": 450,
+              "y": 625,
+              "at": "smaller"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 16.905,
+      "props": {
+        "title": "Subnets: slices of the range",
+        "diagram": {
+          "height": 805,
+          "nodes": [
+            {
+              "id": "a0",
+              "kind": "point",
+              "x": 60,
+              "y": 40,
+              "at": "subnet"
+            },
+            {
+              "id": "a1",
+              "kind": "point",
+              "x": 840,
+              "y": 40,
+              "at": "subnet"
+            },
+            {
+              "id": "a2",
+              "kind": "point",
+              "x": 840,
+              "y": 250,
+              "at": "subnet"
+            },
+            {
+              "id": "a3",
+              "kind": "point",
+              "x": 60,
+              "y": 250,
+              "at": "subnet"
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 60,
+              "y": 570,
+              "at": "Each subnet"
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 840,
+              "y": 570,
+              "at": "Each subnet"
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 840,
+              "y": 790,
+              "at": "Each subnet"
+            },
+            {
+              "id": "b3",
+              "kind": "point",
+              "x": 60,
+              "y": 790,
+              "at": "Each subnet"
+            },
+            {
+              "id": "web",
+              "kind": "box",
+              "x": 250,
+              "y": 148,
+              "label": "Web server",
+              "at": "web server",
+              "icon": "app"
+            },
+            {
+              "id": "db",
+              "kind": "box",
+              "x": 250,
+              "y": 685,
+              "label": "Database",
+              "at": "database",
+              "icon": "database"
+            },
+            {
+              "id": "ao",
+              "kind": "point",
+              "x": 250,
+              "y": 250,
+              "at": "traffic leaving"
+            },
+            {
+              "id": "bi",
+              "kind": "point",
+              "x": 250,
+              "y": 570,
+              "at": "goes"
+            },
+            {
+              "id": "m_out",
+              "kind": "point",
+              "x": 250,
+              "y": 250,
+              "at": 999
+            },
+            {
+              "id": "m_in",
+              "kind": "point",
+              "x": 250,
+              "y": 597,
+              "at": 999
+            },
+            {
+              "id": "rt",
+              "kind": "box",
+              "x": 250,
+              "y": 410,
+              "label": "Route table",
+              "at": "Route tables",
+              "icon": "routes"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a0",
+              "to": "a1"
+            },
+            {
+              "from": "a1",
+              "to": "a2"
+            },
+            {
+              "from": "a2",
+              "to": "a3"
+            },
+            {
+              "from": "a3",
+              "to": "a0"
+            },
+            {
+              "from": "b0",
+              "to": "b1"
+            },
+            {
+              "from": "b1",
+              "to": "b2"
+            },
+            {
+              "from": "b2",
+              "to": "b3"
+            },
+            {
+              "from": "b3",
+              "to": "b0"
+            },
+            {
+              "from": "ao",
+              "to": "rt"
+            },
+            {
+              "from": "rt",
+              "to": "bi"
+            }
+          ],
+          "messages": [
+            {
+              "from": "m_out",
+              "icon": "request",
+              "at": "So the",
+              "steps": [
+                {
+                  "at": "server can",
+                  "to": "rt",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "the database#2",
+                  "to": "m_in",
+                  "seconds": 0.7
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "10.0.1.0/24",
+              "x": 620,
+              "y": 13,
+              "at": "slash twenty"
+            },
+            {
+              "text": "10.0.2.0/24",
+              "x": 620,
+              "y": 543,
+              "at": "Each subnet+0.2"
+            },
+            {
+              "text": "Zone A",
+              "x": 620,
+              "y": 120,
+              "at": "Zone A"
+            },
+            {
+              "text": "Zone B",
+              "x": 620,
+              "y": 610,
+              "at": "Zone B"
+            },
+            {
+              "text": "Local route: whole VPC",
+              "x": 625,
+              "y": 383,
+              "at": "local route"
+            },
+            {
+              "text": "If security rules allow",
+              "x": 612,
+              "y": 690,
+              "at": "if your"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/05.wav",
+      "durationSeconds": 11.52,
+      "props": {
+        "title": "What is a VPC?",
+        "picks": [
+          {
+            "when": "Your own private network in AWS",
+            "use": "VPC"
+          },
+          {
+            "when": "Its range of IP addresses",
+            "use": "CIDR block"
+          },
+          {
+            "when": "A slice of that range, in one zone",
+            "use": "Subnet"
+          }
+        ],
+        "cues": [
+          "It's your own",
+          "AWS+0.2",
+          "Its range",
+          "CIDR block",
+          "And a slice",
+          "subnet"
+        ]
+      }
+    }
+  ]
+}

@@ -36,6 +36,8 @@ TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 # Whisper writes "30" for "thirty". Spacing is dropped when comparing, so 21 is "twentyone".
 DIGITS = {str(n): ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "") for n in range(100)}
 SPOKEN_NAMES = {"EC two": "EC2", "S three": "S3", "Dynamo DB": "DynamoDB", "Private Link": "PrivateLink"}  # names the script spells for the ear
+CAPTIONED = {"cider": "CIDR"}  # words respelled so the voice says them right; captions show the real spelling
+ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")  # "10.0.0.0"
 SAY = re.compile(r"^\*\*Say:\*\*\s*(.+)$", re.MULTILINE)
 
 
@@ -76,8 +78,13 @@ def comparable(text: str) -> str:
     """Reduce text to its bare letters, so only a real difference in what was said counts.
 
     Spacing is dropped because nobody can hear it: Whisper writes "onto" for "on to".
+    It also writes "10.0.0.0/16" for "ten dot zero dot zero dot zero, slash sixteen", and "CIDR" for "cider".
     """
-    words = re.sub(r"[^a-z0-9 ]", "", re.sub(r"[-\u2013\u2014]", " ", text.lower())).split()
+    text = ADDRESS.sub(lambda match: match.group().replace(".", " dot "), text.lower())
+    text = re.sub(r"/(?=\d)", " slash ", text)
+    for respelled, name in CAPTIONED.items():
+        text = re.sub(rf"\b{name.lower()}\b", respelled, text)
+    words = re.sub(r"[^a-z0-9 ]", "", re.sub(r"[-\u2013\u2014]", " ", text)).split()
     return "".join(DIGITS.get(word, word) for word in words)
 
 
@@ -128,6 +135,11 @@ def speed_up(audio: np.ndarray, rate: float) -> np.ndarray:
     return (result / np.maximum(weight, 0.1)).astype(np.float32)
 
 
+def captioned(word: str) -> str:
+    """The spelling a caption shows for a spoken word: "cider" becomes "CIDR"."""
+    return re.sub(r"\w+", lambda match: CAPTIONED.get(match.group(), match.group()), word)
+
+
 def align(aligner, audio: np.ndarray, text: str, offset: float) -> list[dict]:
     """Find when each word is spoken: {text, start, end} in seconds, with the script's punctuation."""
     length = len(audio) / SAMPLE_RATE
@@ -138,7 +150,7 @@ def align(aligner, audio: np.ndarray, text: str, offset: float) -> list[dict]:
         sys.exit(f"error: the aligner split {text!r} into different words: {[item.text for item in found]}")
     return [
         {
-            "text": word,
+            "text": captioned(word),
             "start": round(min(item.start_time, length) + offset, 3),
             "end": round(min(item.end_time, length) + offset, 3),
         }
