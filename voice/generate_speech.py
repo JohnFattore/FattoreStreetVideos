@@ -30,7 +30,7 @@ EDGE_SECONDS = 0.04  # kept on each side of trimmed speech, so soft consonants a
 SEGMENT = re.compile(r"^## (\d+) (\S+)\s*$", re.MULTILINE)
 PAUSE = re.compile(r"\[pause (\d+(?:\.\d+)?)\]")  # "[pause 0.4]": seconds of added silence
 TAKE = re.compile(r"^\[take ([1-9]\d*)\]\s*")  # "[take 6]" before a line: which reading of it to start from
-SPELLED = re.compile(r"\b[A-Z](?: [A-Z]\b)+")  # "S Q S"
+SPELLED = re.compile(r"\b[A-Z](?: [A-Z])* [A-Z]s?\b")  # "S Q S", or the plural "V P Cs"
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 # Whisper writes "30" for "thirty". Spacing is dropped when comparing, so 21 is "twentyone".

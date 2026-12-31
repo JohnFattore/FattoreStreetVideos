@@ -13,13 +13,13 @@ New ideas aren't approved or fact-checked: each one still starts with its own `i
 - [x] 006 [Internet gateway vs NAT gateway](006-internet-gateway-vs-nat-gateway/idea.md)
 - [x] 007 [Fargate vs Lambda](007-fargate-vs-lambda/idea.md)
 - [x] 008 [What is a VPC?](008-what-is-a-vpc/idea.md)
+- [x] 009 [Transit Gateway vs VPC peering](009-transit-gateway-vs-vpc-peering/idea.md)
 
 ## Up next
 
 ## Ideas
 
 ### Networking
-- [ ] Transit gateway vs VPC peering
 - [ ] VPC endpoint vs NAT gateway
 - [ ] PrivateLink vs VPC peering
 - [ ] Virtual private gateway vs customer gateway
