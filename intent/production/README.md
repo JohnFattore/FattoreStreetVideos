@@ -54,6 +54,12 @@ connections still drawn, so the picture contradicted the voice. When something c
 connection ends, the diagram shows it: the name changes and the line goes away. (inferred: the author
 approved the change, the reason is a guess)
 
+### The recap pairs each situation with its answer
+A numbered list that repeats the narration is a page of text to read, and the choice itself gets no more
+weight than the words around it. The recap shows each situation, then its answer much larger, so a
+viewer who remembers one thing remembers which to choose. (inferred: the author asked for a new recap,
+the form is a proposal)
+
 ### Videos are vertical
 TikTok, Reels and Shorts are all vertical, and *One file, every platform* in
 [principles](../principles.md) needs one format they all accept. (inferred)

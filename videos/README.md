@@ -61,13 +61,13 @@ target_seconds: 75
     part of each column is its heading, so a heading may contain a colon ("SQS: A queue").
   - `diagram`: `Title | what happens, in plain words`. The visual-creator turns it into nodes and
     messages.
-  - `recap`: `Point | Point | Point`
+  - `recap`: `Title | Situation → Answer | Situation → Answer`
 - **Say** is exactly what the voice reads, written for the ear: acronyms spelled the way they're
   spoken ("S Q S"), numbers as words where it helps, no symbols, no parentheses.
 - `[pause 0.4]` in a **Say** line adds that many seconds of silence. Without one, the voice takes its
   own natural break between sentences. It isn't spoken or captioned. Put it between sentences, or at the start
-  of the line. Use it to set off a change of subject, such as the recap: "[pause 0.4] Let's recap.
-  [pause 0.5] ..."
+  of the line. Use it to set off a change of subject, such as the recap: "[pause 0.4] So, which one? ..."
+  Don't put one between the recap's sentences: each piece is recorded separately, and it sounds choppy.
 - `[take 6]` at the start of a line, or right after a pause, picks a different reading of that line.
   Use it when the words are right but the inflection is odd. See [voice/README.md](../voice/README.md).
 - Scene types: `hook-title`, `diagram`, `side-by-side`, `recap`.
@@ -134,7 +134,10 @@ Props per scene type:
   subtitle)
 - `diagram`: `title`, `diagram`
 - `side-by-side`: `left` and `right`, each `{ "heading": "...", "points": ["..."] }`, `cues` (optional)
-- `recap`: `points` (short strings, or `{ "text", "icon" }` with icon `queue`, `topic` or
+- `recap`: `title` (optional, "Which one?" unless set) and `picks`, each `{ "when", "use", "icon" }`:
+  the situation, the answer, and an optional diagram icon. `cues` (optional) has two per pick, for the
+  situation and then the answer.
+- `recap` in videos 001 to 006: `points` (short strings, or `{ "text", "icon" }` with icon `queue`, `topic` or
   `topic-to-queues`), `cues` (optional)
 
 `durationSeconds` is the length of that segment's WAV, measured, never guessed. The template

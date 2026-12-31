@@ -31,7 +31,10 @@ SEGMENT = re.compile(r"^## (\d+) (\S+)\s*$", re.MULTILINE)
 PAUSE = re.compile(r"\[pause (\d+(?:\.\d+)?)\]")  # "[pause 0.4]": seconds of added silence
 TAKE = re.compile(r"^\[take ([1-9]\d*)\]\s*")  # "[take 6]" before a line: which reading of it to start from
 SPELLED = re.compile(r"\b[A-Z](?: [A-Z]\b)+")  # "S Q S"
-DIGITS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten"}
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+# Whisper writes "30" for "thirty". Spacing is dropped when comparing, so 21 is "twentyone".
+DIGITS = {str(n): ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "") for n in range(100)}
 SPOKEN_NAMES = {"EC two": "EC2", "S three": "S3", "Dynamo DB": "DynamoDB", "Private Link": "PrivateLink"}  # names the script spells for the ear
 SAY = re.compile(r"^\*\*Say:\*\*\s*(.+)$", re.MULTILINE)
 

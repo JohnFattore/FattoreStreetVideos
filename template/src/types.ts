@@ -11,7 +11,7 @@ export type Cue = string | number;
 
 export type Column = { heading: string; points: string[] };
 
-export type IconName = "worker" | "function" | "email" | "shipping" | "analytics" | "app" | "container" | "database" | "read" | "write" | "file" | "bucket" | "building" | "routes" | "gateway" | "plug" | "receipt" | "globe" | "lock" | "rack" | "request";
+export type IconName = "worker" | "function" | "email" | "shipping" | "analytics" | "app" | "container" | "database" | "read" | "write" | "file" | "bucket" | "building" | "routes" | "gateway" | "plug" | "receipt" | "globe" | "lock" | "rack" | "request" | "photo";
 export type NodeState = "ok" | "busy" | "down";
 
 export type DiagramNode = {
@@ -62,6 +62,8 @@ export type DiagramSpec = {
 
 export type RecapIcon = "queue" | "topic" | "topic-to-queues";
 export type RecapPoint = string | { text: string; icon: RecapIcon };
+/** A situation and what to choose for it. */
+export type RecapPick = { when: string; use: string; icon?: IconName };
 
 type SceneOf<Type extends string, Props> = {
   type: Type;
@@ -77,7 +79,8 @@ export type Scene =
   | SceneOf<"hook-title", { title: string; subtitle?: string; diagram?: DiagramSpec; cues?: Cue[] }>
   | SceneOf<"diagram", { title: string; diagram: DiagramSpec }>
   | SceneOf<"side-by-side", { left: Column; right: Column; cues?: Cue[] }>
-  | SceneOf<"recap", { points: RecapPoint[]; cues?: Cue[] }>;
+  // `picks` takes two cues each, for the situation and then the answer. `points` is the older list.
+  | SceneOf<"recap", { title?: string; picks: RecapPick[]; points?: undefined; cues?: Cue[] } | { points: RecapPoint[]; picks?: undefined; cues?: Cue[] }>;
 
 export type VideoProps = {
   fps: number;

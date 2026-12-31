@@ -29,7 +29,10 @@ section per segment with a scene type, a **Screen** line and a **Say** line.
   way they're spoken ("S Q S", "E C two"). Nothing in **Say** depends on reading the screen.
 - **Screen and Say agree.** Every **Screen** item is mentioned in that segment's **Say**, because
   visuals appear when the voice mentions them.
-- **End with a `recap`** of the takeaway from `idea.md`, in three points or fewer.
+- **End with a `recap`** that asks the question again and answers it in two or three full sentences, each
+  naming a situation, then the choice: "So, which one? If an event starts it, use Lambda." No clipped
+  fragments ("Lambda? Short work."), no "Let's recap", and no `[pause]` between the sentences. One
+  `[pause 0.4]` at the start sets the recap off.
 - **The scene before the recap adds something new,** such as cost or a common mistake. Leave "which one
   to pick" to the recap, so the viewer doesn't hear the same answer twice.
 - **Concrete over abstract.** One small real-world example ("an order service that...") beats

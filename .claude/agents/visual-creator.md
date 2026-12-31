@@ -33,6 +33,8 @@ How to render is in `template/README.md`.
 - **Props come from the Screen line.** Split it on `|` into the scene type's props. Keep the
   wording the author approved. Shorten only if text would overflow, and report any change you
   made.
+- **Recaps use `picks`,** not `points`: each situation enters on the words that describe it, and its
+  answer on the word that names it.
 - **Only scene types the template has.** If the script asks for one it doesn't have, stop and say
   so rather than substituting silently.
 - **Check the render:** the MP4 exists, it's vertical 1080×1920, and its length matches the total
