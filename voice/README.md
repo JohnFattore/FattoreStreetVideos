@@ -41,6 +41,9 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
   script's own words.
 - Turns spelled-out names back into written ones before speaking ("S Q S" to "SQS", "E C two" to
   "EC2", "Dynamo D B" to "DynamoDB"). The voice reads those correctly, and captions show them.
+- Says "cider" but captions it "CIDR" (`CAPTIONED` in the script). A cue in `scenes.json` uses the
+  caption's spelling.
+- The listen-back check treats "10.0.0.0/16" and "ten dot zero dot zero dot zero, slash sixteen" as the same.
 - `--voice ryan` is the default. Keep it, so every video sounds the same.
 
 If a word comes out wrong, fix its spelling in the script's Say line, not here.

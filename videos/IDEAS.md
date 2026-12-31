@@ -12,6 +12,7 @@ New ideas aren't approved or fact-checked: each one still starts with its own `i
 - [x] 005 [Site-to-Site VPN vs Direct Connect](005-site-to-site-vpn-vs-direct-connect/idea.md)
 - [x] 006 [Internet gateway vs NAT gateway](006-internet-gateway-vs-nat-gateway/idea.md)
 - [x] 007 [Fargate vs Lambda](007-fargate-vs-lambda/idea.md)
+- [x] 008 [What is a VPC?](008-what-is-a-vpc/idea.md)
 
 ## Up next
 
