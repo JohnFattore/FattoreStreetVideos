@@ -1,0 +1,820 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 6.525,
+      "props": {
+        "title": "ECS vs EKS",
+        "subtitle": "AWS's own way, or Kubernetes?",
+        "cues": [
+          "AWS's own way"
+        ],
+        "diagram": {
+          "height": 310,
+          "nodes": [
+            {
+              "id": "ecs",
+              "kind": "box",
+              "x": 215,
+              "y": 75,
+              "label": "ECS",
+              "at": "ECS"
+            },
+            {
+              "id": "ecs0",
+              "kind": "point",
+              "x": 120,
+              "y": 270,
+              "at": "containers+0.15"
+            },
+            {
+              "id": "ecs1",
+              "kind": "point",
+              "x": 215,
+              "y": 270,
+              "at": "containers+0.15"
+            },
+            {
+              "id": "ecs2",
+              "kind": "point",
+              "x": 310,
+              "y": 270,
+              "at": "containers+0.15"
+            },
+            {
+              "id": "eks",
+              "kind": "box",
+              "x": 685,
+              "y": 75,
+              "label": "EKS",
+              "at": "EKS"
+            },
+            {
+              "id": "eks0",
+              "kind": "point",
+              "x": 590,
+              "y": 270,
+              "at": "containers+0.15"
+            },
+            {
+              "id": "eks1",
+              "kind": "point",
+              "x": 685,
+              "y": 270,
+              "at": "containers+0.15"
+            },
+            {
+              "id": "eks2",
+              "kind": "point",
+              "x": 780,
+              "y": 270,
+              "at": "containers+0.15"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ecs",
+              "to": "ecs0",
+              "at": "containers"
+            },
+            {
+              "from": "ecs",
+              "to": "ecs1",
+              "at": "containers"
+            },
+            {
+              "from": "ecs",
+              "to": "ecs2",
+              "at": "containers"
+            },
+            {
+              "from": "eks",
+              "to": "eks0",
+              "at": "containers"
+            },
+            {
+              "from": "eks",
+              "to": "eks1",
+              "at": "containers"
+            },
+            {
+              "from": "eks",
+              "to": "eks2",
+              "at": "containers"
+            }
+          ],
+          "messages": [
+            {
+              "from": "ecs0",
+              "icon": "container",
+              "at": "containers",
+              "steps": []
+            },
+            {
+              "from": "ecs1",
+              "icon": "container",
+              "at": "containers",
+              "steps": []
+            },
+            {
+              "from": "ecs2",
+              "icon": "container",
+              "at": "containers",
+              "steps": []
+            },
+            {
+              "from": "eks0",
+              "icon": "container",
+              "at": "containers",
+              "steps": []
+            },
+            {
+              "from": "eks1",
+              "icon": "container",
+              "at": "containers",
+              "steps": []
+            },
+            {
+              "from": "eks2",
+              "icon": "container",
+              "at": "containers",
+              "steps": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 7.245,
+      "props": {
+        "title": "Same job",
+        "diagram": {
+          "height": 500,
+          "nodes": [
+            {
+              "id": "ecs",
+              "kind": "box",
+              "x": 215,
+              "y": 90,
+              "label": "ECS"
+            },
+            {
+              "id": "ecs0",
+              "kind": "point",
+              "x": 95,
+              "y": 430,
+              "at": "three containers+0.15"
+            },
+            {
+              "id": "ecs1",
+              "kind": "point",
+              "x": 215,
+              "y": 430,
+              "at": "three containers+0.15"
+            },
+            {
+              "id": "ecs2",
+              "kind": "point",
+              "x": 335,
+              "y": 430,
+              "at": "three containers+0.15"
+            },
+            {
+              "id": "eks",
+              "kind": "box",
+              "x": 685,
+              "y": 90,
+              "label": "EKS"
+            },
+            {
+              "id": "eks0",
+              "kind": "point",
+              "x": 565,
+              "y": 430,
+              "at": "three containers+0.15"
+            },
+            {
+              "id": "eks1",
+              "kind": "point",
+              "x": 685,
+              "y": 430,
+              "at": "three containers+0.15"
+            },
+            {
+              "id": "eks2",
+              "kind": "point",
+              "x": 805,
+              "y": 430,
+              "at": "three containers+0.15"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ecs",
+              "to": "ecs0",
+              "at": "three containers"
+            },
+            {
+              "from": "ecs",
+              "to": "ecs1",
+              "at": "three containers",
+              "until": "fails"
+            },
+            {
+              "from": "ecs",
+              "to": "ecs1",
+              "at": "replacement"
+            },
+            {
+              "from": "ecs",
+              "to": "ecs2",
+              "at": "three containers"
+            },
+            {
+              "from": "eks",
+              "to": "eks0",
+              "at": "three containers"
+            },
+            {
+              "from": "eks",
+              "to": "eks1",
+              "at": "three containers",
+              "until": "fails"
+            },
+            {
+              "from": "eks",
+              "to": "eks1",
+              "at": "replacement"
+            },
+            {
+              "from": "eks",
+              "to": "eks2",
+              "at": "three containers"
+            }
+          ],
+          "messages": [
+            {
+              "from": "ecs0",
+              "icon": "container",
+              "at": "three containers",
+              "steps": []
+            },
+            {
+              "from": "ecs1",
+              "icon": "container",
+              "at": "three containers",
+              "steps": [
+                {
+                  "at": "fails",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "ecs1",
+              "icon": "container",
+              "at": "replacement",
+              "steps": []
+            },
+            {
+              "from": "ecs2",
+              "icon": "container",
+              "at": "three containers",
+              "steps": []
+            },
+            {
+              "from": "eks0",
+              "icon": "container",
+              "at": "three containers",
+              "steps": []
+            },
+            {
+              "from": "eks1",
+              "icon": "container",
+              "at": "three containers",
+              "steps": [
+                {
+                  "at": "fails",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "eks1",
+              "icon": "container",
+              "at": "replacement",
+              "steps": []
+            },
+            {
+              "from": "eks2",
+              "icon": "container",
+              "at": "three containers",
+              "steps": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 27.115,
+      "props": {
+        "title": "What you talk to",
+        "diagram": {
+          "height": 925,
+          "nodes": [
+            {
+              "id": "fa",
+              "kind": "point",
+              "x": 120,
+              "y": 130,
+              "at": 999
+            },
+            {
+              "id": "fb",
+              "kind": "point",
+              "x": 425,
+              "y": 130,
+              "at": 999
+            },
+            {
+              "id": "fc",
+              "kind": "point",
+              "x": 610,
+              "y": 130,
+              "at": 999
+            },
+            {
+              "id": "fc2",
+              "kind": "point",
+              "x": 610,
+              "y": 215,
+              "at": 999
+            },
+            {
+              "id": "fc3",
+              "kind": "point",
+              "x": 665,
+              "y": 215,
+              "at": 999
+            },
+            {
+              "id": "ecs",
+              "kind": "box",
+              "x": 120,
+              "y": 285,
+              "label": "ECS",
+              "at": "ECS"
+            },
+            {
+              "id": "eks",
+              "kind": "box",
+              "x": 425,
+              "y": 285,
+              "label": "EKS",
+              "at": "EKS"
+            },
+            {
+              "id": "own",
+              "kind": "box",
+              "x": 733,
+              "y": 285,
+              "label": "Your own",
+              "icon": "building",
+              "at": "outside"
+            },
+            {
+              "id": "a0",
+              "kind": "point",
+              "x": 120,
+              "y": 545,
+              "at": 999
+            },
+            {
+              "id": "bpod0",
+              "kind": "box",
+              "x": 425,
+              "y": 545,
+              "label": "Pod",
+              "at": "pods"
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 425,
+              "y": 519,
+              "at": 999
+            },
+            {
+              "id": "cpod0",
+              "kind": "box",
+              "x": 733,
+              "y": 545,
+              "label": "Pod",
+              "at": "data center"
+            },
+            {
+              "id": "c0",
+              "kind": "point",
+              "x": 733,
+              "y": 519,
+              "at": 999
+            },
+            {
+              "id": "a1",
+              "kind": "point",
+              "x": 120,
+              "y": 699,
+              "at": 999
+            },
+            {
+              "id": "bpod1",
+              "kind": "box",
+              "x": 425,
+              "y": 699,
+              "label": "Pod",
+              "at": "pods"
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 425,
+              "y": 673,
+              "at": 999
+            },
+            {
+              "id": "cpod1",
+              "kind": "box",
+              "x": 733,
+              "y": 699,
+              "label": "Pod",
+              "at": "data center"
+            },
+            {
+              "id": "c1",
+              "kind": "point",
+              "x": 733,
+              "y": 673,
+              "at": 999
+            },
+            {
+              "id": "a2",
+              "kind": "point",
+              "x": 120,
+              "y": 853,
+              "at": 999
+            },
+            {
+              "id": "bpod2",
+              "kind": "box",
+              "x": 425,
+              "y": 853,
+              "label": "Pod",
+              "at": "pods"
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 425,
+              "y": 827,
+              "at": 999
+            },
+            {
+              "id": "cpod2",
+              "kind": "box",
+              "x": 733,
+              "y": 853,
+              "label": "Pod",
+              "at": "data center"
+            },
+            {
+              "id": "c2",
+              "kind": "point",
+              "x": 733,
+              "y": 827,
+              "at": 999
+            }
+          ],
+          "messages": [
+            {
+              "from": "fa",
+              "icon": "file",
+              "at": "task definition+0.25",
+              "steps": [
+                {
+                  "at": "task definition+0.55",
+                  "to": "ecs"
+                }
+              ]
+            },
+            {
+              "from": "fb",
+              "icon": "file",
+              "at": "setup file+0.25",
+              "steps": [
+                {
+                  "at": "setup file+0.5",
+                  "to": "eks"
+                }
+              ]
+            },
+            {
+              "from": "fc",
+              "icon": "file",
+              "at": "few changes+0.25",
+              "steps": [
+                {
+                  "at": "same basic setup",
+                  "to": "fc2",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "same basic setup+0.45",
+                  "to": "fc3",
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "from": "a0",
+              "icon": "container",
+              "at": "starts your containers",
+              "steps": []
+            },
+            {
+              "from": "b0",
+              "icon": "container",
+              "at": "pods+0.25",
+              "steps": []
+            },
+            {
+              "from": "c0",
+              "icon": "container",
+              "at": "data center+0.25",
+              "steps": []
+            },
+            {
+              "from": "a1",
+              "icon": "container",
+              "at": "starts your containers",
+              "steps": []
+            },
+            {
+              "from": "b1",
+              "icon": "container",
+              "at": "pods+0.25",
+              "steps": []
+            },
+            {
+              "from": "c1",
+              "icon": "container",
+              "at": "data center+0.25",
+              "steps": []
+            },
+            {
+              "from": "a2",
+              "icon": "container",
+              "at": "starts your containers",
+              "steps": []
+            },
+            {
+              "from": "b2",
+              "icon": "container",
+              "at": "pods+0.25",
+              "steps": []
+            },
+            {
+              "from": "c2",
+              "icon": "container",
+              "at": "data center+0.25",
+              "steps": []
+            }
+          ],
+          "notes": [
+            {
+              "text": "AWS's own API",
+              "x": 120,
+              "y": 360,
+              "at": "ECS"
+            },
+            {
+              "text": "Task",
+              "x": 120,
+              "y": 0,
+              "at": "task definition"
+            },
+            {
+              "text": "definition",
+              "x": 120,
+              "y": 48,
+              "at": "task definition"
+            },
+            {
+              "text": "Managed",
+              "x": 425,
+              "y": 360,
+              "at": "EKS",
+              "until": "standard"
+            },
+            {
+              "text": "Kubernetes",
+              "x": 425,
+              "y": 408,
+              "at": "EKS",
+              "until": "standard"
+            },
+            {
+              "text": "Standard",
+              "x": 425,
+              "y": 360,
+              "at": "standard"
+            },
+            {
+              "text": "Kubernetes API",
+              "x": 425,
+              "y": 408,
+              "at": "standard"
+            },
+            {
+              "text": "Kubernetes",
+              "x": 425,
+              "y": 0,
+              "at": "setup file"
+            },
+            {
+              "text": "setup",
+              "x": 425,
+              "y": 48,
+              "at": "setup file"
+            },
+            {
+              "text": "Kubernetes",
+              "x": 733,
+              "y": 360,
+              "at": "outside"
+            },
+            {
+              "text": "cluster",
+              "x": 733,
+              "y": 408,
+              "at": "outside"
+            },
+            {
+              "text": "Kubernetes",
+              "x": 733,
+              "y": 0,
+              "at": "few changes"
+            },
+            {
+              "text": "setup",
+              "x": 733,
+              "y": 48,
+              "at": "few changes"
+            },
+            {
+              "text": "A few changes",
+              "x": 797,
+              "y": 103,
+              "at": "few changes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 7.11,
+      "props": {
+        "title": "Fargate or EC2? A separate choice",
+        "diagram": {
+          "height": 660,
+          "nodes": [
+            {
+              "id": "ecs",
+              "kind": "box",
+              "x": 215,
+              "y": 90,
+              "label": "ECS"
+            },
+            {
+              "id": "eks",
+              "kind": "box",
+              "x": 685,
+              "y": 90,
+              "label": "EKS"
+            },
+            {
+              "id": "far",
+              "kind": "box",
+              "x": 215,
+              "y": 480,
+              "label": "Fargate",
+              "at": "Fargate"
+            },
+            {
+              "id": "ec2",
+              "kind": "box",
+              "x": 685,
+              "y": 480,
+              "label": "EC2",
+              "at": "EC2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ecs",
+              "to": "far",
+              "at": "either one"
+            },
+            {
+              "from": "ecs",
+              "to": "ec2",
+              "at": "either one"
+            },
+            {
+              "from": "eks",
+              "to": "far",
+              "at": "so can"
+            },
+            {
+              "from": "eks",
+              "to": "ec2",
+              "at": "so can"
+            }
+          ],
+          "notes": [
+            {
+              "text": "The compute underneath",
+              "x": 450,
+              "y": 590,
+              "at": "underneath"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/05.wav",
+      "durationSeconds": 12.09,
+      "props": {
+        "left": {
+          "heading": "ECS",
+          "points": [
+            "No separate charge on Fargate or EC2",
+            "No Kubernetes version to upgrade"
+          ]
+        },
+        "right": {
+          "heading": "EKS",
+          "points": [
+            "Hourly charge per cluster",
+            "Kubernetes versions to keep up with"
+          ]
+        },
+        "cues": [
+          "Either way",
+          "no separate",
+          "no Kubernetes version",
+          "Either way",
+          "by the hour",
+          "versions to keep"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 10.965,
+      "props": {
+        "title": "Which one?",
+        "picks": [
+          {
+            "when": "Containers on AWS, without Kubernetes",
+            "use": "ECS"
+          },
+          {
+            "when": "You use Kubernetes, or want its tools",
+            "use": "EKS"
+          }
+        ],
+        "cues": [
+          "containers on AWS",
+          "ECS",
+          "already use",
+          "EKS"
+        ]
+      }
+    }
+  ]
+}
