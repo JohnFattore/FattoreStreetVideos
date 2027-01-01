@@ -15,8 +15,9 @@ on its own by deleting its output and running it again.
 | `NNN-slug.mp4`, `thumbnail.png` | render | the author |
 | `post.md` | post-writer | the author |
 
-The author approves `idea.md` before the script is written and `final-script.md` before any audio
-is made, and watches the MP4 and reads `post.md` before it's posted. Why each of these exists is in
+The author settles the idea in conversation, then says "make the video". Every stage runs from there
+without stopping, and the MP4 opens at the end. The [make-video](../.claude/skills/make-video/SKILL.md)
+skill runs it. The author watches the MP4 and reads `post.md` before it's posted. Why each of these exists is in
 [intent](../intent/README.md).
 
 The videos made so far, and ideas for new ones, are listed in [IDEAS.md](IDEAS.md).
@@ -87,7 +88,7 @@ target_seconds: 75
 ```
 
 Verdicts: `supported`, `wrong`, `outdated`, `unverifiable`. Anything other than `supported`
-must be fixed or cut before the script is approved.
+must be fixed or cut in `final-script.md`.
 
 ## post.md
 

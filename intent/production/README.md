@@ -3,7 +3,7 @@
 ## Why
 
 The vision promises video made in code with free tools, so the author never opens an editor. This
-branch turns an approved script into a finished file: the voice, the visuals, the captions and the
+branch turns a final script into a finished file: the voice, the visuals, the captions and the
 final render. If production is manual or inconsistent, every video costs as much as the first, and
 the pipeline has failed at its main job.
 
@@ -24,7 +24,7 @@ in [principles](../principles.md) rules out. The bar is a voice the author would
 minute without wincing.
 
 ### The voice says the script's words and nothing else
-A natural-sounding voice can still add or drop a word, and one stray word can turn an approved,
+A natural-sounding voice can still add or drop a word, and one stray word can turn a
 fact-checked line into a wrong one. Every recording is checked against the script before it's used.
 (inferred)
 

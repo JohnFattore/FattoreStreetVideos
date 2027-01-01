@@ -6,7 +6,7 @@ explicitly and names the principle it's excepting.
 ### Accurate or it doesn't ship
 These videos teach exam material, and a confidently wrong one costs a viewer a point on a real exam
 and costs the channel its credibility. Every technical claim in a script is checked against official
-AWS documentation before the script is approved, and a claim that can't be checked is cut.
+AWS documentation before any audio is made, and a claim that can't be checked is cut.
 
 ### No real exam questions
 Real certification exam content is covered by the candidate agreement, and publishing it risks the
@@ -24,14 +24,15 @@ judged too pricey) would end it. Every tool in the pipeline is free for the auth
 channel. A tool whose license is unclear is treated as not free until it's checked.
 
 ### Code over hand editing
-Hand editing doesn't repeat and isn't a skill the author wants to build. Every step from an
-approved script to a finished file runs from code, and a finished video can be rebuilt from its
+Hand editing doesn't repeat and isn't a skill the author wants to build. Every step from a
+final script to a finished file runs from code, and a finished video can be rebuilt from its
 inputs alone.
 
 ### A human approves before anything is public
-A fully automated channel publishes its own mistakes. The author approves each idea and each final
-script, and watches every finished video before it's posted. (inferred: suggested, not yet
-confirmed)
+A fully automated channel publishes its own mistakes. The author settles each idea in conversation
+and watches every finished video before it's posted. Nothing in between waits for the author, because
+stopping to sign off each stage keeps them at the desk for work the pipeline can check itself.
+(inferred: the author removed the stops, the reason is a guess)
 
 ### AI-made content is labelled as such
 The voice and much of the writing are AI-generated, and passing that off as a person misleads

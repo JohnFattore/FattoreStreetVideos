@@ -1,7 +1,7 @@
 # Video list
 
 Every video made so far, and ideas for the next ones. A checked box means the video has been made.
-New ideas aren't approved or fact-checked: each one still starts with its own `idea.md`.
+New ideas aren't settled or fact-checked: each one is still worked out with the author first.
 
 ## Made
 
