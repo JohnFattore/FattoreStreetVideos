@@ -1,0 +1,966 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 5.16,
+      "props": {
+        "title": "SQS standard vs FIFO",
+        "subtitle": "Does the order of your messages matter?",
+        "cues": [
+          "Does the order"
+        ],
+        "diagram": {
+          "height": 200,
+          "nodes": [
+            {
+              "id": "s",
+              "kind": "queue",
+              "x": 220,
+              "y": 140,
+              "label": "Standard",
+              "slots": 4,
+              "at": "standard"
+            },
+            {
+              "id": "f",
+              "kind": "queue",
+              "x": 680,
+              "y": 140,
+              "label": "FIFO",
+              "slots": 4,
+              "at": "FIFO"
+            }
+          ],
+          "messages": [
+            {
+              "from": "s",
+              "slot": 0,
+              "at": "standard+0.2"
+            },
+            {
+              "from": "s",
+              "slot": 1,
+              "at": "standard+0.32"
+            },
+            {
+              "from": "s",
+              "slot": 2,
+              "at": "standard+0.44"
+            },
+            {
+              "from": "f",
+              "slot": 0,
+              "at": "FIFO+0.2"
+            },
+            {
+              "from": "f",
+              "slot": 1,
+              "at": "FIFO+0.32"
+            },
+            {
+              "from": "f",
+              "slot": 2,
+              "at": "FIFO+0.44"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 10.095,
+      "props": {
+        "title": "Standard: order can\u00a0slip",
+        "diagram": {
+          "height": 760,
+          "nodes": [
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 330,
+              "y": 75,
+              "label": "App",
+              "icon": "app"
+            },
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 330,
+              "y": 345,
+              "label": "Standard queue",
+              "slots": 5
+            },
+            {
+              "id": "acct",
+              "kind": "box",
+              "x": 330,
+              "y": 680,
+              "label": "Bank account",
+              "icon": "bank",
+              "states": [
+                {
+                  "at": "declined",
+                  "state": "down"
+                },
+                {
+                  "at": "was on its way-0.2",
+                  "state": "ok"
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "app",
+              "to": "q"
+            },
+            {
+              "from": "q",
+              "to": "acct"
+            }
+          ],
+          "messages": [
+            {
+              "from": "app",
+              "at": "sends a deposit",
+              "steps": [
+                {
+                  "at": "sends a deposit",
+                  "to": "q",
+                  "slot": 0
+                },
+                {
+                  "at": "was on its way",
+                  "look": "hidden",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "app",
+              "at": "then a withdrawal",
+              "steps": [
+                {
+                  "at": "then a withdrawal",
+                  "to": "q",
+                  "slot": 1
+                },
+                {
+                  "at": "withdrawal arrives first",
+                  "look": "hidden",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "declined",
+                  "look": "gone",
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 1,
+              "at": "withdrawal arrives first",
+              "steps": [
+                {
+                  "at": "withdrawal arrives first",
+                  "to": "acct",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "declined+0.3",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 0,
+              "at": "was on its way",
+              "steps": [
+                {
+                  "at": "was on its way",
+                  "to": "acct",
+                  "seconds": 0.5
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Balance: $0",
+              "x": 610,
+              "y": 625,
+              "at": "account is empty"
+            },
+            {
+              "text": "Deposit",
+              "x": 555,
+              "y": 405,
+              "at": "sends a deposit+0.5",
+              "until": "was on its way"
+            },
+            {
+              "text": "Withdrawal",
+              "x": 345,
+              "y": 405,
+              "at": "then a withdrawal+0.5",
+              "until": "withdrawal arrives first"
+            },
+            {
+              "text": "Out of order",
+              "x": 715,
+              "y": 318,
+              "at": "out of order",
+              "tone": "problem"
+            },
+            {
+              "text": "Withdrawal",
+              "x": 330,
+              "y": 515,
+              "at": "withdrawal arrives first+0.6",
+              "until": "declined+0.6"
+            },
+            {
+              "text": "Declined",
+              "x": 610,
+              "y": 685,
+              "at": "declined",
+              "tone": "problem"
+            },
+            {
+              "text": "Deposit",
+              "x": 330,
+              "y": 515,
+              "at": "was on its way+0.5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/03.wav",
+      "durationSeconds": 13.095,
+      "props": {
+        "left": {
+          "heading": "Standard",
+          "points": [
+            "Order not guaranteed",
+            "Occasional repeats",
+            "Nearly unlimited throughput"
+          ]
+        },
+        "right": {
+          "heading": "FIFO: first in, first\u00a0out",
+          "points": [
+            "Keeps order",
+            "Drops duplicate sends within 5\u00a0minutes",
+            "Lower throughput limits"
+          ]
+        },
+        "cues": [
+          "Standard",
+          "doesn't guarantee",
+          "occasionally repeats",
+          "throughput",
+          "FIFO means",
+          "keeps messages",
+          "drops duplicate",
+          "throughput limits"
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 10.89,
+      "props": {
+        "title": "One group, one line",
+        "diagram": {
+          "height": 680,
+          "nodes": [
+            {
+              "id": "p",
+              "kind": "point",
+              "x": 568,
+              "y": 130
+            },
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 400,
+              "y": 130,
+              "label": "FIFO queue",
+              "slots": 5,
+              "renames": [
+                {
+                  "at": "shares one group",
+                  "label": "FIFO queue: one message group"
+                }
+              ]
+            },
+            {
+              "id": "w",
+              "kind": "box",
+              "x": 568,
+              "y": 560,
+              "label": "Consumer",
+              "icon": "worker",
+              "states": [
+                {
+                  "at": "pulls account A's+0.6",
+                  "state": "busy"
+                },
+                {
+                  "at": "gets stuck",
+                  "state": "down"
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "p",
+              "to": "w"
+            }
+          ],
+          "messages": [
+            {
+              "from": "q",
+              "slot": 0,
+              "at": 0.2,
+              "steps": [
+                {
+                  "at": "pulls account A's",
+                  "look": "hidden",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 1,
+              "at": 0.32
+            },
+            {
+              "from": "q",
+              "slot": 2,
+              "at": 0.44
+            },
+            {
+              "from": "q",
+              "slot": 3,
+              "at": 0.56
+            },
+            {
+              "from": "q",
+              "slot": 0,
+              "at": "pulls account A's",
+              "steps": [
+                {
+                  "at": "pulls account A's",
+                  "to": "w",
+                  "seconds": 0.7
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "A",
+              "x": 568,
+              "y": 190,
+              "at": "every account+0.0",
+              "until": "pulls account A's"
+            },
+            {
+              "text": "B",
+              "x": 484,
+              "y": 190,
+              "at": "every account+0.12"
+            },
+            {
+              "text": "C",
+              "x": 400,
+              "y": 190,
+              "at": "every account+0.24"
+            },
+            {
+              "text": "A",
+              "x": 316,
+              "y": 190,
+              "at": "every account+0.36"
+            },
+            {
+              "text": "A's deposit",
+              "x": 568,
+              "y": 392,
+              "at": "deposit"
+            },
+            {
+              "text": "Stuck",
+              "x": 800,
+              "y": 535,
+              "at": "gets stuck",
+              "tone": "problem"
+            },
+            {
+              "text": "Waiting",
+              "x": 400,
+              "y": 250,
+              "at": "wait behind it",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/05.wav",
+      "durationSeconds": 14.49,
+      "props": {
+        "title": "One group per account",
+        "diagram": {
+          "height": 770,
+          "nodes": [
+            {
+              "id": "pA",
+              "kind": "point",
+              "x": 160,
+              "y": 240
+            },
+            {
+              "id": "pB",
+              "kind": "point",
+              "x": 450,
+              "y": 240
+            },
+            {
+              "id": "pC",
+              "kind": "point",
+              "x": 740,
+              "y": 240
+            },
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 450,
+              "y": 240,
+              "slots": 10
+            },
+            {
+              "id": "d0",
+              "kind": "queue",
+              "x": 282,
+              "y": 240,
+              "slots": 0,
+              "at": "group"
+            },
+            {
+              "id": "d1",
+              "kind": "queue",
+              "x": 618,
+              "y": 240,
+              "slots": 0,
+              "at": "group"
+            },
+            {
+              "id": "wA",
+              "kind": "box",
+              "x": 160,
+              "y": 570,
+              "label": "Consumer",
+              "icon": "worker",
+              "states": [
+                {
+                  "at": "Account A's+0.6",
+                  "state": "busy"
+                },
+                {
+                  "at": "still stuck",
+                  "state": "down"
+                }
+              ]
+            },
+            {
+              "id": "wB",
+              "kind": "box",
+              "x": 450,
+              "y": 570,
+              "label": "Consumer",
+              "icon": "worker",
+              "states": [
+                {
+                  "at": "other consumers+0.6",
+                  "state": "busy"
+                },
+                {
+                  "at": "through+0.3",
+                  "state": "ok"
+                },
+                {
+                  "at": "each in order+0.6",
+                  "state": "busy"
+                },
+                {
+                  "at": "stuck message+0.3",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "wC",
+              "kind": "box",
+              "x": 740,
+              "y": 570,
+              "label": "Consumer",
+              "icon": "worker",
+              "states": [
+                {
+                  "at": "other consumers+0.6",
+                  "state": "busy"
+                },
+                {
+                  "at": "through+0.3",
+                  "state": "ok"
+                },
+                {
+                  "at": "each in order+0.6",
+                  "state": "busy"
+                },
+                {
+                  "at": "stuck message+0.3",
+                  "state": "ok"
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "pA",
+              "to": "wA"
+            },
+            {
+              "from": "pB",
+              "to": "wB"
+            },
+            {
+              "from": "pC",
+              "to": "wC"
+            }
+          ],
+          "messages": [
+            {
+              "from": "q",
+              "slot": 0,
+              "at": 0,
+              "steps": [
+                {
+                  "at": "its own group",
+                  "to": "q",
+                  "slot": 7,
+                  "seconds": 0.5
+                },
+                {
+                  "at": "Account A's",
+                  "look": "hidden",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 3,
+              "at": 0,
+              "steps": [
+                {
+                  "at": "its own group",
+                  "to": "q",
+                  "slot": 8,
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 7,
+              "at": "Account A's",
+              "steps": [
+                {
+                  "at": "Account A's",
+                  "to": "wA"
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 5,
+              "at": "each in order",
+              "steps": [
+                {
+                  "at": "each in order",
+                  "to": "wB"
+                },
+                {
+                  "at": "stuck message",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 1,
+              "at": 0,
+              "steps": [
+                {
+                  "at": "its own group",
+                  "to": "q",
+                  "slot": 4,
+                  "seconds": 0.5
+                },
+                {
+                  "at": "other consumers",
+                  "look": "hidden",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "through",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 4,
+              "at": 0,
+              "steps": [
+                {
+                  "at": "its own group",
+                  "to": "q",
+                  "slot": 5,
+                  "seconds": 0.5
+                },
+                {
+                  "at": "each in order",
+                  "look": "hidden",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "stuck message",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 4,
+              "at": "other consumers",
+              "steps": [
+                {
+                  "at": "other consumers",
+                  "to": "wB"
+                },
+                {
+                  "at": "through",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 2,
+              "at": "each in order",
+              "steps": [
+                {
+                  "at": "each in order",
+                  "to": "wC"
+                },
+                {
+                  "at": "stuck message",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 2,
+              "at": 0,
+              "steps": [
+                {
+                  "at": "its own group",
+                  "to": "q",
+                  "slot": 1,
+                  "seconds": 0.5
+                },
+                {
+                  "at": "other consumers",
+                  "look": "hidden",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "through",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 5,
+              "at": 0,
+              "steps": [
+                {
+                  "at": "its own group",
+                  "to": "q",
+                  "slot": 2,
+                  "seconds": 0.5
+                },
+                {
+                  "at": "each in order",
+                  "look": "hidden",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "stuck message",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "slot": 1,
+              "at": "other consumers",
+              "steps": [
+                {
+                  "at": "other consumers",
+                  "to": "wC"
+                },
+                {
+                  "at": "through",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "One FIFO queue",
+              "x": 450,
+              "y": 126,
+              "at": 0,
+              "until": "group"
+            },
+            {
+              "text": "One FIFO queue",
+              "x": 450,
+              "y": 0,
+              "at": "group"
+            },
+            {
+              "text": "A",
+              "x": 828.0,
+              "y": 302,
+              "at": 0,
+              "until": "its own group"
+            },
+            {
+              "text": "A",
+              "x": 576.0,
+              "y": 302,
+              "at": 0,
+              "until": "its own group"
+            },
+            {
+              "text": "Group A",
+              "x": 150,
+              "y": 64,
+              "at": "group"
+            },
+            {
+              "text": "Withdrawal",
+              "x": 156,
+              "y": 126,
+              "at": "each group"
+            },
+            {
+              "text": "Deposit",
+              "x": 240.0,
+              "y": 302,
+              "at": "each group",
+              "until": "Account A's"
+            },
+            {
+              "text": "Deposit",
+              "x": 160,
+              "y": 655,
+              "at": "Account A's+0.5"
+            },
+            {
+              "text": "Stuck",
+              "x": 160,
+              "y": 710,
+              "at": "still stuck",
+              "tone": "problem"
+            },
+            {
+              "text": "Waiting",
+              "x": 198,
+              "y": 302,
+              "at": "withdrawal waits",
+              "tone": "problem"
+            },
+            {
+              "text": "B",
+              "x": 744.0,
+              "y": 302,
+              "at": 0,
+              "until": "its own group"
+            },
+            {
+              "text": "B",
+              "x": 492.0,
+              "y": 302,
+              "at": 0,
+              "until": "its own group"
+            },
+            {
+              "text": "Group B",
+              "x": 450,
+              "y": 64,
+              "at": "group"
+            },
+            {
+              "text": "Withdrawal",
+              "x": 425,
+              "y": 126,
+              "at": "each group",
+              "until": "each in order"
+            },
+            {
+              "text": "Deposit",
+              "x": 492.0,
+              "y": 302,
+              "at": "each group",
+              "until": "other consumers"
+            },
+            {
+              "text": "Deposit",
+              "x": 450,
+              "y": 655,
+              "at": "other consumers+0.5",
+              "until": "through+0.3"
+            },
+            {
+              "text": "Withdrawal",
+              "x": 450,
+              "y": 655,
+              "at": "each in order+0.5",
+              "until": "stuck message+0.3"
+            },
+            {
+              "text": "Done",
+              "x": 450,
+              "y": 655,
+              "at": "only holds",
+              "tone": "good"
+            },
+            {
+              "text": "C",
+              "x": 660.0,
+              "y": 302,
+              "at": 0,
+              "until": "its own group"
+            },
+            {
+              "text": "C",
+              "x": 408.0,
+              "y": 302,
+              "at": 0,
+              "until": "its own group"
+            },
+            {
+              "text": "Group C",
+              "x": 750,
+              "y": 64,
+              "at": "group"
+            },
+            {
+              "text": "Withdrawal",
+              "x": 700,
+              "y": 126,
+              "at": "each group",
+              "until": "each in order"
+            },
+            {
+              "text": "Deposit",
+              "x": 744.0,
+              "y": 302,
+              "at": "each group",
+              "until": "other consumers"
+            },
+            {
+              "text": "Deposit",
+              "x": 740,
+              "y": 655,
+              "at": "other consumers+0.5",
+              "until": "through+0.3"
+            },
+            {
+              "text": "Withdrawal",
+              "x": 740,
+              "y": 655,
+              "at": "each in order+0.5",
+              "until": "stuck message+0.3"
+            },
+            {
+              "text": "Done",
+              "x": 740,
+              "y": 655,
+              "at": "only holds",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 11.385,
+      "props": {
+        "title": "Which queue?",
+        "picks": [
+          {
+            "when": "Order matters",
+            "use": "FIFO, one group per account"
+          },
+          {
+            "when": "Order doesn't matter, repeats are\u00a0fine",
+            "use": "Standard"
+          }
+        ],
+        "cues": [
+          "order matters",
+          "FIFO",
+          "order doesn't matter",
+          "standard"
+        ]
+      }
+    }
+  ]
+}

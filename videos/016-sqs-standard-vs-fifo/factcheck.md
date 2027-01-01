@@ -1,0 +1,48 @@
+# Fact-check: SQS standard vs FIFO
+
+Checked 2027-01-01 against the pages linked below.
+
+| # | Claim (segment) | Verdict | Source | Evidence |
+|---|---|---|---|---|
+| 1 | SQS has two kinds of queue, standard and FIFO (1) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html | "Amazon SQS supports two types of queues: standard queues and FIFO queues." |
+| 2 | A standard queue can deliver messages out of order, so a withdrawal sent second can arrive first (2, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html | "In some cases, messages may arrive out of order, especially under conditions of high throughput or failure recovery." |
+| 3 | Handling messages in the wrong order can give a wrong result, here a declined withdrawal (2) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html | "Without FIFO, a price reduction might be processed after a price increase, causing incorrect data to be displayed." The bank account is our own example of the same problem. The decline is the app's logic, not SQS behavior. |
+| 4 | Standard doesn't guarantee order (3, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html | "while Amazon SQS attempts to deliver messages in the order they were sent, it does not guarantee this" |
+| 5 | Standard occasionally repeats a message (3, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html | "every message is delivered at least once, but in some cases, a message may be delivered more than once due to retries or network delays" |
+| 6 | Standard throughput is nearly unlimited (3, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html | "Standard queues support a very high, nearly unlimited number of API calls per second, per action" |
+| 7 | FIFO means first in, first out (3, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html | "FIFO (First-In-First-Out) queues have all the capabilities of the standard queues" |
+| 8 | FIFO keeps messages in order (3, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html | "The order in which messages are sent and received is strictly preserved". Segment 4 adds the message group condition. |
+| 9 | FIFO drops duplicate sends within five minutes (3, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html | "any messages sent with the same `MessageDeduplicationId` are accepted successfully but aren't delivered during the 5-minute deduplication interval." See note A. |
+| 10 | FIFO throughput limits are lower than standard's (3, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html | "FIFO queues also provide exactly-once processing, but have a limited number of transactions per second (TPS)." Standard is "nearly unlimited" (claim 6). Still true in high throughput mode, which raises the limit but keeps one. |
+| 11 | FIFO only keeps order within a message group (4) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html | "Within a message group ID, all messages are sent and received in strict order." and "Messages with different message group IDs may arrive or be processed out of order relative to one another." |
+| 12 | Every account's messages can share one group (4, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html | "If you require all messages to be processed in strict order, use the same message group ID for every message." |
+| 13 | A pulled message stays in the queue, hidden (4, Screen: dimmed in its slot) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html | "When you receive a message from an Amazon SQS queue, it remains in the queue but becomes temporarily invisible to other consumers." |
+| 14 | While account A's deposit is stuck, messages behind it in the same group wait, including B's and C's (4, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html | "When a message with a message group ID is in-flight, subsequent messages in that group are not made available until the in-flight message is either deleted or the visibility timeout expires." See note B. |
+| 15 | One FIFO queue can hold many groups, one per account (5, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html | "FIFO queues support *message groups* that allow multiple ordered message groups within a single queue. There is no quota to the number of message groups within a FIFO queue." |
+| 16 | Each group is a separate line (5, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html | "Each message group ID represents a distinct, ordered group of messages." |
+| 17 | While A's deposit is stuck, A's withdrawal waits (5, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html | "No additional messages from the same message group ID are returned until the first message is deleted or becomes visible again." |
+| 18 | Other consumers work through B and C at the same time (5, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html | "Allows other consumers to process messages from different message group IDs concurrently." See note C. |
+| 19 | B and C are each handled in order, the deposit finishing before its withdrawal is pulled (5, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagegroupid-property.html | "Messages within the same message group are always processed one at a time, in strict order, ensuring that no two messages from the same group are processed simultaneously." See note D. |
+| 20 | One stuck message only holds up its own account (5, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html | "While messages with a particular `MessageGroupId` are invisible, no more messages belonging to the same `MessageGroupId` are returned until the visibility timeout expires. You can still receive messages with another `MessageGroupId` from your FIFO queue as long as they are visible." See note C. |
+| 21 | If order matters, use FIFO (6, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html | "Use FIFO queues to send data between applications when the order of events is important" |
+| 22 | Use a group for each account or customer (6, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html | "To interleave multiple ordered streams within a single queue, use `MessageGroupId` values (for example, session data for multiple users). In this scenario, multiple consumers can process the queue, but the session data of each user is processed in a FIFO fashion." |
+| 23 | If order doesn't matter and repeats are fine, use standard (6, Say and Screen) | supported | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html | "Standard message queues are suitable for various scenarios, as long as your application can handle messages that might arrive more than once or out of order." |
+
+## Required fixes
+None.
+
+## Notes for the editor
+These don't require a change. They mark what must stay true if the lines are reworded.
+
+- **A (claim 9).** Keep "duplicate sends". SQS matches them by deduplication ID, or by a hash of the message body if
+  content-based deduplication is on. Don't change it to "never delivers twice" or "exactly once": the `ReceiveMessage`
+  page says that if a consumer is still working when the visibility timeout expires, "another worker consuming from the
+  same queue can receive the same messages and therefore process duplicates."
+- **B (claim 14).** Keep "while it's stuck". The visibility timeout page says this "doesn't 'lock' the group
+  indefinitely". Don't say "forever" or "blocks the whole queue" without "every account shares one group" before it.
+- **C (claims 18 and 20).** Keep "other consumers", since a single busy consumer would hold up B and C too. The "only" in
+  claim 20 holds for a normal queue. The exception is a huge backlog: "FIFO queues scan the first 120,000 messages to
+  determine available message groups," so a larger backlog in one group can block groups sent later
+  (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/avoid-backlog-with-the-same-message-group-id.html).
+- **D (claim 19).** Don't add "SQS only hands out one message per group at a time". One receive call can return up to 10
+  messages from the same group, still in order. The default is 1, which is what the scene shows.
