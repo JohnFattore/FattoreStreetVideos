@@ -17,6 +17,7 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [x] 010 [RDS vs Aurora](010-rds-vs-aurora/idea.md)
 - [x] 011 [What is RDS Proxy?](011-rds-proxy/idea.md)
 - [x] 012 [Aurora Multi-AZ vs read replicas](012-aurora-multi-az-vs-read-replicas/idea.md)
+- [x] 013 [ECS vs EKS](013-ecs-vs-eks/idea.md)
 
 ## Up next
 
@@ -37,7 +38,6 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [ ] Dead-letter queues
 
 ### Compute
-- [ ] ECS vs EKS
 - [ ] Fargate vs EC2 pricing
 - [ ] ECS Managed Instances
 - [ ] App Runner
