@@ -54,6 +54,13 @@ The narration is read by a synthetic voice and heard once, at speed. Sentences a
 are spelled the way they should be spoken, and nothing depends on reading text on screen to make
 sense. (inferred)
 
+### No line is worded in a way the voice reads awkwardly
+Some wording makes an awkward reading likely, and the author spends more time criticizing awkward
+narration than on anything else. In video 012 the opening asked "Multi-AZ, or read replicas?"
+just before the real question, so a statement sounded like one. In video 013 one sentence ended on
+"Kubernetes" and the next began with it. Each script is checked for the wording that has caused
+trouble, and reworded before any audio exists.
+
 ### Search demand outranks the author's existing write-ups
 A video nobody searches for finds no audience, however easy it was to write. Topics are picked for
 how often students look for them, and the author's own write-ups for the Fattore Street blog may

@@ -15,6 +15,9 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+from check_script import check, report
+from script_text import PAUSE, TAKE, parse_segments, written
+
 VOICE_MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit"
 ALIGNER_MODEL = "mlx-community/Qwen3-ForcedAligner-0.6B-8bit"
 CHECKER_MODEL = "mlx-community/whisper-large-v3-turbo-asr-fp16"
@@ -32,55 +35,13 @@ PEAK = 0.89  # about -1 dB: the loudest a sample may be
 MAX_TAKES = 4  # readings of a line before giving up on a match
 MAX_TOKENS = 4096  # longest reading, over five minutes; the voice makes about 12 tokens a second
 EDGE_SECONDS = 0.04  # kept on each side of trimmed speech, so soft consonants aren't clipped
-SEGMENT = re.compile(r"^## (\d+) (\S+)\s*$", re.MULTILINE)
-PAUSE = re.compile(r"\[pause (\d+(?:\.\d+)?)\]")  # "[pause 0.4]": seconds of added silence
-TAKE = re.compile(r"^\[take ([1-9]\d*)\]\s*")  # "[take 6]" before a line: which reading of it to start from
-SPELLED = re.compile(r"\b[A-Z](?: [A-Z])* [A-Z]s?\b")  # "S Q S", or the plural "V P Cs"
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 # Whisper writes "30" for "thirty". Spacing is dropped when comparing, so 21 is "twentyone".
 DIGITS = {str(n): ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "") for n in range(100)}
-SPOKEN_NAMES = {  # names the script spells for the ear
-    "EC two": "EC2", "S three": "S3", "Dynamo DB": "DynamoDB", "Private Link": "PrivateLink",
-    "My SQL": "MySQL", "Maria DB": "MariaDB", "DB two": "Db2",
-}
 SOUNDS_LIKE = {"rights": "writes"}  # Whisper's spelling of words that sound exactly like the script's
 CAPTIONED = {"cider": "CIDR"}  # words respelled so the voice says them right; captions show the real spelling
 ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")  # "10.0.0.0"
-SAY = re.compile(r"^\*\*Say:\*\*\s*(.+)$", re.MULTILINE)
-
-
-def parse_segments(script: str) -> list[tuple[int, str]]:
-    """Return (number, spoken text) for each segment, in order."""
-    headings = list(SEGMENT.finditer(script))
-    if not headings:
-        sys.exit("error: no '## N scene-type' segments found")
-    segments = []
-    for index, heading in enumerate(headings):
-        end = headings[index + 1].start() if index + 1 < len(headings) else len(script)
-        body = script[heading.end():end]
-        say = SAY.findall(body)
-        if len(say) != 1:
-            sys.exit(f"error: segment {heading.group(1)} needs exactly one **Say:** line, found {len(say)}")
-        lines = [TAKE.sub("", part.strip()) for part in PAUSE.split(say[0])]
-        if any(re.search(r"[\[\]]", line) for line in lines):
-            sys.exit(f"error: segment {heading.group(1)} has a bad marker in its **Say:** line. Use [pause 0.4], or [take 2] at the start of a line")
-        segments.append((int(heading.group(1)), say[0].strip()))
-    numbers = [number for number, _ in segments]
-    if numbers != list(range(1, len(numbers) + 1)):
-        sys.exit(f"error: segments must be numbered 1..N in order, got {numbers}")
-    return segments
-
-
-def written(text: str) -> str:
-    """Turn the script's spelled-out names back into written ones: "E C S" to "ECS", "E C two" to "EC2".
-
-    Qwen reads the written form correctly, and captions show it.
-    """
-    text = SPELLED.sub(lambda match: match.group().replace(" ", ""), text)
-    for spoken, name in SPOKEN_NAMES.items():
-        text = re.sub(rf"\b{spoken}\b", name, text)
-    return text
 
 
 def comparable(text: str) -> str:
@@ -212,6 +173,10 @@ def main() -> None:
     if not script_path.exists():
         sys.exit(f"error: {script_path} not found")
     segments = parse_segments(script_path.read_text(encoding="utf-8"))
+    errors, warnings = check(segments)
+    report(errors, warnings)
+    if errors:
+        sys.exit("error: fix the wording above in final-script.md first. Nothing was recorded.")
 
     import mlx.core as mx  # slow imports; only after the script parses
     from mlx_audio.stt.utils import load_model as load_listener

@@ -25,6 +25,8 @@ ones behind.
 - **One WAV per segment,** in segment order, and the count matches the number of segments.
 - **Check every file:** it exists, it isn't empty, and its length is plausible for its word count
   (roughly 2 to 4 words per second). Report each file's length in seconds and the total.
+- **If the tool refuses the script's wording,** nothing was recorded. Report its errors word for word
+  and stop: the script-editor rewords it.
 - **Use the default voice** unless the author asked for another, so every video sounds the same.
 
 ## Never

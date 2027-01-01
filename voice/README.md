@@ -49,4 +49,22 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - The listen-back check treats "10.0.0.0/16" and "ten dot zero dot zero dot zero, slash sixteen" as the same.
 - `--voice ryan` is the default. Keep it, so every video sounds the same.
 
+## Check the wording first
+
+```bash
+python3 voice/check_script.py videos/001-sqs-vs-sns
+```
+
+Takes no time and needs no setup. Finds wording the voice reads awkwardly. The voice tool runs the same
+check and won't record until the errors are fixed.
+
+- **Errors:** an "X, or Y?" question followed by another question, or a name that ends one sentence and
+  starts the next.
+- **Warnings:** the same repeat with a `[pause]` between, or with an ordinary word; a possessive before an
+  S or Z ("the primary's zone"); a sentence ending on "AZ".
+
+When a line sounds wrong because of how it's written, add a rule to `check_script.py` and a test for it. Run
+it on the finished scripts too: one the author was happy with should never get an error.
+Tests: `python3 -m unittest discover voice`.
+
 If a word comes out wrong, fix its spelling in the script's Say line, not here.
