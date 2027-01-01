@@ -26,6 +26,11 @@ in `videos/README.md`.
 - **Tighten for the ear.** Cut filler ("basically", "essentially", "it's important to note"). Split
   any sentence a listener would have to hold in their head. Read each **Say** line as if spoken
   aloud: if it's awkward to say, rewrite it.
+- **Wording the voice trips on.** A check runs on your script before recording. It blocks an "X, or Y?"
+  question followed by another question (write "X and Y. Do you need both?"), and a name that ends one
+  sentence and starts the next ("managed Kubernetes. Kubernetes is"). It warns about other repeated
+  words, a possessive before an S or Z sound ("the primary's zone"), and a sentence ending on "A Z".
+  Avoid all of them, and never use a `[pause]` to get past the check: reword.
 - **Pronunciation.** Every acronym and service name in **Say** is spelled the way the voice should
   say it. Numbers are written as words when that reads more naturally.
 - **Hold the length.** About 150 to 230 spoken words. Report the final count.

@@ -132,6 +132,14 @@ the script can name a different take for a line. The author's choice then surviv
 where a clip swapped in by hand would be lost. (inferred: the author asked for the re-record, the
 approach is a suggestion)
 
+### Awkward wording is caught by code before recording
+A recording takes minutes and a bad line used to surface only once the author watched the finished
+video. A quick check of the script's text comes first, and the voice step refuses a script that fails
+it. Wording that reliably sounds wrong blocks the recording. Wording that only sometimes does is a
+warning, because blocking it would reject scripts the author was happy with. A complaint about wording
+becomes a new rule, so it's only made once. The check reads text, so a well-worded line read oddly still
+gets past it. (inferred: the author asked for the check, what blocks and what warns is a proposal)
+
 ### The voice step controls the silence around each clip
 A voice model pads what it makes with silence of its own. Stacked on the script's pauses, that left
 the video stopping dead at every scene change. The padding is removed, and every gap between clips is

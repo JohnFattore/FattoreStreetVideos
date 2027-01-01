@@ -26,6 +26,8 @@ section per segment with a scene type, a **Screen** line and a **Say** line.
   use a `diagram` and describe on its **Screen** line what moves. Text cards are for the rest.
 - **Written for the ear.** Short sentences. One idea per sentence. Acronyms in **Say** spelled the
   way they're spoken ("S Q S", "E C two"). Nothing in **Say** depends on reading the screen.
+- **One question at a time.** Don't follow "X, or Y?" with another question, and don't start a sentence
+  with the word that ended the last one. The voice reads both awkwardly.
 - **Screen and Say agree.** Every **Screen** item is mentioned in that segment's **Say**, because
   visuals appear when the voice mentions them.
 - **End with a `recap`** that asks the question again and answers it in two or three full sentences, each
