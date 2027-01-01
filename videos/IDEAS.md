@@ -15,6 +15,7 @@ New ideas aren't approved or fact-checked: each one still starts with its own `i
 - [x] 008 [What is a VPC?](008-what-is-a-vpc/idea.md)
 - [x] 009 [Transit Gateway vs VPC peering](009-transit-gateway-vs-vpc-peering/idea.md)
 - [x] 010 [RDS vs Aurora](010-rds-vs-aurora/idea.md)
+- [x] 011 [What is RDS Proxy?](011-rds-proxy/idea.md)
 
 ## Up next
 
@@ -43,5 +44,4 @@ New ideas aren't approved or fact-checked: each one still starts with its own `i
 ### Databases
 - [ ] Aurora replicas vs RDS read replicas
 - [ ] Multi-AZ DB instance vs Multi-AZ DB cluster
-- [ ] RDS Proxy
 - [ ] Cross-Region disaster recovery for RDS

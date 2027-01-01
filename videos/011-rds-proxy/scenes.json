@@ -1,0 +1,1032 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 7.035,
+      "props": {
+        "title": "What is RDS Proxy?",
+        "subtitle": "Why use it with Lambda?",
+        "cues": [
+          "why use"
+        ],
+        "diagram": {
+          "height": 330,
+          "nodes": [
+            {
+              "id": "h0",
+              "kind": "point",
+              "x": 210,
+              "y": 40,
+              "at": 999
+            },
+            {
+              "id": "h1",
+              "kind": "point",
+              "x": 330,
+              "y": 40,
+              "at": 999
+            },
+            {
+              "id": "h2",
+              "kind": "point",
+              "x": 450,
+              "y": 40,
+              "at": 999
+            },
+            {
+              "id": "h3",
+              "kind": "point",
+              "x": 570,
+              "y": 40,
+              "at": 999
+            },
+            {
+              "id": "h4",
+              "kind": "point",
+              "x": 690,
+              "y": 40,
+              "at": 999
+            },
+            {
+              "id": "db",
+              "kind": "box",
+              "x": 450,
+              "y": 190,
+              "label": "Database",
+              "at": "Your",
+              "icon": "database"
+            }
+          ],
+          "messages": [
+            {
+              "from": "h2",
+              "icon": "function",
+              "at": "Lambda#2",
+              "steps": []
+            },
+            {
+              "from": "h1",
+              "icon": "function",
+              "at": "scales",
+              "steps": []
+            },
+            {
+              "from": "h3",
+              "icon": "function",
+              "at": "scales+0.2",
+              "steps": []
+            },
+            {
+              "from": "h0",
+              "icon": "function",
+              "at": "out",
+              "steps": []
+            },
+            {
+              "from": "h4",
+              "icon": "function",
+              "at": "fast",
+              "steps": []
+            }
+          ],
+          "notes": [
+            {
+              "text": "connection limit",
+              "x": 450,
+              "y": 275,
+              "at": "connection limit"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 19.29,
+      "props": {
+        "title": "Lambda without a proxy",
+        "diagram": {
+          "height": 846,
+          "nodes": [
+            {
+              "id": "f1",
+              "kind": "point",
+              "x": 120,
+              "y": 100,
+              "at": "Lambda function"
+            },
+            {
+              "id": "f2",
+              "kind": "point",
+              "x": 340,
+              "y": 100,
+              "at": "more copies"
+            },
+            {
+              "id": "f3",
+              "kind": "point",
+              "x": 560,
+              "y": 100,
+              "at": "more copies+0.2"
+            },
+            {
+              "id": "f4",
+              "kind": "point",
+              "x": 780,
+              "y": 100,
+              "at": "more copies+0.4"
+            },
+            {
+              "id": "db-in",
+              "kind": "point",
+              "x": 450,
+              "y": 718,
+              "at": "opens a"
+            },
+            {
+              "id": "o1",
+              "kind": "point",
+              "x": 152,
+              "y": 160,
+              "at": 999
+            },
+            {
+              "id": "o2",
+              "kind": "point",
+              "x": 352,
+              "y": 167,
+              "at": 999
+            },
+            {
+              "id": "o3",
+              "kind": "point",
+              "x": 548,
+              "y": 167,
+              "at": 999
+            },
+            {
+              "id": "o4",
+              "kind": "point",
+              "x": 748,
+              "y": 160,
+              "at": 999
+            },
+            {
+              "id": "db-top",
+              "kind": "point",
+              "x": 450,
+              "y": 700,
+              "at": 999
+            },
+            {
+              "id": "stop",
+              "kind": "point",
+              "x": 681,
+              "y": 285,
+              "at": 999
+            },
+            {
+              "id": "db",
+              "kind": "box",
+              "x": 450,
+              "y": 770,
+              "label": "Database",
+              "at": "opens a",
+              "icon": "database"
+            }
+          ],
+          "edges": [
+            {
+              "from": "f1",
+              "to": "db-in",
+              "at": "opens a"
+            },
+            {
+              "from": "f2",
+              "to": "db-in",
+              "at": "opens its"
+            },
+            {
+              "from": "f3",
+              "to": "db-in",
+              "at": "own#2"
+            }
+          ],
+          "messages": [
+            {
+              "from": "f1",
+              "icon": "function",
+              "at": "Lambda function",
+              "steps": []
+            },
+            {
+              "from": "f2",
+              "icon": "function",
+              "at": "more copies",
+              "steps": []
+            },
+            {
+              "from": "f3",
+              "icon": "function",
+              "at": "more copies+0.2",
+              "steps": []
+            },
+            {
+              "from": "f4",
+              "icon": "function",
+              "at": "more copies+0.4",
+              "steps": []
+            },
+            {
+              "from": "o1",
+              "icon": "write",
+              "at": "orders",
+              "steps": [
+                {
+                  "at": "its own",
+                  "seconds": 0.9,
+                  "to": "db-top"
+                },
+                {
+                  "at": "database",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "o4",
+              "icon": "write",
+              "at": "the limit",
+              "steps": [
+                {
+                  "at": "refuses-0.45",
+                  "seconds": 0.5,
+                  "to": "stop"
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "write",
+              "at": "reuse",
+              "steps": [
+                {
+                  "at": "its connection",
+                  "seconds": 0.9,
+                  "to": "db-top"
+                },
+                {
+                  "at": "but",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Order function",
+              "x": 140,
+              "y": 5,
+              "at": "Lambda function",
+              "until": "more copies"
+            },
+            {
+              "text": "Order function copies",
+              "x": 450,
+              "y": 5,
+              "at": "more copies"
+            },
+            {
+              "text": "Too many",
+              "x": 745,
+              "y": 335,
+              "at": "refuses+0.05",
+              "tone": "problem"
+            },
+            {
+              "text": "connections",
+              "x": 745,
+              "y": 385,
+              "at": "refuses+0.05",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 21.465,
+      "props": {
+        "title": "RDS Proxy: shared connections",
+        "diagram": {
+          "height": 846,
+          "nodes": [
+            {
+              "id": "f1",
+              "kind": "point",
+              "x": 120,
+              "y": 100,
+              "at": -1
+            },
+            {
+              "id": "f2",
+              "kind": "point",
+              "x": 340,
+              "y": 100,
+              "at": -1
+            },
+            {
+              "id": "f3",
+              "kind": "point",
+              "x": 560,
+              "y": 100,
+              "at": -1
+            },
+            {
+              "id": "f4",
+              "kind": "point",
+              "x": 780,
+              "y": 100,
+              "at": -1
+            },
+            {
+              "id": "p-in",
+              "kind": "point",
+              "x": 450,
+              "y": 275,
+              "at": "sits"
+            },
+            {
+              "id": "db-in",
+              "kind": "point",
+              "x": 450,
+              "y": 718,
+              "at": -1
+            },
+            {
+              "id": "o1",
+              "kind": "point",
+              "x": 180,
+              "y": 132,
+              "at": 999
+            },
+            {
+              "id": "o2",
+              "kind": "point",
+              "x": 376,
+              "y": 158,
+              "at": 999
+            },
+            {
+              "id": "o3",
+              "kind": "point",
+              "x": 524,
+              "y": 158,
+              "at": 999
+            },
+            {
+              "id": "o4",
+              "kind": "point",
+              "x": 720,
+              "y": 132,
+              "at": 999
+            },
+            {
+              "id": "p-top",
+              "kind": "point",
+              "x": 450,
+              "y": 260,
+              "at": 999
+            },
+            {
+              "id": "db-top",
+              "kind": "point",
+              "x": 450,
+              "y": 700,
+              "at": 999
+            },
+            {
+              "id": "c1-in",
+              "kind": "point",
+              "x": 250,
+              "y": 535,
+              "at": 999
+            },
+            {
+              "id": "c2-in",
+              "kind": "point",
+              "x": 650,
+              "y": 535,
+              "at": 999
+            },
+            {
+              "id": "proxy",
+              "kind": "box",
+              "x": 450,
+              "y": 330,
+              "label": "RDS Proxy",
+              "at": "sits"
+            },
+            {
+              "id": "c1",
+              "kind": "box",
+              "x": 250,
+              "y": 560,
+              "label": "Connection 1",
+              "at": "small pool",
+              "states": [
+                {
+                  "at": "lends+0.5",
+                  "state": "busy"
+                },
+                {
+                  "at": "it back+0.3",
+                  "state": "ok"
+                },
+                {
+                  "at": "same connection+0.4",
+                  "state": "busy"
+                },
+                {
+                  "at": "few+0.3",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "kind": "box",
+              "x": 650,
+              "y": 560,
+              "label": "Connection 2",
+              "at": "small pool",
+              "states": []
+            },
+            {
+              "id": "db",
+              "kind": "box",
+              "x": 450,
+              "y": 770,
+              "label": "Database",
+              "at": -1,
+              "icon": "database"
+            }
+          ],
+          "edges": [
+            {
+              "from": "f1",
+              "to": "p-in",
+              "at": "connect+0.0"
+            },
+            {
+              "from": "f2",
+              "to": "p-in",
+              "at": "connect+0.12"
+            },
+            {
+              "from": "f3",
+              "to": "p-in",
+              "at": "connect+0.24"
+            },
+            {
+              "from": "f4",
+              "to": "p-in",
+              "at": "connect+0.36"
+            },
+            {
+              "from": "proxy",
+              "to": "c1",
+              "at": "small pool+0.2"
+            },
+            {
+              "from": "c1",
+              "to": "db-in",
+              "at": "small pool+0.4"
+            },
+            {
+              "from": "proxy",
+              "to": "c2",
+              "at": "small pool+0.2"
+            },
+            {
+              "from": "c2",
+              "to": "db-in",
+              "at": "small pool+0.4"
+            }
+          ],
+          "messages": [
+            {
+              "from": "f1",
+              "icon": "function",
+              "at": -1,
+              "steps": []
+            },
+            {
+              "from": "f2",
+              "icon": "function",
+              "at": -1,
+              "steps": []
+            },
+            {
+              "from": "f3",
+              "icon": "function",
+              "at": -1,
+              "steps": []
+            },
+            {
+              "from": "f4",
+              "icon": "function",
+              "at": -1,
+              "steps": []
+            },
+            {
+              "from": "o1",
+              "icon": "write",
+              "at": "one copy",
+              "steps": [
+                {
+                  "at": "saves",
+                  "seconds": 0.6,
+                  "to": "p-top"
+                },
+                {
+                  "at": "lends",
+                  "seconds": 0.6,
+                  "to": "c1-in"
+                },
+                {
+                  "at": "then",
+                  "seconds": 0.5,
+                  "to": "db-top"
+                },
+                {
+                  "at": "it back",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "o3",
+              "icon": "write",
+              "at": "different copy",
+              "steps": [
+                {
+                  "at": "saves#2",
+                  "seconds": 0.6,
+                  "to": "p-top"
+                },
+                {
+                  "at": "same connection",
+                  "seconds": 0.5,
+                  "to": "c1-in"
+                },
+                {
+                  "at": "So a",
+                  "seconds": 0.5,
+                  "to": "db-top"
+                },
+                {
+                  "at": "few",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Order function copies",
+              "x": 450,
+              "y": 5,
+              "at": -1
+            },
+            {
+              "text": "Same",
+              "x": 155,
+              "y": 640,
+              "at": "connection#2+0.3"
+            },
+            {
+              "text": "connection,",
+              "x": 155,
+              "y": 688,
+              "at": "connection#2+0.3"
+            },
+            {
+              "text": "different copy",
+              "x": 155,
+              "y": 736,
+              "at": "connection#2+0.3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 10.56,
+      "props": {
+        "title": "When the pool is full",
+        "diagram": {
+          "height": 758,
+          "nodes": [
+            {
+              "id": "f1",
+              "kind": "point",
+              "x": 120,
+              "y": 100,
+              "at": -1
+            },
+            {
+              "id": "f2",
+              "kind": "point",
+              "x": 340,
+              "y": 100,
+              "at": -1
+            },
+            {
+              "id": "f3",
+              "kind": "point",
+              "x": 560,
+              "y": 100,
+              "at": -1
+            },
+            {
+              "id": "f4",
+              "kind": "point",
+              "x": 780,
+              "y": 100,
+              "at": -1
+            },
+            {
+              "id": "p-in",
+              "kind": "point",
+              "x": 450,
+              "y": 275,
+              "at": -1
+            },
+            {
+              "id": "db-in",
+              "kind": "point",
+              "x": 450,
+              "y": 718,
+              "at": -1
+            },
+            {
+              "id": "o1",
+              "kind": "point",
+              "x": 180,
+              "y": 132,
+              "at": 999
+            },
+            {
+              "id": "o2",
+              "kind": "point",
+              "x": 376,
+              "y": 158,
+              "at": 999
+            },
+            {
+              "id": "o3",
+              "kind": "point",
+              "x": 524,
+              "y": 158,
+              "at": 999
+            },
+            {
+              "id": "o4",
+              "kind": "point",
+              "x": 720,
+              "y": 132,
+              "at": 999
+            },
+            {
+              "id": "p-top",
+              "kind": "point",
+              "x": 450,
+              "y": 260,
+              "at": 999
+            },
+            {
+              "id": "db-top",
+              "kind": "point",
+              "x": 450,
+              "y": 700,
+              "at": 999
+            },
+            {
+              "id": "c1-in",
+              "kind": "point",
+              "x": 250,
+              "y": 535,
+              "at": 999
+            },
+            {
+              "id": "c2-in",
+              "kind": "point",
+              "x": 650,
+              "y": 535,
+              "at": 999
+            },
+            {
+              "id": "proxy",
+              "kind": "box",
+              "x": 450,
+              "y": 330,
+              "label": "RDS Proxy",
+              "at": -1
+            },
+            {
+              "id": "c1",
+              "kind": "box",
+              "x": 250,
+              "y": 560,
+              "label": "Connection 1",
+              "at": -1,
+              "states": [
+                {
+                  "at": "size+0.4",
+                  "state": "busy"
+                },
+                {
+                  "at": "up+0.35",
+                  "state": "ok"
+                },
+                {
+                  "at": "goes+0.5",
+                  "state": "busy"
+                },
+                {
+                  "at": "That wait+0.65",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "kind": "box",
+              "x": 650,
+              "y": 560,
+              "label": "Connection 2",
+              "at": -1,
+              "states": [
+                {
+                  "at": "When+0.2",
+                  "state": "busy"
+                }
+              ]
+            },
+            {
+              "id": "db",
+              "kind": "box",
+              "x": 450,
+              "y": 770,
+              "label": "Database",
+              "at": -1,
+              "icon": "database"
+            }
+          ],
+          "edges": [
+            {
+              "from": "f1",
+              "to": "p-in",
+              "at": -1
+            },
+            {
+              "from": "f2",
+              "to": "p-in",
+              "at": -1
+            },
+            {
+              "from": "f3",
+              "to": "p-in",
+              "at": -1
+            },
+            {
+              "from": "f4",
+              "to": "p-in",
+              "at": -1
+            },
+            {
+              "from": "proxy",
+              "to": "c1",
+              "at": -1
+            },
+            {
+              "from": "c1",
+              "to": "db-in",
+              "at": -1
+            },
+            {
+              "from": "proxy",
+              "to": "c2",
+              "at": -1
+            },
+            {
+              "from": "c2",
+              "to": "db-in",
+              "at": -1
+            }
+          ],
+          "messages": [
+            {
+              "from": "f1",
+              "icon": "function",
+              "at": -1,
+              "steps": []
+            },
+            {
+              "from": "f2",
+              "icon": "function",
+              "at": -1,
+              "steps": []
+            },
+            {
+              "from": "f3",
+              "icon": "function",
+              "at": -1,
+              "steps": []
+            },
+            {
+              "from": "f4",
+              "icon": "function",
+              "at": -1,
+              "steps": []
+            },
+            {
+              "from": "o1",
+              "icon": "write",
+              "at": "pool",
+              "steps": [
+                {
+                  "at": "has",
+                  "seconds": 0.5,
+                  "to": "p-top"
+                },
+                {
+                  "at": "size",
+                  "seconds": 0.5,
+                  "to": "c1-in"
+                },
+                {
+                  "at": "frees",
+                  "seconds": 0.45,
+                  "to": "db-top"
+                },
+                {
+                  "at": "the order",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "write",
+              "at": "a maximum",
+              "steps": [
+                {
+                  "at": "maximum+0.35",
+                  "seconds": 0.5,
+                  "to": "p-top"
+                },
+                {
+                  "at": "When-0.1",
+                  "seconds": 0.45,
+                  "to": "c2-in"
+                }
+              ]
+            },
+            {
+              "from": "o3",
+              "icon": "write",
+              "at": "next order",
+              "steps": [
+                {
+                  "at": "order",
+                  "seconds": 0.55,
+                  "to": "p-top"
+                },
+                {
+                  "at": "goes",
+                  "seconds": 0.5,
+                  "to": "c1-in"
+                },
+                {
+                  "at": "through+0.35",
+                  "seconds": 0.45,
+                  "to": "db-top"
+                },
+                {
+                  "at": "That wait+0.35",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Order function copies",
+              "x": 450,
+              "y": 5,
+              "at": -1
+            },
+            {
+              "text": "Pool is full",
+              "x": 745,
+              "y": 655,
+              "at": "full",
+              "until": "frees"
+            },
+            {
+              "text": "Waits its turn",
+              "x": 160,
+              "y": 310,
+              "at": "waits at",
+              "until": "goes"
+            },
+            {
+              "text": "The wait",
+              "x": 745,
+              "y": 285,
+              "at": "has a limit"
+            },
+            {
+              "text": "has a limit",
+              "x": 745,
+              "y": 335,
+              "at": "has a limit"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/05.wav",
+      "durationSeconds": 10.725,
+      "props": {
+        "left": {
+          "heading": "You also get",
+          "points": [
+            "Smoother failover",
+            "Sign in with IAM"
+          ]
+        },
+        "right": {
+          "heading": "What to know",
+          "points": [
+            "Billed by the hour",
+            "Doesn’t speed up queries",
+            "Not for Oracle or Db2"
+          ]
+        },
+        "cues": [
+          "You also",
+          "smoother",
+          "sign in",
+          "But",
+          "billed",
+          "doesn't speed",
+          "doesn't support"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 13.5,
+      "props": {
+        "title": "Do you need it?",
+        "picks": [
+          {
+            "when": "Many Lambda copies, one RDS or Aurora database",
+            "use": "RDS Proxy"
+          },
+          {
+            "when": "A few steady connections",
+            "use": "Connect directly"
+          }
+        ],
+        "cues": [
+          "many Lambda",
+          "RDS Proxy",
+          "only have",
+          "connect directly"
+        ]
+      }
+    }
+  ]
+}
