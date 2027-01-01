@@ -20,6 +20,7 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [x] 013 [ECS vs EKS](013-ecs-vs-eks/idea.md)
 - [x] 014 [What is a dead-letter queue?](014-dead-letter-queues/idea.md)
 - [x] 015 [AWS WAF vs Shield](015-aws-waf-vs-shield/idea.md)
+- [x] 016 [SQS standard vs FIFO](016-sqs-standard-vs-fifo/idea.md)
 
 ## Up next
 
@@ -35,7 +36,6 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [ ] Sharing interface endpoints across VPCs
 
 ### Messaging
-- [ ] SQS FIFO vs standard queues
 - [ ] SQS vs EventBridge
 
 ### Compute
