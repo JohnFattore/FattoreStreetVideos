@@ -27,23 +27,14 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 ## Ideas
 
 ### Networking
-- [ ] VPC endpoint vs NAT gateway
-- [ ] PrivateLink vs VPC peering
 - [ ] Virtual private gateway vs customer gateway
 - [ ] Gateway Load Balancer endpoints
 - [ ] VPC endpoint policies
 - [ ] Private DNS for S3 endpoints
-- [ ] Sharing interface endpoints across VPCs
 
 ### Messaging
 - [ ] SQS vs EventBridge
 
 ### Compute
-- [ ] Fargate vs EC2 pricing
-- [ ] ECS Managed Instances
-- [ ] App Runner
 
 ### Databases
-- [ ] Aurora replicas vs RDS read replicas
-- [ ] Multi-AZ DB instance vs Multi-AZ DB cluster
-- [ ] Cross-Region disaster recovery for RDS
