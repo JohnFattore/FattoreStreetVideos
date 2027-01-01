@@ -1,0 +1,716 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 3.93,
+      "props": {
+        "title": "What is a dead-letter queue?",
+        "subtitle": "Where failing messages go",
+        "cues": [
+          "It's where"
+        ],
+        "diagram": {
+          "height": 200,
+          "nodes": [
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 220,
+              "y": 140,
+              "label": "SQS queue",
+              "slots": 4
+            },
+            {
+              "id": "d",
+              "kind": "queue",
+              "x": 680,
+              "y": 140,
+              "label": "Dead-letter queue",
+              "slots": 4,
+              "tone": "problem",
+              "at": "dead-letter queue"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q",
+              "to": "d"
+            }
+          ],
+          "messages": [
+            {
+              "from": "q",
+              "at": 0,
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "keep failing",
+                  "to": "d",
+                  "seconds": 0.6,
+                  "slot": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 9.09,
+      "props": {
+        "title": "One bad order",
+        "diagram": {
+          "height": 700,
+          "nodes": [
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 220,
+              "y": 230,
+              "label": "Orders queue",
+              "slots": 4
+            },
+            {
+              "id": "w",
+              "kind": "box",
+              "x": 220,
+              "y": 620,
+              "label": "Consumer",
+              "icon": "worker",
+              "states": [
+                {
+                  "at": "pulls+0.45",
+                  "state": "busy"
+                },
+                {
+                  "at": "can't process",
+                  "state": "down"
+                },
+                {
+                  "at": "comes back",
+                  "state": "ok"
+                },
+                {
+                  "at": "fails again+0.3",
+                  "state": "busy"
+                },
+                {
+                  "at": "fails again+0.45",
+                  "state": "down"
+                },
+                {
+                  "at": "again#2+0.2",
+                  "state": "ok"
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "q",
+              "to": "w"
+            }
+          ],
+          "messages": [
+            {
+              "from": "q",
+              "at": 0,
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "pulls",
+                  "look": "hidden",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "comes back",
+                  "look": "normal",
+                  "seconds": 0.4
+                },
+                {
+                  "at": "fails again",
+                  "look": "hidden",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "again#2+0.1",
+                  "look": "normal",
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "pulls",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "pulls",
+                  "to": "w",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "can't process",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "fails again",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "fails again",
+                  "to": "w",
+                  "seconds": 0.35
+                },
+                {
+                  "at": "fails again+0.45",
+                  "look": "lost",
+                  "seconds": 0.3
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Visibility timeout",
+              "x": 640,
+              "y": 205,
+              "at": "visibility timeout",
+              "until": "fails again"
+            },
+            {
+              "text": "Poison pill",
+              "x": 560,
+              "y": 205,
+              "at": "poison pill",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 12.195,
+      "props": {
+        "title": "The fix",
+        "diagram": {
+          "height": 700,
+          "nodes": [
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 220,
+              "y": 230,
+              "label": "Orders queue",
+              "slots": 4
+            },
+            {
+              "id": "w",
+              "kind": "box",
+              "x": 220,
+              "y": 620,
+              "label": "Consumer",
+              "icon": "worker",
+              "states": [
+                {
+                  "at": "pulled three times+0.3",
+                  "state": "busy"
+                },
+                {
+                  "at": "pulled three times+0.4",
+                  "state": "down"
+                },
+                {
+                  "at": "pulled three times+0.8",
+                  "state": "ok"
+                },
+                {
+                  "at": "and fails+0.3",
+                  "state": "busy"
+                },
+                {
+                  "at": "and fails+0.4",
+                  "state": "down"
+                },
+                {
+                  "at": "and fails+0.8",
+                  "state": "ok"
+                },
+                {
+                  "at": "each time+0.7",
+                  "state": "busy"
+                },
+                {
+                  "at": "each time+0.8",
+                  "state": "down"
+                },
+                {
+                  "at": "each time+1.2",
+                  "state": "ok"
+                },
+                {
+                  "at": "next order+0.4",
+                  "state": "busy"
+                },
+                {
+                  "at": "through+0.2",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "d",
+              "kind": "queue",
+              "x": 680,
+              "y": 230,
+              "label": "Dead-letter queue",
+              "slots": 4,
+              "tone": "problem",
+              "at": "names a dead-letter queue"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q",
+              "to": "w"
+            },
+            {
+              "from": "q",
+              "to": "d"
+            }
+          ],
+          "messages": [
+            {
+              "from": "q",
+              "at": 0,
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "pulled three times",
+                  "look": "hidden",
+                  "seconds": 0.15
+                },
+                {
+                  "at": "pulled three times+0.7",
+                  "look": "normal",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "and fails",
+                  "look": "hidden",
+                  "seconds": 0.15
+                },
+                {
+                  "at": "and fails+0.7",
+                  "look": "normal",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "each time+0.4",
+                  "look": "hidden",
+                  "seconds": 0.15
+                },
+                {
+                  "at": "each time+1.1",
+                  "look": "normal",
+                  "seconds": 0.2
+                },
+                {
+                  "at": "moves it",
+                  "to": "d",
+                  "seconds": 0.7,
+                  "slot": 0
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "pulled three times",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "pulled three times",
+                  "to": "w",
+                  "seconds": 0.35
+                },
+                {
+                  "at": "pulled three times+0.4",
+                  "look": "lost",
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "and fails",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "and fails",
+                  "to": "w",
+                  "seconds": 0.35
+                },
+                {
+                  "at": "and fails+0.4",
+                  "look": "lost",
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "each time+0.4",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "each time+0.4",
+                  "to": "w",
+                  "seconds": 0.35
+                },
+                {
+                  "at": "each time+0.8",
+                  "look": "lost",
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "next order-0.4",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "next order",
+                  "look": "hidden",
+                  "seconds": 0.15
+                },
+                {
+                  "at": "through",
+                  "look": "gone",
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "next order",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "next order",
+                  "to": "w",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "through",
+                  "look": "gone",
+                  "seconds": 0.3
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Redrive policy",
+              "x": 220,
+              "y": 45,
+              "at": "redrive policy",
+              "until": "max receive count"
+            },
+            {
+              "text": "maxReceiveCount: 3",
+              "x": 220,
+              "y": 45,
+              "at": "max receive count"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/04.wav",
+      "durationSeconds": 8.25,
+      "props": {
+        "left": {
+          "heading": "You create it",
+          "points": [
+            "A normal SQS queue"
+          ]
+        },
+        "right": {
+          "heading": "Both must match",
+          "points": [
+            "Both standard, or both FIFO",
+            "Same account and Region"
+          ]
+        },
+        "cues": [
+          "You create",
+          "normal SQS queue",
+          "Both queues must match",
+          "standard for both",
+          "same account"
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/05.wav",
+      "durationSeconds": 4.065,
+      "props": {
+        "title": "Alarm, fix, send back",
+        "diagram": {
+          "height": 700,
+          "nodes": [
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 220,
+              "y": 230,
+              "label": "Orders queue",
+              "slots": 4
+            },
+            {
+              "id": "w",
+              "kind": "box",
+              "x": 220,
+              "y": 620,
+              "label": "Consumer",
+              "icon": "worker",
+              "states": [
+                {
+                  "at": "orders back+0.5",
+                  "state": "busy"
+                },
+                {
+                  "at": "orders back+0.75",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "d",
+              "kind": "queue",
+              "x": 680,
+              "y": 230,
+              "label": "Dead-letter queue",
+              "slots": 4,
+              "tone": "problem"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q",
+              "to": "w"
+            },
+            {
+              "from": "q",
+              "to": "d"
+            }
+          ],
+          "messages": [
+            {
+              "from": "d",
+              "at": 0,
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "send the orders back",
+                  "to": "q",
+                  "seconds": 0.4,
+                  "slot": 0
+                },
+                {
+                  "at": "orders back+0.15",
+                  "look": "hidden",
+                  "seconds": 0.1
+                },
+                {
+                  "at": "orders back+0.65",
+                  "look": "gone",
+                  "seconds": 0.15
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "orders back+0.15",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "orders back+0.15",
+                  "to": "w",
+                  "seconds": 0.35
+                },
+                {
+                  "at": "orders back+0.65",
+                  "look": "gone",
+                  "seconds": 0.15
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Alarm",
+              "x": 680,
+              "y": 305,
+              "at": "alarm",
+              "until": "orders back",
+              "tone": "problem"
+            },
+            {
+              "text": "Bug fixed",
+              "x": 480,
+              "y": 595,
+              "at": "fix the bug",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/06.wav",
+      "durationSeconds": 12.87,
+      "props": {
+        "title": "Standard queues: age doesn't reset",
+        "diagram": {
+          "height": 400,
+          "nodes": [
+            {
+              "id": "q",
+              "kind": "queue",
+              "x": 220,
+              "y": 230,
+              "label": "Orders queue",
+              "slots": 4
+            },
+            {
+              "id": "d",
+              "kind": "queue",
+              "x": 680,
+              "y": 230,
+              "label": "Dead-letter queue",
+              "slots": 4,
+              "tone": "problem"
+            }
+          ],
+          "edges": [
+            {
+              "from": "q",
+              "to": "d"
+            }
+          ],
+          "messages": [
+            {
+              "from": "q",
+              "at": 0,
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "moves over",
+                  "to": "d",
+                  "seconds": 0.6,
+                  "slot": 0
+                },
+                {
+                  "at": "deleted",
+                  "look": "gone",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "q",
+              "at": "That's why",
+              "slot": 0,
+              "steps": [
+                {
+                  "at": "fourteen days",
+                  "to": "d",
+                  "seconds": 0.6,
+                  "slot": 0
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Keeps 4 days",
+              "x": 220,
+              "y": 45,
+              "at": "four days"
+            },
+            {
+              "text": "Keeps 4 days",
+              "x": 680,
+              "y": 45,
+              "at": "four days",
+              "until": "fourteen days"
+            },
+            {
+              "text": "Keeps 14 days",
+              "x": 680,
+              "y": 45,
+              "at": "fourteen days",
+              "tone": "good"
+            },
+            {
+              "text": "3 days old",
+              "x": 300,
+              "y": 305,
+              "at": "three-day-old",
+              "until": "moves over+0.3"
+            },
+            {
+              "text": "3 days old",
+              "x": 760,
+              "y": 305,
+              "at": "moves over+0.3",
+              "until": "deleted"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/07.wav",
+      "durationSeconds": 11.01,
+      "props": {
+        "title": "What is it for?",
+        "picks": [
+          {
+            "when": "A message keeps failing",
+            "use": "Dead-letter queue"
+          },
+          {
+            "when": "Time to find out why",
+            "use": "Keep messages longer"
+          }
+        ],
+        "cues": [
+          "message keeps failing",
+          "dead-letter queue#2",
+          "time to find",
+          "keep messages"
+        ]
+      }
+    }
+  ]
+}

@@ -18,6 +18,7 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [x] 011 [What is RDS Proxy?](011-rds-proxy/idea.md)
 - [x] 012 [Aurora Multi-AZ vs read replicas](012-aurora-multi-az-vs-read-replicas/idea.md)
 - [x] 013 [ECS vs EKS](013-ecs-vs-eks/idea.md)
+- [x] 014 [What is a dead-letter queue?](014-dead-letter-queues/idea.md)
 
 ## Up next
 
@@ -35,7 +36,6 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 ### Messaging
 - [ ] SQS FIFO vs standard queues
 - [ ] SQS vs EventBridge
-- [ ] Dead-letter queues
 
 ### Compute
 - [ ] Fargate vs EC2 pricing
