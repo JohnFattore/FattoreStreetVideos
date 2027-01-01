@@ -39,18 +39,21 @@ ONES = "zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 # Whisper writes "30" for "thirty". Spacing is dropped when comparing, so 21 is "twentyone".
 DIGITS = {str(n): ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "") for n in range(100)}
-SOUNDS_LIKE = {"rights": "writes"}  # Whisper's spelling of words that sound exactly like the script's
+SOUNDS_LIKE = {"rights": "writes", "sin": "syn"}  # Whisper's spelling of words that sound exactly like the script's
 CAPTIONED = {"cider": "CIDR"}  # words respelled so the voice says them right; captions show the real spelling
 ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")  # "10.0.0.0"
+THOUSANDS = re.compile(r"\$(\d{1,3}),000\b(?!,)")  # "$3,000"
 
 
 def comparable(text: str) -> str:
     """Reduce text to its bare letters, so only a real difference in what was said counts.
 
     Spacing is dropped because nobody can hear it: Whisper writes "onto" for "on to".
-    It also writes "10.0.0.0/16" for "ten dot zero dot zero dot zero, slash sixteen", and "CIDR" for "cider".
+    It also writes "10.0.0.0/16" for "ten dot zero dot zero dot zero, slash sixteen", and "CIDR" for "cider",
+    and "$3,000" for "three thousand dollars".
     """
     text = ADDRESS.sub(lambda match: match.group().replace(".", " dot "), text.lower())
+    text = THOUSANDS.sub(r"\1 thousand dollars", text)
     text = re.sub(r"/(?=\d)", " slash ", text)
     for respelled, name in CAPTIONED.items():
         text = re.sub(rf"\b{name.lower()}\b", respelled, text)

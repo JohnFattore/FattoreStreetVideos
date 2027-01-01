@@ -1,0 +1,2126 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 6.765,
+      "props": {
+        "title": "AWS WAF vs Shield",
+        "subtitle": "Bad requests, or a flood?",
+        "cues": [
+          "blocks bad"
+        ],
+        "diagram": {
+          "height": 400,
+          "nodes": [
+            {
+              "id": "waf",
+              "kind": "box",
+              "x": 215,
+              "y": 330,
+              "at": "WAF#2",
+              "label": "WAF"
+            },
+            {
+              "id": "sh",
+              "kind": "box",
+              "x": 685,
+              "y": 330,
+              "at": "Shield#2",
+              "label": "Shield"
+            },
+            {
+              "id": "r0",
+              "kind": "point",
+              "x": 215,
+              "y": 30,
+              "at": 999
+            },
+            {
+              "id": "r1",
+              "kind": "point",
+              "x": 215,
+              "y": 215,
+              "at": 999
+            },
+            {
+              "id": "c0",
+              "kind": "point",
+              "x": 565,
+              "y": 30,
+              "at": 999
+            },
+            {
+              "id": "c1",
+              "kind": "point",
+              "x": 685,
+              "y": 30,
+              "at": 999
+            },
+            {
+              "id": "c2",
+              "kind": "point",
+              "x": 805,
+              "y": 30,
+              "at": 999
+            },
+            {
+              "id": "f0",
+              "kind": "point",
+              "x": 595,
+              "y": 215,
+              "at": 999
+            },
+            {
+              "id": "f1",
+              "kind": "point",
+              "x": 685,
+              "y": 215,
+              "at": 999
+            },
+            {
+              "id": "f2",
+              "kind": "point",
+              "x": 775,
+              "y": 215,
+              "at": 999
+            },
+            {
+              "id": "f3",
+              "kind": "point",
+              "x": 595,
+              "y": 145,
+              "at": 999
+            },
+            {
+              "id": "f4",
+              "kind": "point",
+              "x": 685,
+              "y": 145,
+              "at": 999
+            },
+            {
+              "id": "f5",
+              "kind": "point",
+              "x": 775,
+              "y": 145,
+              "at": 999
+            }
+          ],
+          "messages": [
+            {
+              "from": "r0",
+              "icon": "request",
+              "at": "bad web requests",
+              "steps": [
+                {
+                  "at": "web requests",
+                  "to": "r1"
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "plug",
+              "at": "flood+0.0",
+              "steps": [
+                {
+                  "at": "flood+0.0",
+                  "to": "f0",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "plug",
+              "at": "flood+0.1",
+              "steps": [
+                {
+                  "at": "flood+0.1",
+                  "to": "f1",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "plug",
+              "at": "flood+0.2",
+              "steps": [
+                {
+                  "at": "flood+0.2",
+                  "to": "f2",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "plug",
+              "at": "flood+0.3",
+              "steps": [
+                {
+                  "at": "flood+0.3",
+                  "to": "f3",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "plug",
+              "at": "flood+0.4",
+              "steps": [
+                {
+                  "at": "flood+0.4",
+                  "to": "f4",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "plug",
+              "at": "flood+0.5",
+              "steps": [
+                {
+                  "at": "flood+0.5",
+                  "to": "f5",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "computer",
+              "at": "many machines",
+              "steps": [],
+              "tone": "other"
+            },
+            {
+              "from": "c1",
+              "icon": "computer",
+              "at": "many machines",
+              "steps": [],
+              "tone": "other"
+            },
+            {
+              "from": "c2",
+              "icon": "computer",
+              "at": "many machines",
+              "steps": [],
+              "tone": "other"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 15.045,
+      "props": {
+        "title": "WAF reads each request",
+        "diagram": {
+          "height": 840,
+          "nodes": [
+            {
+              "id": "v",
+              "kind": "box",
+              "x": 215,
+              "y": 70,
+              "at": "each web request",
+              "label": "Visitor",
+              "icon": "computer"
+            },
+            {
+              "id": "a",
+              "kind": "box",
+              "x": 685,
+              "y": 70,
+              "at": "each web request",
+              "label": "Visitor",
+              "icon": "computer"
+            },
+            {
+              "id": "lb",
+              "kind": "box",
+              "x": 450,
+              "y": 420,
+              "at": "Application Load Balancer",
+              "states": [
+                {
+                  "at": "WAF adds",
+                  "state": "busy"
+                }
+              ],
+              "icon": "routes"
+            },
+            {
+              "id": "st",
+              "kind": "box",
+              "x": 450,
+              "y": 760,
+              "at": "online store",
+              "label": "Online store",
+              "icon": "app"
+            },
+            {
+              "id": "vo",
+              "kind": "point",
+              "x": 282,
+              "y": 172,
+              "at": 999
+            },
+            {
+              "id": "ao",
+              "kind": "point",
+              "x": 618,
+              "y": 172,
+              "at": 999
+            },
+            {
+              "id": "s1",
+              "kind": "point",
+              "x": 341,
+              "y": 258,
+              "at": 999
+            },
+            {
+              "id": "s2",
+              "kind": "point",
+              "x": 559,
+              "y": 258,
+              "at": 999
+            },
+            {
+              "id": "mid",
+              "kind": "point",
+              "x": 450,
+              "y": 420,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "v",
+              "to": "lb",
+              "at": "each web request+0.3"
+            },
+            {
+              "from": "a",
+              "to": "lb",
+              "at": "each web request+0.3"
+            },
+            {
+              "from": "lb",
+              "to": "st",
+              "at": "Application Load Balancer+0.4"
+            }
+          ],
+          "messages": [
+            {
+              "from": "vo",
+              "icon": "request",
+              "at": "normal search",
+              "steps": [
+                {
+                  "at": "normal search+0.1",
+                  "to": "s1",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "gets through",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "gets through+0.3",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "gets through+0.9",
+                  "look": "gone",
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "from": "ao",
+              "icon": "request",
+              "at": "SQL injection",
+              "steps": [
+                {
+                  "at": "code aimed",
+                  "to": "s2",
+                  "seconds": 1.2
+                },
+                {
+                  "at": "can also block",
+                  "look": "gone",
+                  "seconds": 0.3
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Application",
+              "x": 145,
+              "y": 372,
+              "at": "Application Load Balancer"
+            },
+            {
+              "text": "Load Balancer",
+              "x": 145,
+              "y": 420,
+              "at": "Application Load Balancer"
+            },
+            {
+              "text": "WAF rules",
+              "x": 450,
+              "y": 296,
+              "at": "WAF adds rules",
+              "tone": "good"
+            },
+            {
+              "text": "Layer 7: web requests",
+              "x": 208,
+              "y": 562,
+              "at": "layer seven"
+            },
+            {
+              "text": "SQL injection",
+              "x": 785,
+              "y": 236,
+              "at": "SQL injection",
+              "until": "can also block",
+              "tone": "problem"
+            },
+            {
+              "text": "Cross-site scripting",
+              "x": 690,
+              "y": 508,
+              "at": "cross-site scripting"
+            },
+            {
+              "text": "Bad IP addresses",
+              "x": 690,
+              "y": 562,
+              "at": "bad IP addresses"
+            },
+            {
+              "text": "Whole countries",
+              "x": 690,
+              "y": 616,
+              "at": "whole countries"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 9.285,
+      "props": {
+        "title": "Where WAF attaches",
+        "diagram": {
+          "height": 830,
+          "nodes": [
+            {
+              "id": "waf",
+              "kind": "box",
+              "x": 125,
+              "y": 245,
+              "at": "attach WAF",
+              "label": "WAF rules"
+            },
+            {
+              "id": "cf",
+              "kind": "box",
+              "x": 475,
+              "y": 75,
+              "at": "CloudFront",
+              "label": " ",
+              "icon": "globe"
+            },
+            {
+              "id": "alb",
+              "kind": "box",
+              "x": 475,
+              "y": 245,
+              "at": "Application Load Balancer",
+              "label": " ",
+              "icon": "routes"
+            },
+            {
+              "id": "api",
+              "kind": "box",
+              "x": 475,
+              "y": 415,
+              "at": "API Gateway",
+              "label": " ",
+              "icon": "gateway"
+            },
+            {
+              "id": "nlb",
+              "kind": "box",
+              "x": 232,
+              "y": 640,
+              "at": "Network Load Balancer",
+              "label": " ",
+              "icon": "routes"
+            },
+            {
+              "id": "ec2",
+              "kind": "box",
+              "x": 685,
+              "y": 640,
+              "at": "EC2 instance",
+              "label": " ",
+              "icon": "rack"
+            }
+          ],
+          "edges": [
+            {
+              "from": "waf",
+              "to": "cf",
+              "at": "CloudFront+0.3"
+            },
+            {
+              "from": "waf",
+              "to": "alb",
+              "at": "Application Load Balancer+0.3"
+            },
+            {
+              "from": "waf",
+              "to": "api",
+              "at": "API Gateway+0.3"
+            }
+          ],
+          "notes": [
+            {
+              "text": "CloudFront",
+              "x": 765,
+              "y": 48,
+              "at": "CloudFront"
+            },
+            {
+              "text": "Application",
+              "x": 765,
+              "y": 194,
+              "at": "Application Load Balancer"
+            },
+            {
+              "text": "Load Balancer",
+              "x": 765,
+              "y": 242,
+              "at": "Application Load Balancer"
+            },
+            {
+              "text": "API Gateway",
+              "x": 765,
+              "y": 364,
+              "at": "API Gateway"
+            },
+            {
+              "text": "REST API",
+              "x": 765,
+              "y": 412,
+              "at": "API Gateway"
+            },
+            {
+              "text": "Network Load Balancer",
+              "x": 232,
+              "y": 718,
+              "at": "Network Load Balancer"
+            },
+            {
+              "text": "Can't attach WAF",
+              "x": 232,
+              "y": 772,
+              "at": "Network Load Balancer",
+              "tone": "problem"
+            },
+            {
+              "text": "EC2 instance",
+              "x": 685,
+              "y": 718,
+              "at": "EC2 instance"
+            },
+            {
+              "text": "Can't attach WAF",
+              "x": 685,
+              "y": 772,
+              "at": "EC2 instance",
+              "tone": "problem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 9.45,
+      "props": {
+        "title": "Shield Standard: network floods",
+        "diagram": {
+          "height": 820,
+          "nodes": [
+            {
+              "id": "tl",
+              "kind": "point",
+              "x": 130,
+              "y": 395,
+              "at": -1
+            },
+            {
+              "id": "tr",
+              "kind": "point",
+              "x": 770,
+              "y": 395,
+              "at": -1
+            },
+            {
+              "id": "bl",
+              "kind": "point",
+              "x": 130,
+              "y": 745,
+              "at": -1
+            },
+            {
+              "id": "br",
+              "kind": "point",
+              "x": 770,
+              "y": 745,
+              "at": -1
+            },
+            {
+              "id": "st",
+              "kind": "box",
+              "x": 450,
+              "y": 645,
+              "at": -1,
+              "label": "Online store",
+              "icon": "app"
+            },
+            {
+              "id": "a0",
+              "kind": "box",
+              "x": 125,
+              "y": 70,
+              "at": "SYN flood",
+              "label": "Attacker",
+              "icon": "computer"
+            },
+            {
+              "id": "a1",
+              "kind": "box",
+              "x": 450,
+              "y": 70,
+              "at": "SYN flood",
+              "label": "Attacker",
+              "icon": "computer"
+            },
+            {
+              "id": "a2",
+              "kind": "box",
+              "x": 775,
+              "y": 70,
+              "at": "SYN flood",
+              "label": "Attacker",
+              "icon": "computer"
+            },
+            {
+              "id": "o0",
+              "kind": "point",
+              "x": 125,
+              "y": 174,
+              "at": 999
+            },
+            {
+              "id": "o1",
+              "kind": "point",
+              "x": 450,
+              "y": 174,
+              "at": 999
+            },
+            {
+              "id": "o2",
+              "kind": "point",
+              "x": 775,
+              "y": 174,
+              "at": 999
+            },
+            {
+              "id": "p0",
+              "kind": "point",
+              "x": 170,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p1",
+              "kind": "point",
+              "x": 380,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p2",
+              "kind": "point",
+              "x": 590,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p3",
+              "kind": "point",
+              "x": 240,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p4",
+              "kind": "point",
+              "x": 450,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p5",
+              "kind": "point",
+              "x": 660,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p6",
+              "kind": "point",
+              "x": 310,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p7",
+              "kind": "point",
+              "x": 520,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p8",
+              "kind": "point",
+              "x": 730,
+              "y": 360,
+              "at": 999
+            },
+            {
+              "id": "p9",
+              "kind": "point",
+              "x": 170,
+              "y": 292,
+              "at": 999
+            },
+            {
+              "id": "p10",
+              "kind": "point",
+              "x": 380,
+              "y": 292,
+              "at": 999
+            },
+            {
+              "id": "p11",
+              "kind": "point",
+              "x": 590,
+              "y": 292,
+              "at": 999
+            },
+            {
+              "id": "p12",
+              "kind": "point",
+              "x": 240,
+              "y": 292,
+              "at": 999
+            },
+            {
+              "id": "p13",
+              "kind": "point",
+              "x": 450,
+              "y": 292,
+              "at": 999
+            },
+            {
+              "id": "p14",
+              "kind": "point",
+              "x": 660,
+              "y": 292,
+              "at": 999
+            },
+            {
+              "id": "p15",
+              "kind": "point",
+              "x": 310,
+              "y": 292,
+              "at": 999
+            },
+            {
+              "id": "p16",
+              "kind": "point",
+              "x": 520,
+              "y": 292,
+              "at": 999
+            },
+            {
+              "id": "p17",
+              "kind": "point",
+              "x": 730,
+              "y": 292,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "tl",
+              "to": "tr",
+              "at": -1
+            },
+            {
+              "from": "tl",
+              "to": "bl",
+              "at": -1
+            },
+            {
+              "from": "tr",
+              "to": "br",
+              "at": -1
+            },
+            {
+              "from": "bl",
+              "to": "br",
+              "at": -1
+            }
+          ],
+          "messages": [
+            {
+              "from": "o0",
+              "icon": "plug",
+              "at": "piles of connections+0.00",
+              "steps": [
+                {
+                  "at": "piles of connections+0.00",
+                  "to": "p0",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "plug",
+              "at": "piles of connections+0.11",
+              "steps": [
+                {
+                  "at": "piles of connections+0.11",
+                  "to": "p1",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "plug",
+              "at": "piles of connections+0.22",
+              "steps": [
+                {
+                  "at": "piles of connections+0.22",
+                  "to": "p2",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o0",
+              "icon": "plug",
+              "at": "piles of connections+0.33",
+              "steps": [
+                {
+                  "at": "piles of connections+0.33",
+                  "to": "p3",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "plug",
+              "at": "piles of connections+0.44",
+              "steps": [
+                {
+                  "at": "piles of connections+0.44",
+                  "to": "p4",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "plug",
+              "at": "piles of connections+0.55",
+              "steps": [
+                {
+                  "at": "piles of connections+0.55",
+                  "to": "p5",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o0",
+              "icon": "plug",
+              "at": "piles of connections+0.66",
+              "steps": [
+                {
+                  "at": "piles of connections+0.66",
+                  "to": "p6",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "plug",
+              "at": "piles of connections+0.77",
+              "steps": [
+                {
+                  "at": "piles of connections+0.77",
+                  "to": "p7",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "plug",
+              "at": "piles of connections+0.88",
+              "steps": [
+                {
+                  "at": "piles of connections+0.88",
+                  "to": "p8",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o0",
+              "icon": "plug",
+              "at": "piles of connections+0.99",
+              "steps": [
+                {
+                  "at": "piles of connections+0.99",
+                  "to": "p9",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "plug",
+              "at": "piles of connections+1.10",
+              "steps": [
+                {
+                  "at": "piles of connections+1.10",
+                  "to": "p10",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "plug",
+              "at": "piles of connections+1.21",
+              "steps": [
+                {
+                  "at": "piles of connections+1.21",
+                  "to": "p11",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o0",
+              "icon": "plug",
+              "at": "piles of connections+1.32",
+              "steps": [
+                {
+                  "at": "piles of connections+1.32",
+                  "to": "p12",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "plug",
+              "at": "piles of connections+1.43",
+              "steps": [
+                {
+                  "at": "piles of connections+1.43",
+                  "to": "p13",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "plug",
+              "at": "piles of connections+1.54",
+              "steps": [
+                {
+                  "at": "piles of connections+1.54",
+                  "to": "p14",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o0",
+              "icon": "plug",
+              "at": "piles of connections+1.65",
+              "steps": [
+                {
+                  "at": "piles of connections+1.65",
+                  "to": "p15",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "plug",
+              "at": "piles of connections+1.76",
+              "steps": [
+                {
+                  "at": "piles of connections+1.76",
+                  "to": "p16",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "plug",
+              "at": "piles of connections+1.87",
+              "steps": [
+                {
+                  "at": "piles of connections+1.87",
+                  "to": "p17",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "blocks",
+                  "look": "lost",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "o0",
+              "icon": "plug",
+              "at": "blocks+0.90",
+              "steps": [
+                {
+                  "at": "blocks+0.90",
+                  "to": "p3",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "blocks+1.50",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "plug",
+              "at": "blocks+1.02",
+              "steps": [
+                {
+                  "at": "blocks+1.02",
+                  "to": "p4",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "blocks+1.62",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "plug",
+              "at": "blocks+1.14",
+              "steps": [
+                {
+                  "at": "blocks+1.14",
+                  "to": "p5",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "blocks+1.74",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "o0",
+              "icon": "plug",
+              "at": "blocks+1.30",
+              "steps": [
+                {
+                  "at": "blocks+1.30",
+                  "to": "p6",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "blocks+1.90",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "o1",
+              "icon": "plug",
+              "at": "blocks+1.42",
+              "steps": [
+                {
+                  "at": "blocks+1.42",
+                  "to": "p7",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "blocks+2.02",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "o2",
+              "icon": "plug",
+              "at": "blocks+1.54",
+              "steps": [
+                {
+                  "at": "blocks+1.54",
+                  "to": "p8",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "blocks+2.14",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Shield Standard",
+              "x": 450,
+              "y": 412,
+              "at": -1,
+              "tone": "good"
+            },
+            {
+              "text": "Layers 3 and 4: network",
+              "x": 450,
+              "y": 468,
+              "at": "layers three and four"
+            },
+            {
+              "text": "Already on",
+              "x": 290,
+              "y": 765,
+              "at": "already on",
+              "tone": "good"
+            },
+            {
+              "text": "Free",
+              "x": 610,
+              "y": 765,
+              "at": "free",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/05.wav",
+      "durationSeconds": 12.03,
+      "props": {
+        "title": "HTTP flood? Use WAF",
+        "diagram": {
+          "height": 840,
+          "nodes": [
+            {
+              "id": "lb",
+              "kind": "box",
+              "x": 450,
+              "y": 420,
+              "at": -1,
+              "states": [
+                {
+                  "at": -1,
+                  "state": "busy"
+                }
+              ],
+              "icon": "routes"
+            },
+            {
+              "id": "st",
+              "kind": "box",
+              "x": 450,
+              "y": 760,
+              "at": -1,
+              "label": "Online store",
+              "icon": "app"
+            },
+            {
+              "id": "mid",
+              "kind": "point",
+              "x": 450,
+              "y": 420,
+              "at": 999
+            },
+            {
+              "id": "v",
+              "kind": "point",
+              "x": 740,
+              "y": 100,
+              "at": "Other visitors"
+            },
+            {
+              "id": "sv",
+              "kind": "point",
+              "x": 597,
+              "y": 258,
+              "at": 999
+            },
+            {
+              "id": "c0",
+              "kind": "point",
+              "x": 60,
+              "y": 100,
+              "at": "HTTP flood"
+            },
+            {
+              "id": "s0",
+              "kind": "point",
+              "x": 252,
+              "y": 258,
+              "at": 999
+            },
+            {
+              "id": "c1",
+              "kind": "point",
+              "x": 180,
+              "y": 100,
+              "at": "HTTP flood"
+            },
+            {
+              "id": "s1",
+              "kind": "point",
+              "x": 313,
+              "y": 258,
+              "at": 999
+            },
+            {
+              "id": "c2",
+              "kind": "point",
+              "x": 300,
+              "y": 100,
+              "at": "HTTP flood"
+            },
+            {
+              "id": "s2",
+              "kind": "point",
+              "x": 374,
+              "y": 258,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "lb",
+              "to": "st",
+              "at": -1
+            },
+            {
+              "from": "v",
+              "to": "lb",
+              "at": "Other visitors+0.2"
+            },
+            {
+              "from": "c0",
+              "to": "lb",
+              "at": "HTTP flood"
+            },
+            {
+              "from": "c1",
+              "to": "lb",
+              "at": "HTTP flood"
+            },
+            {
+              "from": "c2",
+              "to": "lb",
+              "at": "HTTP flood"
+            }
+          ],
+          "messages": [
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "made of web requests+0.00",
+              "steps": [
+                {
+                  "at": "made of web requests+0.00",
+                  "to": "s0",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+0.45",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+0.75",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.25",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "made of web requests+0.60",
+              "steps": [
+                {
+                  "at": "made of web requests+0.60",
+                  "to": "s0",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.05",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+1.35",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.85",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "made of web requests+1.20",
+              "steps": [
+                {
+                  "at": "made of web requests+1.20",
+                  "to": "s0",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.65",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+1.95",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+2.45",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "counts requests+0.00",
+              "steps": [
+                {
+                  "at": "counts requests+0.00",
+                  "to": "s0",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "counts requests+0.45",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "counts requests+0.75",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "counts requests+1.25",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "too many-0.60",
+              "steps": [
+                {
+                  "at": "too many-0.60",
+                  "to": "s0",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many-0.05",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "too many-0.05",
+              "steps": [
+                {
+                  "at": "too many-0.05",
+                  "to": "s0",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+0.50",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "too many+0.50",
+              "steps": [
+                {
+                  "at": "too many+0.50",
+                  "to": "s0",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+1.05",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "too many+1.05",
+              "steps": [
+                {
+                  "at": "too many+1.05",
+                  "to": "s0",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+1.60",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "request",
+              "at": "too many+1.60",
+              "steps": [
+                {
+                  "at": "too many+1.60",
+                  "to": "s0",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+2.15",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "made of web requests+0.20",
+              "steps": [
+                {
+                  "at": "made of web requests+0.20",
+                  "to": "s1",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+0.65",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+0.95",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.45",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "made of web requests+0.80",
+              "steps": [
+                {
+                  "at": "made of web requests+0.80",
+                  "to": "s1",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.25",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+1.55",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+2.05",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "made of web requests+1.40",
+              "steps": [
+                {
+                  "at": "made of web requests+1.40",
+                  "to": "s1",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.85",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+2.15",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+2.65",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "counts requests+0.20",
+              "steps": [
+                {
+                  "at": "counts requests+0.20",
+                  "to": "s1",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "counts requests+0.65",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "counts requests+0.95",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "counts requests+1.45",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "too many-0.42",
+              "steps": [
+                {
+                  "at": "too many-0.42",
+                  "to": "s1",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+0.13",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "too many+0.13",
+              "steps": [
+                {
+                  "at": "too many+0.13",
+                  "to": "s1",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+0.68",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "too many+0.68",
+              "steps": [
+                {
+                  "at": "too many+0.68",
+                  "to": "s1",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+1.23",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "too many+1.23",
+              "steps": [
+                {
+                  "at": "too many+1.23",
+                  "to": "s1",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+1.78",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c1",
+              "icon": "request",
+              "at": "too many+1.78",
+              "steps": [
+                {
+                  "at": "too many+1.78",
+                  "to": "s1",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+2.33",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "made of web requests+0.40",
+              "steps": [
+                {
+                  "at": "made of web requests+0.40",
+                  "to": "s2",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+0.85",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+1.15",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.65",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "made of web requests+1.00",
+              "steps": [
+                {
+                  "at": "made of web requests+1.00",
+                  "to": "s2",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+1.45",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+1.75",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+2.25",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "made of web requests+1.60",
+              "steps": [
+                {
+                  "at": "made of web requests+1.60",
+                  "to": "s2",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+2.05",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "made of web requests+2.35",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "made of web requests+2.85",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "counts requests+0.40",
+              "steps": [
+                {
+                  "at": "counts requests+0.40",
+                  "to": "s2",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "counts requests+0.85",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "counts requests+1.15",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "counts requests+1.65",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "too many-0.24",
+              "steps": [
+                {
+                  "at": "too many-0.24",
+                  "to": "s2",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+0.31",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "too many+0.31",
+              "steps": [
+                {
+                  "at": "too many+0.31",
+                  "to": "s2",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+0.86",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "too many+0.86",
+              "steps": [
+                {
+                  "at": "too many+0.86",
+                  "to": "s2",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+1.41",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "too many+1.41",
+              "steps": [
+                {
+                  "at": "too many+1.41",
+                  "to": "s2",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+1.96",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "c2",
+              "icon": "request",
+              "at": "too many+1.96",
+              "steps": [
+                {
+                  "at": "too many+1.96",
+                  "to": "s2",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "too many+2.51",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "v",
+              "icon": "request",
+              "at": "visitors-0.05",
+              "steps": [
+                {
+                  "at": "visitors-0.05",
+                  "to": "sv",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "visitors+0.40",
+                  "to": "mid",
+                  "seconds": 0.3
+                },
+                {
+                  "at": "visitors+0.70",
+                  "to": "st",
+                  "seconds": 0.45
+                },
+                {
+                  "at": "visitors+1.20",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "c0",
+              "icon": "computer",
+              "at": "HTTP flood",
+              "steps": [],
+              "tone": "other"
+            },
+            {
+              "from": "c1",
+              "icon": "computer",
+              "at": "HTTP flood",
+              "steps": [],
+              "tone": "other"
+            },
+            {
+              "from": "c2",
+              "icon": "computer",
+              "at": "HTTP flood",
+              "steps": [],
+              "tone": "other"
+            },
+            {
+              "from": "v",
+              "icon": "computer",
+              "at": "Other visitors",
+              "steps": [],
+              "tone": "other"
+            }
+          ],
+          "notes": [
+            {
+              "text": "Application",
+              "x": 145,
+              "y": 372,
+              "at": -1
+            },
+            {
+              "text": "Load Balancer",
+              "x": 145,
+              "y": 420,
+              "at": -1
+            },
+            {
+              "text": "WAF rules",
+              "x": 450,
+              "y": 296,
+              "at": -1,
+              "until": "rate-based rule",
+              "tone": "good"
+            },
+            {
+              "text": "Rate-based rule",
+              "x": 450,
+              "y": 296,
+              "at": "rate-based rule",
+              "tone": "good"
+            },
+            {
+              "text": "Senders",
+              "x": 180,
+              "y": 5,
+              "at": "HTTP flood"
+            },
+            {
+              "text": "Visitor",
+              "x": 740,
+              "y": 5,
+              "at": "Other visitors"
+            },
+            {
+              "text": "Layer 7",
+              "x": 690,
+              "y": 393,
+              "at": "layer seven"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/06.wav",
+      "durationSeconds": 10.53,
+      "props": {
+        "left": {
+          "heading": "Shield Standard",
+          "points": [
+            "Free",
+            "Automatic"
+          ]
+        },
+        "right": {
+          "heading": "Shield Advanced",
+          "points": [
+            "About $3,000 a month",
+            "One-year commitment",
+            "Response team, with the right support plan",
+            "Can request credits after an attack"
+          ]
+        },
+        "cues": [
+          "Shield Standard",
+          "free",
+          "automatic",
+          "Shield Advanced",
+          "about three thousand",
+          "one-year commitment",
+          "response team",
+          "request credits"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/07.wav",
+      "durationSeconds": 13.005,
+      "props": {
+        "title": "Which one?",
+        "picks": [
+          {
+            "when": "Malicious web requests",
+            "use": "WAF"
+          },
+          {
+            "when": "Common network floods",
+            "use": "Shield Standard"
+          },
+          {
+            "when": "An outage would cost more than the bill",
+            "use": "Advanced"
+          }
+        ],
+        "cues": [
+          "malicious web requests",
+          "WAF#2",
+          "network floods",
+          "Shield Standard",
+          "outage",
+          "Shield Advanced"
+        ]
+      }
+    }
+  ]
+}
