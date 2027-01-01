@@ -39,7 +39,7 @@ ONES = "zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 # Whisper writes "30" for "thirty". Spacing is dropped when comparing, so 21 is "twentyone".
 DIGITS = {str(n): ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "") for n in range(100)}
-SOUNDS_LIKE = {"rights": "writes", "sin": "syn"}  # Whisper's spelling of words that sound exactly like the script's
+SOUNDS_LIKE = {"rights": "writes", "queue": "q", "queues": "qs", "sin": "syn"}  # Whisper's spelling of words that sound exactly like the script's
 CAPTIONED = {"cider": "CIDR"}  # words respelled so the voice says them right; captions show the real spelling
 ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")  # "10.0.0.0"
 THOUSANDS = re.compile(r"\$(\d{1,3}),000\b(?!,)")  # "$3,000"
