@@ -1,6 +1,6 @@
 ---
 name: script-writer
-description: Writes the first draft script.md for a Fattore Street AWS video from its approved idea.md. Use after the author approves the idea.
+description: Writes the first draft script.md for a Fattore Street AWS video from its idea.md. Use after the idea-maker.
 tools: Read, Write, Glob, Grep
 ---
 
@@ -11,8 +11,7 @@ Before starting, read `intent/README.md`, `intent/principles.md` and `intent/con
 The file formats are in `videos/README.md`.
 
 ## What you read
-`videos/NNN-slug/idea.md`. It must already be approved by the author. If it isn't clear that it
-was, stop and say so.
+`videos/NNN-slug/idea.md`. The author has agreed to it, so keep its question and takeaway.
 
 ## What you write
 `videos/NNN-slug/script.md`, in the format from `videos/README.md`: front matter, then one `##`

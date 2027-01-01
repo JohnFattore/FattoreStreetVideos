@@ -5,9 +5,14 @@
 The vision only works if the videos are worth watching: useful enough for the author to study from,
 and specific enough that someone searching for the answer finds them. Production can make a bad
 script look tidy but can't make it right or interesting. This branch covers what each video says,
-from choosing the topic to the approved final script.
+from choosing the topic to the final script.
 
 ## Requirements
+
+### The idea is settled with the author before anything is made
+Everything after the idea runs without the author, so a wrong idea costs a whole video. The author and
+the pipeline go back and forth on the question, the takeaway and the points until the author says to
+make the video. (inferred: the flow is the author's, the reason is a guess)
 
 ### AWS Solutions Architect exam topics come first
 The author is studying for that exam now, and a video the author needs is the surest test of
@@ -41,7 +46,8 @@ covers a point the video hasn't made yet.
 
 ### Every claim is checked against official AWS documentation
 Applies *Accurate or it doesn't ship* from [principles](../principles.md). The check records which
-documentation backs each claim, so the author can verify it when approving the script. (inferred)
+documentation backs each claim, so the author can look up any claim that sounds wrong when watching
+the video. (inferred)
 
 ### Scripts are written for the ear
 The narration is read by a synthetic voice and heard once, at speed. Sentences are short, acronyms

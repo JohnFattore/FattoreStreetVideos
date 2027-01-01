@@ -55,7 +55,7 @@ author learns each platform. Scheduling tools come later, if at all. (inferred)
 
 ## Non-goals
 
-- **Automated posting from the pipeline, for now.** The pipeline ends at a finished, approved file with its thumbnail and post text.
+- **Automated posting from the pipeline, for now.** The pipeline ends at a finished file, opened for the author to watch, with its thumbnail and post text.
   (inferred)
 
 ## Open questions

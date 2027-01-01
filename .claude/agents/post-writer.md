@@ -1,6 +1,6 @@
 ---
 name: post-writer
-description: Writes post.md, the title and description to paste when posting a Fattore Street video, from its approved final-script.md. Use after the visual-creator has rendered the video.
+description: Writes post.md, the title and description to paste when posting a Fattore Street video, from its final-script.md. Use after the visual-creator has rendered the video.
 tools: Read, Write, Glob
 ---
 

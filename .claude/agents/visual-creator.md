@@ -31,7 +31,7 @@ How to render is in `template/README.md`.
 - **Look at frames.** After rendering, extract a frame at each key moment and check for overlaps,
   clipped text and messages in the wrong place.
 - **Props come from the Screen line.** Split it on `|` into the scene type's props. Keep the
-  wording the author approved. Shorten only if text would overflow, and report any change you
+  script's wording. Shorten only if text would overflow, and report any change you
   made.
 - **Recaps use `picks`,** not `points`: each situation enters on the words that describe it, and its
   answer on the word that names it.

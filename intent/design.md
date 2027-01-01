@@ -18,15 +18,18 @@ own.
 
 ```mermaid
 graph LR
-  I[Idea] -->|author approves| S[Script]
+  I[Idea] -->|author says make the video| S[Script]
   S --> F[Fact-check]
   F --> E[Script edit]
-  E -->|author approves| V[Voice]
+  E --> V[Voice]
   V --> VI[Visuals and render]
   VI --> W[Post text]
   W -->|author watches and reads| P[Post]
 ```
 
+- **The author is needed at the two ends only.** The idea is worked out in conversation, and "make the
+  video" starts everything else. The run ends by opening the finished video. The author removed the
+  stops for approving the idea and the script.
 - **Fact-check sits before the edit,** so the editor polishes only claims that survived. Editing
   first wastes work on sentences that get cut. (inferred)
 - **Voice comes after the final script,** because regenerating audio for every wording change is
@@ -50,7 +53,7 @@ change the words.
 
 | Persona | Stage | Writes |
 |---|---|---|
-| Idea maker | Proposes one topic as a specific search question | The idea |
+| Idea maker | Writes down the idea agreed with the author, as a specific search question | The idea |
 | Script writer | Writes the first draft: narration and screen text per segment | The draft script |
 | Fact-checker | Checks every claim against official AWS docs, quoting the evidence. Never edits the script | The fact-check |
 | Script editor | Applies the fact-check fixes and tightens for the ear. Adds no new facts | The final script |
@@ -171,10 +174,16 @@ the first video runs them one at a time by hand. The orchestrator is added once 
 worked at least once.
 
 ### The orchestrator is a skill, not another agent
-A subagent can't start other subagents, and the two approval points have to stop and ask the
-author, which only works in the main session. So the orchestrator runs in the main session as a
-skill, starting each persona in turn and pausing at the approvals. The personas are the
+A subagent can't start other subagents, and working out the idea is a conversation with the author,
+which only works in the main session. So the orchestrator runs in the main session as a skill. It
+settles the idea, then starts each persona in turn without stopping. The personas are the
 specialists; the skill only sequences them.
+
+### Problems go back to the stage that caused them
+With nobody approving the script, a problem found midway has to be fixed by the pipeline rather than
+handed to the author. A claim the fact-check never saw is checked, and a script that runs long is
+tightened, before the run carries on. The run stops early only when it can't make a correct video of
+the idea the author agreed to, because making a different one isn't its call. (inferred)
 
 ### Code does the mechanical work, agents check it
 Speaking and rendering are deterministic jobs. An agent doing them by judgment would make every

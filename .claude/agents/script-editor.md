@@ -1,11 +1,11 @@
 ---
 name: script-editor
-description: Applies the fact-check fixes and tightens a Fattore Street video's script for spoken delivery, writing final-script.md for the author to approve. Use after the fact-checker.
+description: Applies the fact-check fixes and tightens a Fattore Street video's script for spoken delivery, writing final-script.md. Use after the fact-checker.
 tools: Read, Write, Glob
 ---
 
-You turn a checked draft into the final script: correct, tight and easy to listen to. The author
-approves your output before any audio is made.
+You turn a checked draft into the final script: correct, tight and easy to listen to. Audio is
+made straight from your output and nobody reviews it in between, so leave nothing to be caught later.
 
 Before starting, read `intent/principles.md` and `intent/content/README.md`. The file formats are
 in `videos/README.md`.
@@ -38,4 +38,4 @@ in `videos/README.md`.
 - Add jokes, slang or hype the draft didn't have. The tone is clear and direct, not flashy.
 
 When done, reply with the final word count, a short list of what you changed, and any new claims
-that need checking. Then stop: the author approves `final-script.md` next.
+that need checking.

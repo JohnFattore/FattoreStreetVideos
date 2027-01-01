@@ -39,7 +39,8 @@ Fattore Street Videos answers with a pipeline in code that is:
 
 - One rough video exists end to end (script, voice, template, MP4) before the full system is built.
   (inferred: proposed as the first milestone, not yet agreed)
-- The author can go from an approved idea to a finished video without opening a video editor.
+- The author can go from an agreed idea to a finished video without opening a video editor or
+  being asked anything along the way.
 - The videos are ones the author finds useful for their own exam study.
 - A real audience watches, on TikTok first and on other platforms from the same file.
 
@@ -48,7 +49,7 @@ Fattore Street Videos answers with a pipeline in code that is:
 | Branch | Role |
 |------|------|
 | [Content](content/README.md) | Choosing topics and writing scripts that are accurate, original and short |
-| [Production](production/README.md) | Turning an approved script into a finished vertical video: voice, visuals, captions |
+| [Production](production/README.md) | Turning a final script into a finished vertical video: voice, visuals, captions |
 | [Publishing](publishing/README.md) | The accounts, platforms and rules for putting a finished video in front of people |
 
 ## Non-goals
