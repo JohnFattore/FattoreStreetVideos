@@ -1,0 +1,1318 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 7.86,
+      "props": {
+        "title": "Aurora Multi⁠-⁠AZ vs read replicas",
+        "subtitle": "Do you need both?",
+        "cues": [
+          "Do you need"
+        ],
+        "diagram": {
+          "height": 215,
+          "nodes": [
+            {
+              "id": "s",
+              "kind": "box",
+              "x": 125,
+              "y": 140,
+              "label": "Standby",
+              "at": "two copies",
+              "icon": "database"
+            },
+            {
+              "id": "r",
+              "kind": "box",
+              "x": 395,
+              "y": 140,
+              "label": "Read replica",
+              "at": "two copies+0.2",
+              "icon": "database"
+            },
+            {
+              "id": "a",
+              "kind": "box",
+              "x": 765,
+              "y": 140,
+              "label": "Replica",
+              "at": "one replica",
+              "icon": "database"
+            }
+          ],
+          "notes": [
+            {
+              "text": "RDS",
+              "x": 260,
+              "y": -10,
+              "at": "RDS"
+            },
+            {
+              "text": "Aurora",
+              "x": 765,
+              "y": -10,
+              "at": "Aurora#2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 13.905,
+      "props": {
+        "title": "RDS: two jobs, two copies",
+        "diagram": {
+          "height": 820,
+          "nodes": [
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 450,
+              "y": 75,
+              "label": "Order service",
+              "at": "order service",
+              "icon": "app"
+            },
+            {
+              "id": "p",
+              "kind": "box",
+              "x": 450,
+              "y": 410,
+              "label": "Primary",
+              "at": "RDS database",
+              "icon": "database"
+            },
+            {
+              "id": "s",
+              "kind": "box",
+              "x": 125,
+              "y": 620,
+              "label": "Standby",
+              "at": "standby",
+              "icon": "database"
+            },
+            {
+              "id": "r",
+              "kind": "box",
+              "x": 775,
+              "y": 620,
+              "label": "Read replica",
+              "at": "read replica",
+              "icon": "database"
+            },
+            {
+              "id": "o",
+              "kind": "point",
+              "x": 538,
+              "y": 222,
+              "at": 999
+            },
+            {
+              "id": "in",
+              "kind": "point",
+              "x": 709,
+              "y": 510,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "app",
+              "to": "p"
+            },
+            {
+              "from": "p",
+              "to": "s",
+              "at": "copy"
+            },
+            {
+              "from": "p",
+              "to": "r",
+              "at": "copy#2"
+            },
+            {
+              "from": "app",
+              "to": "r",
+              "at": "that does"
+            }
+          ],
+          "messages": [
+            {
+              "from": "o",
+              "icon": "read",
+              "at": "that does",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "that does",
+                  "to": "in",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "that does+0.8",
+                  "to": "in",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "o",
+              "icon": "read",
+              "at": "that does+1.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "that does+1.1",
+                  "to": "in",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "that does+1.9",
+                  "to": "in",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "o",
+              "icon": "read",
+              "at": "that does+2.2",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "that does+2.2",
+                  "to": "in",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "that does+3.0",
+                  "to": "in",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Classic Multi⁠-⁠AZ",
+              "x": 125,
+              "y": 705,
+              "at": "standby"
+            },
+            {
+              "text": "Takes over",
+              "x": 125,
+              "y": 762,
+              "at": "takes over",
+              "tone": "good"
+            },
+            {
+              "text": "Serves reads",
+              "x": 775,
+              "y": 705,
+              "at": "that does",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 19.92,
+      "props": {
+        "title": "Aurora: one replica, both jobs",
+        "diagram": {
+          "height": 815,
+          "nodes": [
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 125,
+              "y": 75,
+              "label": "Order service",
+              "at": "order service",
+              "icon": "app"
+            },
+            {
+              "id": "p",
+              "kind": "box",
+              "x": 125,
+              "y": 430,
+              "label": "Primary",
+              "at": "primary",
+              "icon": "database"
+            },
+            {
+              "id": "r",
+              "kind": "box",
+              "x": 700,
+              "y": 430,
+              "label": "Replica",
+              "at": "replica",
+              "icon": "database"
+            },
+            {
+              "id": "epl",
+              "kind": "point",
+              "x": 510,
+              "y": 75,
+              "at": "one address"
+            },
+            {
+              "id": "epb",
+              "kind": "point",
+              "x": 700,
+              "y": 130,
+              "at": "That leads"
+            },
+            {
+              "id": "pv",
+              "kind": "point",
+              "x": 125,
+              "y": 620,
+              "at": "same storage"
+            },
+            {
+              "id": "rv",
+              "kind": "point",
+              "x": 700,
+              "y": 620,
+              "at": "same storage"
+            },
+            {
+              "id": "wo",
+              "kind": "point",
+              "x": 125,
+              "y": 175,
+              "at": 999
+            },
+            {
+              "id": "pt",
+              "kind": "point",
+              "x": 125,
+              "y": 330,
+              "at": 999
+            },
+            {
+              "id": "ro",
+              "kind": "point",
+              "x": 282,
+              "y": 75,
+              "at": 999
+            },
+            {
+              "id": "rw",
+              "kind": "point",
+              "x": 467,
+              "y": 75,
+              "at": 999
+            },
+            {
+              "id": "ec",
+              "kind": "point",
+              "x": 700,
+              "y": 75,
+              "at": 999
+            },
+            {
+              "id": "rt",
+              "kind": "point",
+              "x": 700,
+              "y": 330,
+              "at": 999
+            },
+            {
+              "id": "v0",
+              "kind": "point",
+              "x": 15,
+              "y": 620,
+              "at": "share"
+            },
+            {
+              "id": "v1",
+              "kind": "point",
+              "x": 885,
+              "y": 620,
+              "at": "share"
+            },
+            {
+              "id": "v2",
+              "kind": "point",
+              "x": 885,
+              "y": 800,
+              "at": "share"
+            },
+            {
+              "id": "v3",
+              "kind": "point",
+              "x": 15,
+              "y": 800,
+              "at": "share"
+            },
+            {
+              "id": "e0",
+              "kind": "point",
+              "x": 510,
+              "y": 20,
+              "at": "one address"
+            },
+            {
+              "id": "e1",
+              "kind": "point",
+              "x": 890,
+              "y": 20,
+              "at": "one address"
+            },
+            {
+              "id": "e2",
+              "kind": "point",
+              "x": 890,
+              "y": 130,
+              "at": "one address"
+            },
+            {
+              "id": "e3",
+              "kind": "point",
+              "x": 510,
+              "y": 130,
+              "at": "one address"
+            }
+          ],
+          "edges": [
+            {
+              "from": "v0",
+              "to": "v1",
+              "at": "share"
+            },
+            {
+              "from": "v1",
+              "to": "v2",
+              "at": "share"
+            },
+            {
+              "from": "v2",
+              "to": "v3",
+              "at": "share"
+            },
+            {
+              "from": "v3",
+              "to": "v0",
+              "at": "share"
+            },
+            {
+              "from": "e0",
+              "to": "e1",
+              "at": "one address"
+            },
+            {
+              "from": "e1",
+              "to": "e2",
+              "at": "one address"
+            },
+            {
+              "from": "e2",
+              "to": "e3",
+              "at": "one address"
+            },
+            {
+              "from": "e3",
+              "to": "e0",
+              "at": "one address"
+            },
+            {
+              "from": "p",
+              "to": "pv",
+              "at": "same storage"
+            },
+            {
+              "from": "r",
+              "to": "rv",
+              "at": "same storage"
+            },
+            {
+              "from": "app",
+              "to": "p",
+              "at": "sends writes"
+            },
+            {
+              "from": "app",
+              "to": "epl",
+              "at": "one address"
+            },
+            {
+              "from": "epb",
+              "to": "r",
+              "at": "That leads"
+            }
+          ],
+          "messages": [
+            {
+              "from": "wo",
+              "icon": "write",
+              "at": "sends writes+0.1",
+              "steps": [
+                {
+                  "at": "sends writes+0.2",
+                  "to": "pt",
+                  "seconds": 0.55
+                },
+                {
+                  "at": "to the primary+0.3",
+                  "to": "pv",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "to the primary+1.05",
+                  "to": "pv",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "ro",
+              "icon": "read",
+              "at": "to one address",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "one address+0.5",
+                  "to": "rw",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "That leads+0.3",
+                  "to": "ec",
+                  "seconds": 0.4
+                },
+                {
+                  "at": "to your replica",
+                  "to": "rt",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "to your replica+0.7",
+                  "to": "rt",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "ro",
+              "icon": "read",
+              "at": "the connections",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "the connections",
+                  "to": "ec",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "the connections+0.5",
+                  "to": "rt",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "the connections+1.15",
+                  "to": "rt",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "ro",
+              "icon": "read",
+              "at": "serves reads",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "serves reads",
+                  "to": "ec",
+                  "seconds": 0.5
+                },
+                {
+                  "at": "serves reads+0.5",
+                  "to": "rt",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "serves reads+1.15",
+                  "to": "rt",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Shared storage",
+              "x": 450,
+              "y": 682,
+              "at": "same storage"
+            },
+            {
+              "text": "                        ",
+              "x": 700,
+              "y": 53,
+              "at": "one address"
+            },
+            {
+              "text": "Reader endpoint",
+              "x": 700,
+              "y": 47,
+              "at": "one address"
+            },
+            {
+              "text": "writes",
+              "x": 220,
+              "y": 215,
+              "at": "sends writes"
+            },
+            {
+              "text": "reads",
+              "x": 380,
+              "y": -5,
+              "at": "sends reads"
+            },
+            {
+              "text": "Serves reads",
+              "x": 434,
+              "y": 375,
+              "at": "serves reads",
+              "tone": "good"
+            },
+            {
+              "text": "Takes over",
+              "x": 434,
+              "y": 435,
+              "at": "takes over",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 15.435,
+      "props": {
+        "title": "Where the replica sits",
+        "diagram": {
+          "height": 865,
+          "nodes": [
+            {
+              "id": "p",
+              "kind": "box",
+              "x": 154,
+              "y": 190,
+              "label": "Primary",
+              "at": "each database",
+              "icon": "database",
+              "states": [
+                {
+                  "at": "both can",
+                  "state": "down"
+                },
+                {
+                  "at": "Put it in",
+                  "state": "ok"
+                },
+                {
+                  "at": "and the replica+0.3",
+                  "state": "down"
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "kind": "box",
+              "x": 154,
+              "y": 440,
+              "label": "Replica",
+              "at": "the replica in",
+              "icon": "database",
+              "states": [
+                {
+                  "at": "both can",
+                  "state": "down"
+                },
+                {
+                  "at": "Put it in",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "kind": "box",
+              "x": 450,
+              "y": 190,
+              "label": "Replica",
+              "at": "another zone",
+              "icon": "database"
+            },
+            {
+              "id": "top0",
+              "kind": "point",
+              "x": 6,
+              "y": 12,
+              "at": "where"
+            },
+            {
+              "id": "top1",
+              "kind": "point",
+              "x": 302,
+              "y": 12,
+              "at": "where"
+            },
+            {
+              "id": "top2",
+              "kind": "point",
+              "x": 598,
+              "y": 12,
+              "at": "where"
+            },
+            {
+              "id": "top3",
+              "kind": "point",
+              "x": 894,
+              "y": 12,
+              "at": "where"
+            },
+            {
+              "id": "bot0",
+              "kind": "point",
+              "x": 6,
+              "y": 850,
+              "at": "where"
+            },
+            {
+              "id": "bot1",
+              "kind": "point",
+              "x": 302,
+              "y": 850,
+              "at": "where"
+            },
+            {
+              "id": "bot2",
+              "kind": "point",
+              "x": 598,
+              "y": 850,
+              "at": "where"
+            },
+            {
+              "id": "bot3",
+              "kind": "point",
+              "x": 894,
+              "y": 850,
+              "at": "where"
+            },
+            {
+              "id": "v0",
+              "kind": "point",
+              "x": 45,
+              "y": 650,
+              "at": "storage"
+            },
+            {
+              "id": "v1",
+              "kind": "point",
+              "x": 855,
+              "y": 650,
+              "at": "storage"
+            },
+            {
+              "id": "v2",
+              "kind": "point",
+              "x": 855,
+              "y": 800,
+              "at": "storage"
+            },
+            {
+              "id": "v3",
+              "kind": "point",
+              "x": 45,
+              "y": 800,
+              "at": "storage"
+            }
+          ],
+          "edges": [
+            {
+              "from": "top0",
+              "to": "bot0",
+              "at": "where"
+            },
+            {
+              "from": "top1",
+              "to": "bot1",
+              "at": "where"
+            },
+            {
+              "from": "top2",
+              "to": "bot2",
+              "at": "where"
+            },
+            {
+              "from": "top3",
+              "to": "bot3",
+              "at": "where"
+            },
+            {
+              "from": "top0",
+              "to": "top1",
+              "at": "where"
+            },
+            {
+              "from": "bot0",
+              "to": "bot1",
+              "at": "where"
+            },
+            {
+              "from": "top1",
+              "to": "top2",
+              "at": "where"
+            },
+            {
+              "from": "bot1",
+              "to": "bot2",
+              "at": "where"
+            },
+            {
+              "from": "top2",
+              "to": "top3",
+              "at": "where"
+            },
+            {
+              "from": "bot2",
+              "to": "bot3",
+              "at": "where"
+            },
+            {
+              "from": "v0",
+              "to": "v1",
+              "at": "storage"
+            },
+            {
+              "from": "v1",
+              "to": "v2",
+              "at": "storage"
+            },
+            {
+              "from": "v2",
+              "to": "v3",
+              "at": "storage"
+            },
+            {
+              "from": "v3",
+              "to": "v0",
+              "at": "storage"
+            }
+          ],
+          "messages": [],
+          "notes": [
+            {
+              "text": "  ",
+              "x": 302,
+              "y": 654,
+              "at": "storage"
+            },
+            {
+              "text": "  ",
+              "x": 302,
+              "y": 698,
+              "at": "storage"
+            },
+            {
+              "text": "  ",
+              "x": 302,
+              "y": 742,
+              "at": "storage"
+            },
+            {
+              "text": "  ",
+              "x": 598,
+              "y": 654,
+              "at": "storage"
+            },
+            {
+              "text": "  ",
+              "x": 598,
+              "y": 698,
+              "at": "storage"
+            },
+            {
+              "text": "  ",
+              "x": 598,
+              "y": 742,
+              "at": "storage"
+            },
+            {
+              "text": "Shared storage",
+              "x": 450,
+              "y": 698,
+              "at": "storage"
+            },
+            {
+              "text": "                          ",
+              "x": 154,
+              "y": 352,
+              "at": "Put it in"
+            },
+            {
+              "text": "                          ",
+              "x": 154,
+              "y": 400,
+              "at": "Put it in"
+            },
+            {
+              "text": "                          ",
+              "x": 154,
+              "y": 448,
+              "at": "Put it in"
+            },
+            {
+              "text": "                          ",
+              "x": 154,
+              "y": 490,
+              "at": "Put it in"
+            },
+            {
+              "text": "Zone A",
+              "x": 154,
+              "y": 30,
+              "at": "where",
+              "until": "zone fails"
+            },
+            {
+              "text": "Zone A down",
+              "x": 154,
+              "y": 30,
+              "at": "zone fails",
+              "until": "Put it in",
+              "tone": "problem"
+            },
+            {
+              "text": "Zone A",
+              "x": 154,
+              "y": 30,
+              "at": "Put it in",
+              "until": "and the replica"
+            },
+            {
+              "text": "Zone A down",
+              "x": 154,
+              "y": 30,
+              "at": "and the replica",
+              "tone": "problem"
+            },
+            {
+              "text": "Zone B",
+              "x": 450,
+              "y": 30,
+              "at": "where"
+            },
+            {
+              "text": "Zone C",
+              "x": 746,
+              "y": 30,
+              "at": "where"
+            },
+            {
+              "text": "This is Aurora",
+              "x": 450,
+              "y": 290,
+              "at": "That's Aurora",
+              "tone": "good"
+            },
+            {
+              "text": "Multi⁠-⁠AZ",
+              "x": 450,
+              "y": 345,
+              "at": "That's Aurora",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/05.wav",
+      "durationSeconds": 13.635,
+      "props": {
+        "title": "The catch: one replica gets used up",
+        "diagram": {
+          "height": 815,
+          "nodes": [
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 450,
+              "y": 75,
+              "label": "Order service",
+              "at": -1,
+              "icon": "app"
+            },
+            {
+              "id": "p",
+              "kind": "box",
+              "x": 135,
+              "y": 430,
+              "label": "Old primary",
+              "at": -1,
+              "icon": "database",
+              "states": [
+                {
+                  "at": -1,
+                  "state": "down"
+                },
+                {
+                  "at": "comes back",
+                  "state": "ok"
+                }
+              ],
+              "renames": [
+                {
+                  "at": "as a replica",
+                  "label": "Replica"
+                }
+              ]
+            },
+            {
+              "id": "r",
+              "kind": "box",
+              "x": 765,
+              "y": 430,
+              "label": "Replica",
+              "at": -1,
+              "icon": "database",
+              "renames": [
+                {
+                  "at": "That replica is",
+                  "label": "New primary"
+                }
+              ]
+            },
+            {
+              "id": "pv",
+              "kind": "point",
+              "x": 135,
+              "y": 620,
+              "at": "comes back"
+            },
+            {
+              "id": "rv",
+              "kind": "point",
+              "x": 765,
+              "y": 620,
+              "at": -1
+            },
+            {
+              "id": "or",
+              "kind": "point",
+              "x": 543,
+              "y": 180,
+              "at": 999
+            },
+            {
+              "id": "ir",
+              "kind": "point",
+              "x": 677,
+              "y": 330,
+              "at": 999
+            },
+            {
+              "id": "ol",
+              "kind": "point",
+              "x": 357,
+              "y": 180,
+              "at": 999
+            },
+            {
+              "id": "il",
+              "kind": "point",
+              "x": 223,
+              "y": 330,
+              "at": 999
+            },
+            {
+              "id": "v0",
+              "kind": "point",
+              "x": 15,
+              "y": 620,
+              "at": -1
+            },
+            {
+              "id": "v1",
+              "kind": "point",
+              "x": 885,
+              "y": 620,
+              "at": -1
+            },
+            {
+              "id": "v2",
+              "kind": "point",
+              "x": 885,
+              "y": 800,
+              "at": -1
+            },
+            {
+              "id": "v3",
+              "kind": "point",
+              "x": 15,
+              "y": 800,
+              "at": -1
+            }
+          ],
+          "edges": [
+            {
+              "from": "v0",
+              "to": "v1",
+              "at": -1
+            },
+            {
+              "from": "v1",
+              "to": "v2",
+              "at": -1
+            },
+            {
+              "from": "v2",
+              "to": "v3",
+              "at": -1
+            },
+            {
+              "from": "v3",
+              "to": "v0",
+              "at": -1
+            },
+            {
+              "from": "r",
+              "to": "rv",
+              "at": -1
+            },
+            {
+              "from": "p",
+              "to": "pv",
+              "at": "comes back"
+            },
+            {
+              "from": "app",
+              "to": "r",
+              "at": "uses it"
+            },
+            {
+              "from": "app",
+              "to": "p",
+              "at": "Then reads"
+            }
+          ],
+          "messages": [
+            {
+              "from": "or",
+              "icon": "read",
+              "at": "handles+0.00",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "handles+0.05",
+                  "to": "ir",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "handles+0.75",
+                  "to": "ir",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "or",
+              "icon": "write",
+              "at": "handles+0.55",
+              "steps": [
+                {
+                  "at": "handles+0.60",
+                  "to": "ir",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "handles+1.30",
+                  "to": "ir",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "or",
+              "icon": "read",
+              "at": "handles+1.10",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "handles+1.15",
+                  "to": "ir",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "handles+1.85",
+                  "to": "ir",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "or",
+              "icon": "write",
+              "at": "handles+1.65",
+              "steps": [
+                {
+                  "at": "handles+1.70",
+                  "to": "ir",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "handles+2.40",
+                  "to": "ir",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "ol",
+              "icon": "read",
+              "at": "Then reads+0.35",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "Then reads+0.40",
+                  "to": "il",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "Then reads+1.10",
+                  "to": "il",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "or",
+              "icon": "write",
+              "at": "can go+0.00",
+              "steps": [
+                {
+                  "at": "can go+0.05",
+                  "to": "ir",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "can go+0.75",
+                  "to": "ir",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "ol",
+              "icon": "read",
+              "at": "there instead+0.00",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "there instead+0.05",
+                  "to": "il",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "there instead+0.75",
+                  "to": "il",
+                  "seconds": 0.3,
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Shared storage",
+              "x": 450,
+              "y": 682,
+              "at": -1
+            },
+            {
+              "text": "reads",
+              "x": 700,
+              "y": 175,
+              "at": "every read",
+              "until": "Then reads"
+            },
+            {
+              "text": "writes",
+              "x": 745,
+              "y": 230,
+              "at": "write"
+            },
+            {
+              "text": "reads",
+              "x": 200,
+              "y": 175,
+              "at": "Then reads"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 18.015,
+      "props": {
+        "title": "Need both?",
+        "picks": [
+          {
+            "when": "Failover and more reads",
+            "use": "1 in another AZ"
+          },
+          {
+            "when": "Keep reads off the new primary",
+            "use": "2+ replicas"
+          },
+          {
+            "when": "A test database that can wait",
+            "use": "No replica"
+          }
+        ],
+        "cues": [
+          "want failover",
+          "put one",
+          "keep reads",
+          "two or more",
+          "it's a test",
+          "don't need"
+        ]
+      }
+    }
+  ]
+}

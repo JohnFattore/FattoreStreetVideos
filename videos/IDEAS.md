@@ -16,6 +16,7 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [x] 009 [Transit Gateway vs VPC peering](009-transit-gateway-vs-vpc-peering/idea.md)
 - [x] 010 [RDS vs Aurora](010-rds-vs-aurora/idea.md)
 - [x] 011 [What is RDS Proxy?](011-rds-proxy/idea.md)
+- [x] 012 [Aurora Multi-AZ vs read replicas](012-aurora-multi-az-vs-read-replicas/idea.md)
 
 ## Up next
 
