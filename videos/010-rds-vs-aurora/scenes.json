@@ -1,0 +1,855 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 6.96,
+      "props": {
+        "title": "RDS vs Aurora",
+        "subtitle": "Separate storage, or shared?",
+        "cues": [
+          "The real"
+        ],
+        "diagram": {
+          "height": 330,
+          "nodes": [
+            {
+              "id": "d1",
+              "kind": "point",
+              "x": 130,
+              "y": 90,
+              "at": "RDS"
+            },
+            {
+              "id": "d2",
+              "kind": "point",
+              "x": 395,
+              "y": 90,
+              "at": "RDS+0.15"
+            },
+            {
+              "id": "d3",
+              "kind": "point",
+              "x": 690,
+              "y": 90,
+              "at": "Aurora"
+            },
+            {
+              "id": "d4",
+              "kind": "point",
+              "x": 840,
+              "y": 90,
+              "at": "Aurora+0.15"
+            },
+            {
+              "id": "s1",
+              "kind": "box",
+              "x": 130,
+              "y": 255,
+              "label": "Storage",
+              "at": "separate"
+            },
+            {
+              "id": "s2",
+              "kind": "box",
+              "x": 395,
+              "y": 255,
+              "label": "Storage",
+              "at": "separate+0.2"
+            },
+            {
+              "id": "s3",
+              "kind": "box",
+              "x": 765,
+              "y": 255,
+              "label": "Storage",
+              "at": "shared"
+            }
+          ],
+          "edges": [
+            {
+              "from": "d1",
+              "to": "s1"
+            },
+            {
+              "from": "d2",
+              "to": "s2"
+            },
+            {
+              "from": "d3",
+              "to": "s3"
+            },
+            {
+              "from": "d4",
+              "to": "s3"
+            }
+          ],
+          "messages": [
+            {
+              "from": "d1",
+              "icon": "database",
+              "at": "RDS",
+              "steps": []
+            },
+            {
+              "from": "d2",
+              "icon": "database",
+              "at": "RDS+0.15",
+              "steps": []
+            },
+            {
+              "from": "d3",
+              "icon": "database",
+              "at": "Aurora",
+              "steps": []
+            },
+            {
+              "from": "d4",
+              "icon": "database",
+              "at": "Aurora+0.15",
+              "steps": []
+            }
+          ],
+          "notes": [
+            {
+              "text": "Regular RDS",
+              "x": 262,
+              "y": -5,
+              "at": "RDS"
+            },
+            {
+              "text": "Aurora",
+              "x": 765,
+              "y": -5,
+              "at": "Aurora"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 11.565,
+      "props": {
+        "title": "Regular RDS: separate storage",
+        "diagram": {
+          "height": 846,
+          "nodes": [
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 450,
+              "y": 190,
+              "label": "Order service",
+              "at": "order service",
+              "icon": "app"
+            },
+            {
+              "id": "p",
+              "kind": "box",
+              "x": 170,
+              "y": 400,
+              "label": "Primary",
+              "at": "MySQL",
+              "icon": "database"
+            },
+            {
+              "id": "ps",
+              "kind": "box",
+              "x": 170,
+              "y": 700,
+              "label": "Own storage",
+              "at": "has its own"
+            },
+            {
+              "id": "r",
+              "kind": "box",
+              "x": 730,
+              "y": 400,
+              "label": "Read replica",
+              "at": "read replica",
+              "icon": "database"
+            },
+            {
+              "id": "rs",
+              "kind": "box",
+              "x": 730,
+              "y": 700,
+              "label": "Own storage",
+              "at": "its own#2"
+            },
+            {
+              "id": "ps-in",
+              "kind": "point",
+              "x": 170,
+              "y": 675,
+              "at": 999
+            },
+            {
+              "id": "rs-in",
+              "kind": "point",
+              "x": 730,
+              "y": 675,
+              "at": 999
+            },
+            {
+              "id": "p-out",
+              "kind": "point",
+              "x": 323,
+              "y": 400,
+              "at": 999
+            },
+            {
+              "id": "r-in",
+              "kind": "point",
+              "x": 630,
+              "y": 400,
+              "at": 999
+            },
+            {
+              "id": "r-mid",
+              "kind": "point",
+              "x": 730,
+              "y": 400,
+              "at": 999
+            },
+            {
+              "id": "out-l",
+              "kind": "point",
+              "x": 333,
+              "y": 278,
+              "at": 999
+            },
+            {
+              "id": "p-top",
+              "kind": "point",
+              "x": 170,
+              "y": 316,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "app",
+              "to": "p",
+              "at": "writes"
+            },
+            {
+              "from": "p",
+              "to": "ps",
+              "at": "its own"
+            },
+            {
+              "from": "p",
+              "to": "r",
+              "at": "so each"
+            },
+            {
+              "from": "r",
+              "to": "rs",
+              "at": "its own#2"
+            }
+          ],
+          "messages": [
+            {
+              "from": "out-l",
+              "icon": "write",
+              "at": "writes+0.1",
+              "steps": [
+                {
+                  "at": "to the primary",
+                  "seconds": 0.7,
+                  "to": "p-top"
+                },
+                {
+                  "at": "own storage",
+                  "seconds": 0.8,
+                  "to": "ps-in"
+                }
+              ]
+            },
+            {
+              "from": "p-out",
+              "icon": "write",
+              "at": "to be",
+              "steps": [
+                {
+                  "at": "copied",
+                  "seconds": 0.5,
+                  "to": "r-mid"
+                },
+                {
+                  "at": "across",
+                  "seconds": 0.55,
+                  "to": "rs-in"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "RDS for MySQL",
+              "x": 370,
+              "y": 478,
+              "at": "MySQL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 12.72,
+      "props": {
+        "title": "Aurora: one shared volume",
+        "diagram": {
+          "height": 846,
+          "nodes": [
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 450,
+              "y": 190,
+              "label": "Order service",
+              "at": -1,
+              "icon": "app"
+            },
+            {
+              "id": "p",
+              "kind": "box",
+              "x": 170,
+              "y": 400,
+              "label": "Primary",
+              "at": -1,
+              "icon": "database"
+            },
+            {
+              "id": "r",
+              "kind": "box",
+              "x": 730,
+              "y": 400,
+              "label": "Replica",
+              "at": "replica",
+              "icon": "database"
+            },
+            {
+              "id": "v0",
+              "kind": "point",
+              "x": 15,
+              "y": 555,
+              "at": "storage"
+            },
+            {
+              "id": "v1",
+              "kind": "point",
+              "x": 885,
+              "y": 555,
+              "at": "storage"
+            },
+            {
+              "id": "v2",
+              "kind": "point",
+              "x": 885,
+              "y": 832,
+              "at": "storage"
+            },
+            {
+              "id": "v3",
+              "kind": "point",
+              "x": 15,
+              "y": 832,
+              "at": "storage"
+            },
+            {
+              "id": "zA",
+              "kind": "box",
+              "x": 165,
+              "y": 718,
+              "label": "2 copies",
+              "at": "six+0.0"
+            },
+            {
+              "id": "zB",
+              "kind": "box",
+              "x": 450,
+              "y": 718,
+              "label": "2 copies",
+              "at": "six+0.2"
+            },
+            {
+              "id": "zC",
+              "kind": "box",
+              "x": 735,
+              "y": 718,
+              "label": "2 copies",
+              "at": "six+0.4"
+            },
+            {
+              "id": "pv",
+              "kind": "point",
+              "x": 170,
+              "y": 555,
+              "at": "out of"
+            },
+            {
+              "id": "rv",
+              "kind": "point",
+              "x": 730,
+              "y": 555,
+              "at": "attaches"
+            },
+            {
+              "id": "out-l",
+              "kind": "point",
+              "x": 333,
+              "y": 278,
+              "at": 999
+            },
+            {
+              "id": "out-r",
+              "kind": "point",
+              "x": 567,
+              "y": 278,
+              "at": 999
+            },
+            {
+              "id": "p-top",
+              "kind": "point",
+              "x": 170,
+              "y": 316,
+              "at": 999
+            },
+            {
+              "id": "r-top",
+              "kind": "point",
+              "x": 730,
+              "y": 316,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "app",
+              "to": "p",
+              "at": -1
+            },
+            {
+              "from": "v0",
+              "to": "v1",
+              "at": "storage"
+            },
+            {
+              "from": "v1",
+              "to": "v2",
+              "at": "storage"
+            },
+            {
+              "from": "v2",
+              "to": "v3",
+              "at": "storage"
+            },
+            {
+              "from": "v3",
+              "to": "v0",
+              "at": "storage"
+            },
+            {
+              "from": "p",
+              "to": "pv"
+            },
+            {
+              "from": "r",
+              "to": "rv",
+              "at": "attaches"
+            },
+            {
+              "from": "r",
+              "to": "app",
+              "at": "It can",
+              "until": "copy+0.3"
+            }
+          ],
+          "messages": [
+            {
+              "from": "out-l",
+              "icon": "write",
+              "at": "Writes",
+              "steps": [
+                {
+                  "at": "go through",
+                  "seconds": 0.7,
+                  "to": "p-top"
+                },
+                {
+                  "at": "into",
+                  "seconds": 0.8,
+                  "to": "pv"
+                },
+                {
+                  "at": "volume+0.2",
+                  "seconds": 0.4,
+                  "to": "pv",
+                  "look": "gone"
+                }
+              ]
+            },
+            {
+              "from": "rv",
+              "icon": "read",
+              "at": "serve",
+              "steps": [
+                {
+                  "at": "serve+0.2",
+                  "seconds": 0.6,
+                  "to": "r-top"
+                },
+                {
+                  "at": "reads+0.4",
+                  "seconds": 0.6,
+                  "to": "out-r"
+                },
+                {
+                  "at": "copy",
+                  "seconds": 0.3,
+                  "to": "out-r",
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Shared volume",
+              "x": 450,
+              "y": 527,
+              "at": "shared volume"
+            },
+            {
+              "text": "Zone A",
+              "x": 165,
+              "y": 588,
+              "at": "Availability+0.00"
+            },
+            {
+              "text": "Zone B",
+              "x": 450,
+              "y": 588,
+              "at": "Availability+0.25"
+            },
+            {
+              "text": "Zone C",
+              "x": 735,
+              "y": 588,
+              "at": "Availability+0.50"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 13.17,
+      "props": {
+        "title": "If the Aurora primary fails",
+        "diagram": {
+          "height": 846,
+          "nodes": [
+            {
+              "id": "app",
+              "kind": "box",
+              "x": 450,
+              "y": 190,
+              "label": "Order service",
+              "at": -1,
+              "icon": "app"
+            },
+            {
+              "id": "p",
+              "kind": "box",
+              "x": 170,
+              "y": 400,
+              "label": "Primary",
+              "at": -1,
+              "icon": "database",
+              "states": [
+                {
+                  "at": "fails",
+                  "state": "down"
+                }
+              ]
+            },
+            {
+              "id": "r",
+              "kind": "box",
+              "x": 730,
+              "y": 400,
+              "label": "Replica",
+              "at": -1,
+              "icon": "database",
+              "renames": [
+                {
+                  "at": "promotes",
+                  "label": "New primary"
+                }
+              ]
+            },
+            {
+              "id": "v0",
+              "kind": "point",
+              "x": 15,
+              "y": 555,
+              "at": -1
+            },
+            {
+              "id": "v1",
+              "kind": "point",
+              "x": 885,
+              "y": 555,
+              "at": -1
+            },
+            {
+              "id": "v2",
+              "kind": "point",
+              "x": 885,
+              "y": 832,
+              "at": -1
+            },
+            {
+              "id": "v3",
+              "kind": "point",
+              "x": 15,
+              "y": 832,
+              "at": -1
+            },
+            {
+              "id": "zA",
+              "kind": "box",
+              "x": 165,
+              "y": 718,
+              "label": "2 copies",
+              "at": -1
+            },
+            {
+              "id": "zB",
+              "kind": "box",
+              "x": 450,
+              "y": 718,
+              "label": "2 copies",
+              "at": -1
+            },
+            {
+              "id": "zC",
+              "kind": "box",
+              "x": 735,
+              "y": 718,
+              "label": "2 copies",
+              "at": -1
+            },
+            {
+              "id": "pv",
+              "kind": "point",
+              "x": 170,
+              "y": 555,
+              "at": -1
+            },
+            {
+              "id": "rv",
+              "kind": "point",
+              "x": 730,
+              "y": 555,
+              "at": -1
+            },
+            {
+              "id": "out-r",
+              "kind": "point",
+              "x": 567,
+              "y": 278,
+              "at": 999
+            },
+            {
+              "id": "r-top",
+              "kind": "point",
+              "x": 730,
+              "y": 316,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "app",
+              "to": "p",
+              "at": -1,
+              "until": "fails+0.3"
+            },
+            {
+              "from": "v0",
+              "to": "v1",
+              "at": -1
+            },
+            {
+              "from": "v1",
+              "to": "v2",
+              "at": -1
+            },
+            {
+              "from": "v2",
+              "to": "v3",
+              "at": -1
+            },
+            {
+              "from": "v3",
+              "to": "v0",
+              "at": -1
+            },
+            {
+              "from": "p",
+              "to": "pv",
+              "at": -1,
+              "until": "fails+0.3"
+            },
+            {
+              "from": "r",
+              "to": "rv",
+              "at": -1
+            },
+            {
+              "from": "app",
+              "to": "r",
+              "at": "automatically"
+            }
+          ],
+          "messages": [
+            {
+              "from": "out-r",
+              "icon": "write",
+              "at": "New",
+              "steps": [
+                {
+                  "at": "writes",
+                  "seconds": 0.6,
+                  "to": "r-top"
+                },
+                {
+                  "at": "to the same",
+                  "seconds": 0.6,
+                  "to": "rv"
+                },
+                {
+                  "at": "volume#2+0.3",
+                  "seconds": 0.4,
+                  "to": "rv",
+                  "look": "gone"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Shared volume",
+              "x": 450,
+              "y": 527,
+              "at": -1
+            },
+            {
+              "text": "Zone A",
+              "x": 165,
+              "y": 588,
+              "at": -1
+            },
+            {
+              "text": "Zone B",
+              "x": 450,
+              "y": 588,
+              "at": -1
+            },
+            {
+              "text": "Zone C",
+              "x": 735,
+              "y": 588,
+              "at": -1
+            },
+            {
+              "text": "Regular RDS:",
+              "x": 450,
+              "y": -10,
+              "at": "Regular RDS"
+            },
+            {
+              "text": "fails over to a Multi-AZ standby",
+              "x": 450,
+              "y": 45,
+              "at": "to a Multi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/05.wav",
+      "durationSeconds": 17.865,
+      "props": {
+        "left": {
+          "heading": "Regular RDS",
+          "points": [
+            "MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Db2",
+            "Pay for storage you set aside, for every copy"
+          ]
+        },
+        "right": {
+          "heading": "Aurora",
+          "points": [
+            "MySQL and PostgreSQL versions",
+            "Pay for storage you use, once",
+            "Standard also bills storage reads and writes"
+          ]
+        },
+        "cues": [
+          "RDS",
+          "also has",
+          "bills",
+          "Aurora",
+          "MySQL",
+          "bills#2",
+          "Standard"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 15.48,
+      "props": {
+        "title": "Which one?",
+        "picks": [
+          {
+            "when": "Oracle or SQL Server",
+            "use": "RDS"
+          },
+          {
+            "when": "Small database on a budget",
+            "use": "RDS"
+          },
+          {
+            "when": "MySQL or PostgreSQL, heavy reads and fast failover",
+            "use": "Aurora"
+          }
+        ],
+        "cues": [
+          "engine like",
+          "use RDS",
+          "small",
+          "use RDS#2",
+          "heavy reads",
+          "use Aurora"
+        ]
+      }
+    }
+  ]
+}

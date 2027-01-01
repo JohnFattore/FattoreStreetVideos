@@ -33,6 +33,12 @@ Long gaps in the middle of an explanation, or none between ideas, sound unnatura
 voice. Moving from one scene to the next sounds like the same person carrying on, and only a change
 of subject, such as the recap, gets a clearly longer pause.
 
+### The narrator sounds the same from start to finish
+The narrator sometimes spoke normally in one scene and half-whispered the next, and the author found it
+jarring. Evening out the volume wasn't enough, because a whisper turned up is still a whisper. Both the
+way he speaks and how loud he is stay the same from the first line to the last. Normal emphasis on a
+word is fine.
+
 ### Every video is read by the same voice
 A narrator who changes from one video to the next makes the channel feel like unrelated clips. The
 author picks the voice once, and a video uses another only when the author asks for it. (inferred)

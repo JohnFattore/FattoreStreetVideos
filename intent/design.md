@@ -136,6 +136,18 @@ one the pipeline or the script chose. The calm read also stops for too long at n
 which makes the opening drag, so long silences inside a line are shortened too. Pauses the script asks for are left
 alone. (inferred)
 
+### The whole script is read in one go
+The voice model picks a new way of speaking each time it starts, so scenes recorded one by one went from
+a normal voice to a half-whisper. The author compared scene-by-scene audio with continuous reads and
+preferred the continuous ones. The script is read once from start to end, then cut into scenes. A line
+that comes out wrong is taken from another full read, never recorded alone, because alone it would sound
+different again. (inferred: how wrong lines are replaced is a proposal)
+
+### The voice step evens out the volume
+Even within one read, the voice drifts louder and quieter. The voice step brings every stretch of speech to one level, slowly enough
+that emphasis on single words survives. Matching only the average of each scene would leave the drift
+inside it. (inferred: the author gave the complaint, the approach is a proposal)
+
 ### The thumbnail is drawn by the template
 A thumbnail designed per video is hand editing under another name. The template draws it from the
 opening scene once everything in it has arrived, without captions, so it matches the video and costs

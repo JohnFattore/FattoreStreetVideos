@@ -67,7 +67,7 @@ target_seconds: 75
 - `[pause 0.4]` in a **Say** line adds that many seconds of silence. Without one, the voice takes its
   own natural break between sentences. It isn't spoken or captioned. Put it between sentences, or at the start
   of the line. Use it to set off a change of subject, such as the recap: "[pause 0.4] So, which one? ..."
-  Don't put one between the recap's sentences: each piece is recorded separately, and it sounds choppy.
+  Don't put one between the recap's sentences: stopping after each one sounds choppy.
 - `[take 6]` at the start of a line, or right after a pause, picks a different reading of that line.
   Use it when the words are right but the inflection is odd. See [voice/README.md](../voice/README.md).
 - Scene types: `hook-title`, `diagram`, `side-by-side`, `recap`.

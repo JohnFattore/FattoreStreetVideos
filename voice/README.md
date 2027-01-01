@@ -26,13 +26,16 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
   [videos/README.md](../videos/README.md)).
 - Writes `audio/01.wav`, `02.wav`, ... (24 kHz mono), replacing any old ones once all the new audio
   is made.
-- Listens back to every line with Whisper, and records it again if the words don't match the script.
+- Reads the whole script in one go, then cuts it into segments, so the delivery doesn't change between scenes.
+- Listens back to every line with Whisper, and takes it from another full reading if the words don't match the script.
   Spacing doesn't count ("onto" matches "on to"). If a line never matches, it stops and leaves the old
   audio alone.
 - Trims the silence the model adds around each clip, then ends each WAV with a short, fixed gap.
 - Shortens any silence over 0.35 seconds inside a line. `[pause]` markers aren't affected.
 - Speeds the speech up 1.5x without raising its pitch (`SPEED` in the script). `[pause]` markers and
   the gap between scenes keep their length.
+- Evens out the volume, within each line and between scenes (`LEVEL_DB` and `LEVEL_SECONDS` in the
+  script), so the voice doesn't drop toward a whisper.
 - `[pause 0.4]` in a Say line becomes 0.4 seconds of silence. The word times account for it.
 - `[take 6]` at the start of a line, or right after a pause, starts from that reading of it instead of
   the first. Use it when the words are right but the inflection is odd. The number isn't spoken.
@@ -40,7 +43,7 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - Writes `01.words.json` beside each WAV: when each word is spoken, found by the aligner from the
   script's own words.
 - Turns spelled-out names back into written ones before speaking ("S Q S" to "SQS", "V P Cs" to "VPCs",
-  "E C two" to "EC2", "Dynamo D B" to "DynamoDB"). The voice reads those correctly, and captions show them.
+  "E C two" to "EC2", "Dynamo D B" to "DynamoDB", "My S Q L" to "MySQL", "D B two" to "Db2"). The voice reads those correctly, and captions show them.
 - Says "cider" but captions it "CIDR" (`CAPTIONED` in the script). A cue in `scenes.json` uses the
   caption's spelling.
 - The listen-back check treats "10.0.0.0/16" and "ten dot zero dot zero dot zero, slash sixteen" as the same.

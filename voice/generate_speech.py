@@ -25,7 +25,12 @@ LISTENER_RATE = 16000  # what the aligner and the checker expect
 SCENE_GAP_SECONDS = 0.45  # silence at the end of each WAV, before the next scene starts
 MAX_GAP_SECONDS = 0.35  # longest silence the voice may leave inside a line; [pause] markers are separate
 SPEED = 1.5  # how much faster than the voice's own pace; scripted pauses and scene gaps keep their length
-MAX_TAKES = 4  # recordings of a line before giving up on a match
+LEVEL_DB = -20.0  # loudness every stretch of speech is brought to (RMS, relative to full scale)
+LEVEL_SECONDS = 0.5  # how far around each moment loudness is averaged: shorter flattens emphasis, longer lets drift through
+MAX_BOOST_DB = 12.0  # most a quiet stretch is raised, so breaths and noise aren't blown up
+PEAK = 0.89  # about -1 dB: the loudest a sample may be
+MAX_TAKES = 4  # readings of a line before giving up on a match
+MAX_TOKENS = 4096  # longest reading, over five minutes; the voice makes about 12 tokens a second
 EDGE_SECONDS = 0.04  # kept on each side of trimmed speech, so soft consonants aren't clipped
 SEGMENT = re.compile(r"^## (\d+) (\S+)\s*$", re.MULTILINE)
 PAUSE = re.compile(r"\[pause (\d+(?:\.\d+)?)\]")  # "[pause 0.4]": seconds of added silence
@@ -35,7 +40,11 @@ ONES = "zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 # Whisper writes "30" for "thirty". Spacing is dropped when comparing, so 21 is "twentyone".
 DIGITS = {str(n): ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "") for n in range(100)}
-SPOKEN_NAMES = {"EC two": "EC2", "S three": "S3", "Dynamo DB": "DynamoDB", "Private Link": "PrivateLink"}  # names the script spells for the ear
+SPOKEN_NAMES = {  # names the script spells for the ear
+    "EC two": "EC2", "S three": "S3", "Dynamo DB": "DynamoDB", "Private Link": "PrivateLink",
+    "My SQL": "MySQL", "Maria DB": "MariaDB", "DB two": "Db2",
+}
+SOUNDS_LIKE = {"rights": "writes"}  # Whisper's spelling of words that sound exactly like the script's
 CAPTIONED = {"cider": "CIDR"}  # words respelled so the voice says them right; captions show the real spelling
 ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")  # "10.0.0.0"
 SAY = re.compile(r"^\*\*Say:\*\*\s*(.+)$", re.MULTILINE)
@@ -85,7 +94,7 @@ def comparable(text: str) -> str:
     for respelled, name in CAPTIONED.items():
         text = re.sub(rf"\b{name.lower()}\b", respelled, text)
     words = re.sub(r"[^a-z0-9 ]", "", re.sub(r"[-\u2013\u2014]", " ", text)).split()
-    return "".join(DIGITS.get(word, word) for word in words)
+    return "".join(DIGITS.get(word, SOUNDS_LIKE.get(word, word)) for word in words)
 
 
 def resample(audio: np.ndarray) -> np.ndarray:
@@ -133,6 +142,41 @@ def speed_up(audio: np.ndarray, rate: float) -> np.ndarray:
         result[index * hop : index * hop + size] += source[start : start + size] * window
         weight[index * hop : index * hop + size] += window
     return (result / np.maximum(weight, 0.1)).astype(np.float32)
+
+
+def level(audio: np.ndarray) -> np.ndarray:
+    """Bring speech to one loudness, so the voice never drops toward a whisper or jumps between lines."""
+    frame = SAMPLE_RATE // 100
+    frames = np.pad(audio, (0, -len(audio) % frame)).reshape(-1, frame)
+    power = (frames**2).mean(axis=1)
+    speech = (power > power.max() * 0.05**2).astype(float)  # silence mustn't count as quiet speech
+    reach = np.arange(-300, 301) / 100
+    nearby = np.exp(-0.5 * (reach / LEVEL_SECONDS) ** 2)
+    spread = lambda values: np.convolve(np.pad(values, 300), nearby, "valid")
+    loudness = 10 * np.log10(spread(power * speech) / np.maximum(spread(speech), 1e-6) + 1e-10)
+    gain = 10 ** (np.minimum(LEVEL_DB - loudness, MAX_BOOST_DB) / 20)
+    centers = (np.arange(len(gain)) + 0.5) * frame
+    result = audio * np.interp(np.arange(len(audio)), centers, gain)
+    # Turn down only the moments around a peak that would clip, easing in and out.
+    peaks = np.abs(np.pad(result, (0, -len(result) % frame)).reshape(-1, frame)).max(axis=1)
+    limit = np.minimum(1, PEAK / np.maximum(peaks, 1e-6))
+    lowest = np.lib.stride_tricks.sliding_window_view(np.pad(limit, 4, constant_values=1), 9).min(axis=1)
+    eased = np.convolve(np.pad(lowest, 3, mode="edge"), np.ones(7) / 7, "valid")
+    return (result * np.interp(np.arange(len(result)), centers, eased)).astype(np.float32)
+
+
+def cut(audio: np.ndarray, lines: list[str], words: list[dict]) -> list[np.ndarray]:
+    """Split one reading of the whole script into its lines, at the quietest moment between each pair."""
+    frame = SAMPLE_RATE // 100
+    power = (audio[: len(audio) // frame * frame].reshape(-1, frame) ** 2).mean(axis=1)
+    power = np.convolve(np.pad(power, 2, mode="edge"), np.ones(5) / 5, "valid")  # a lone quiet frame isn't a gap
+    cuts, count = [0], 0
+    for line in lines[:-1]:
+        count += len(line.split())
+        first = max(0, int(words[count - 1]["end"] * 100) - 10)
+        last = max(first + 1, int(words[count]["start"] * 100) + 10)
+        cuts.append((first + int(np.argmin(power[first:last]))) * frame)
+    return [audio[start:end] for start, end in zip(cuts, [*cuts[1:], len(audio)])]
 
 
 def captioned(word: str) -> str:
@@ -185,35 +229,44 @@ def main() -> None:
             if isinstance(piece, str) and (marker := TAKE.match(piece)):
                 first_take[number, index] = int(marker.group(1)) - 1
                 pieces[index] = piece[marker.end() :]
-    waiting = {(number, index): piece for number, pieces in planned for index, piece in enumerate(pieces) if isinstance(piece, str)}
-    silent = {number for number, _ in planned} - {number for number, _ in waiting}
+    lines = {(number, index): piece for number, pieces in planned for index, piece in enumerate(pieces) if isinstance(piece, str)}
+    silent = {number for number, _ in planned} - {number for number, _ in lines}
     if silent:
         sys.exit(f"error: segments with nothing to say: {sorted(silent)}")
 
-    # The voice sometimes adds or drops words, so every line is heard back and retaken until it matches.
+    # Every reading is of the whole script, because the voice changes its delivery each time it starts.
+    # It sometimes adds or drops words, so each line is heard back, and taken from a later reading until it matches.
     # The models take turns, because together they don't fit in 8 GB.
     spoken: dict = {}
-    for take in range(MAX_TAKES):
+    tries = dict.fromkeys(lines, 0)
+    while waiting := [key for key in lines if key not in spoken]:
+        if max(tries.values()) == MAX_TAKES:
+            sys.exit(f"error: {len(waiting)} line(s) not matched to the script in {MAX_TAKES} takes. No audio was replaced.")
+        reading = min(first_take.get(key, 0) + tries[key] for key in waiting)
         voice = load_voice(VOICE_MODEL)
-        for (number, index), line in waiting.items():
-            reading = first_take.get((number, index), 0) + take
-            mx.random.seed(reading * 10000 + number * 100 + index)  # the same script gives the same reading
-            results = voice.generate(text=line, voice=args.voice, lang_code="English", instruct=STYLE, temperature=TEMPERATURE)
-            audio = np.concatenate([np.asarray(result.audio, dtype=np.float32).reshape(-1) for result in results])
-            spoken[number, index] = speed_up(trim(audio), SPEED)
+        mx.random.seed(reading * 10000 + 1)  # the same script gives the same reading
+        script = " ".join(lines.values())
+        results = voice.generate(text=script, voice=args.voice, lang_code="English", instruct=STYLE, temperature=TEMPERATURE, max_tokens=MAX_TOKENS)
+        audio = np.concatenate([np.asarray(result.audio, dtype=np.float32).reshape(-1) for result in results])
         del voice
         mx.clear_cache()
+        aligner = load_listener(ALIGNER_MODEL)
+        clips = dict(zip(lines, cut(audio, list(lines.values()), align(aligner, audio, script, 0.0))))
+        del aligner
+        mx.clear_cache()
         checker = load_listener(CHECKER_MODEL)
-        heard = {key: checker.generate(resample(spoken[key]), language="en").text.strip() for key in waiting}
+        for key in waiting:
+            if first_take.get(key, 0) + tries[key] != reading:
+                continue  # the script asked for a later reading of this line
+            tries[key] += 1
+            clip = level(speed_up(trim(clips[key]), SPEED))
+            heard = checker.generate(resample(clip), language="en").text.strip()
+            if comparable(heard) == comparable(lines[key]):
+                spoken[key] = clip
+            else:
+                print(f"take {reading + 1}, segment {key[0]}: expected {lines[key]!r}, heard {heard!r}")
         del checker
         mx.clear_cache()
-        waiting = {key: line for key, line in waiting.items() if comparable(heard[key]) != comparable(line)}
-        for key, line in waiting.items():
-            print(f"take {first_take.get(key, 0) + take + 1}, segment {key[0]}: expected {line!r}, heard {heard[key]!r}")
-        if not waiting:
-            break
-    else:
-        sys.exit(f"error: {len(waiting)} line(s) never matched the script in {MAX_TAKES} takes. No audio was replaced.")
 
     recorded = [
         (number, [(piece, spoken[number, index]) if isinstance(piece, str) else piece for index, piece in enumerate(pieces)])
