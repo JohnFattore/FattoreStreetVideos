@@ -1,13 +1,39 @@
 [project]
 name = "fattore-voice"
-version = "0.2.0"
+version = "0.3.0"
 description = "Qwen3 text-to-speech for Fattore Street videos: one WAV per script segment"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-    "mlx-audio>=0.6.13,<0.7",  # Apple Silicon only
     "soundfile>=0.12",
     "numpy",
+    # Apple Silicon: the models run on MLX (see backends.py)
+    "mlx-audio>=0.6.13,<0.7; sys_platform == 'darwin'",
+    # Linux: the same models run on PyTorch
+    # torchaudio stopped at 2.11 and its compiled part only loads beside the same torch release
+    "torch==2.11.*; sys_platform == 'linux'",
+    "torchaudio==2.11.*; sys_platform == 'linux'",
+    "qwen-tts>=0.1.1,<0.2; sys_platform == 'linux'",
+    "qwen-asr>=0.0.6,<0.1; sys_platform == 'linux'",
 ]
 
 [tool.uv]
 package = false
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
+# qwen-tts and qwen-asr pin different patch releases of transformers 4.57; both run on the later one.
+# mlx-audio needs transformers 5, so the Mac keeps its own.
+override-dependencies = [
+    "transformers==4.57.6; sys_platform == 'linux'",
+    "transformers[chat-template]>=5.14.0; sys_platform == 'darwin'",
+]
+# Without a floor, uv picks a years-old numba (for librosa) that won't build, to allow the newest numpy.
+constraint-dependencies = ["numba>=0.61", "librosa>=0.11"]
+
+[tool.uv.sources]
+# The Linux PC's GTX 980 Ti is a Maxwell card. PyTorch's CUDA 12.6 builds still support it; its CUDA 12.8+ builds don't.
+torch = { index = "pytorch-cu126", marker = "sys_platform == 'linux'" }
+torchaudio = { index = "pytorch-cu126", marker = "sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

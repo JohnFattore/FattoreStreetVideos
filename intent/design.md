@@ -77,7 +77,7 @@ here, because they change with the code.
 
 | Tool | Carries | Why | Free? |
 |---|---|---|---|
-| Qwen3-TTS | Voice | The author picked it by ear over Kokoro, which sounded robotic and rushed. Runs locally on the author's Mac, so there's no per-video bill. | Open weights (Apache 2.0, checked on the model's page, December 2026) |
+| Qwen3-TTS | Voice | The author picked it by ear over Kokoro, which sounded robotic and rushed. Runs locally on the author's own machines, so there's no per-video bill. | Open weights (Apache 2.0, checked on the model's page, December 2026) |
 | Qwen3 forced aligner | The time of each spoken word | The voice doesn't report when it says each word, and captions and visuals depend on that. Runs locally beside it. (inferred) | Open weights (Apache 2.0, checked on the model's page, December 2026) |
 | Remotion | Rendering the video from code | React and TypeScript, which the author already writes, and outputs MP4 directly. Chosen by the author over Motion Canvas and Manim. | Not open source, but the free license covers individuals and teams of up to 3 people, commercial use included, with no feature limits and no attribution required in the videos. Checked against the Remotion 4.0 license and the upcoming 5.0 terms, late 2026 |
 | Claude | Running the personas | Already the author's working tool, and skills keep each persona in the repo. (inferred) | Uses the author's existing subscription |
@@ -85,9 +85,10 @@ here, because they change with the code.
 
 Fallbacks if Remotion's license ever stops fitting: Motion Canvas and Manim, both open source. The free license ends once 4 or more people are involved, collaborators on the code included, so bringing someone in means revisiting this choice.
 
-The voice runs on the author's Mac, an M2 with 8 GB of memory, so any model in the pipeline must fit
-on that. The voice setup only works on Apple Silicon, which is the price of a better voice at no
-cost: the earlier voice also ran on an ordinary CPU. (inferred)
+The voice runs on either of the author's machines: an M2 Mac with 8 GB of memory, and a Linux PC
+with 15 GB of memory and an older NVIDIA card with 6 GB. Any model in the pipeline must fit on both.
+A voice that runs on only one of them means a video can't be voiced when that machine isn't to hand.
+(inferred: the author said the voice must run on the PC, the reason is a guess)
 
 ## The template
 
@@ -127,9 +128,11 @@ time. Adding silence to the audio by hand would be lost the next time it's made.
 
 ### A line that sounds wrong is retaken from the script
 The transcript check catches wrong words, not odd inflection, which only a listener hears. In video 003
-the closing line rose at the end like a question. The same script always gives the same reading, so
-the script can name a different take for a line. The author's choice then survives the next recording,
-where a clip swapped in by hand would be lost. (inferred: the author asked for the re-record, the
+the closing line rose at the end like a question. On the same machine, the same script always gives the
+same reading, so the script can name a different take for a line. The author's choice then survives the
+next recording, where a clip swapped in by hand would be lost. The two machines run the voice differently
+and don't give the same readings, so a take chosen on one means nothing on the other: a video voiced again
+on the other machine has its takes picked again by ear. (inferred: the author asked for the re-record, the
 approach is a suggestion)
 
 ### Awkward wording is caught by code before recording
@@ -153,6 +156,15 @@ a normal voice to a half-whisper. The author compared scene-by-scene audio with 
 preferred the continuous ones. The script is read once from start to end, then cut into scenes. A line
 that comes out wrong is taken from another full read, never recorded alone, because alone it would sound
 different again. (inferred: how wrong lines are replaced is a proposal)
+
+### One voice step for both machines
+The Mac runs the voice models on Apple's MLX, which is what makes them fast and small enough for 8 GB,
+and MLX doesn't run on the PC's card, so the PC runs the same models on PyTorch (BSD licensed; MLX is MIT).
+Only loading and running the models differs. Everything else the voice step does is one piece of code
+shared by both: the script check, cutting, trimming, speeding up, evening out the volume, the listen-back
+check and the word times. Two separate voice steps would drift apart, and a video would sound different
+depending on where it was made for reasons nobody chose. (inferred: the author asked to share as much as
+possible, the split is a proposal)
 
 ### The voice step evens out the volume
 Even within one read, the voice drifts louder and quieter. The voice step brings every stretch of speech to one level, slowly enough
@@ -200,6 +212,11 @@ The script reader and visual creator run the voice tool and the template, and th
 into checking the output: lengths, counts, overflow.
 
 ## Open questions
+
+- **Which machine voices a video.** The Mac uses smaller, compressed copies of the models and the PC
+  uses the full ones, so the same script may sound slightly different on each. Should one machine be
+  the usual one, with the other a fallback, or is either fine? And should a video note which machine
+  made its audio, so its takes are retaken on the right one?
 
 - **AWS icon terms.** The official architecture icons have their own usage terms. Do they allow use
   in a branded, possibly monetized channel?

@@ -1,22 +1,30 @@
 # Voice
 
-Qwen3 text-to-speech, run locally on an Apple Silicon Mac. It reads a video's `final-script.md`. Why
-this voice: see [design](../intent/design.md).
+Qwen3 text-to-speech, run locally on an Apple Silicon Mac or a Linux PC. It reads a video's
+`final-script.md`. Why this voice: see [design](../intent/design.md).
 
 ## Setup (once)
 
-Needs [uv](https://docs.astral.sh/uv/) and an M-series Mac:
+Needs [uv](https://docs.astral.sh/uv/), and either an M-series Mac or Linux (x86_64):
 
 ```bash
 uv sync --project voice
 ```
 
-The first run also downloads the voice, the word aligner and Whisper from Hugging Face into the local cache
-(a few GB).
+`uv` installs what the machine needs: mlx-audio on the Mac, PyTorch and the Qwen packages on Linux.
+The first run also downloads the voice, the word aligner and Whisper from Hugging Face into the local
+cache: a few GB on the Mac (8-bit copies), about 7 GB on Linux (the original models).
+
+| | Mac | Linux |
+|---|---|---|
+| Runtime | MLX, on the GPU | PyTorch, on an NVIDIA card in half precision, or on the CPU (slow) |
+| Memory | up to about 7.5 GB, so on an 8 GB Mac close other apps first | up to about 4.5 GB of the card's memory |
+| Torch build | n/a | CUDA 12.6, which still supports Maxwell cards like the GTX 980 Ti (newer CUDA builds dropped them); needs an NVIDIA driver of 525 or newer |
+
+Everything except running the models is shared (`backends.py` holds the two runtimes). The run prints
+which one it used.
 
 ## Run
-
-The voice uses up to about 7.5 GB of memory, so on an 8 GB Mac close other apps first.
 
 ```bash
 uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
@@ -39,6 +47,9 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - `[pause 0.4]` in a Say line becomes 0.4 seconds of silence. The word times account for it.
 - `[take 6]` at the start of a line, or right after a pause, starts from that reading of it instead of
   the first. Use it when the words are right but the inflection is odd. The number isn't spoken.
+  A take number picks the same reading again only on the machine it was chosen on: the Mac and Linux
+  give different readings for the same take, so voicing a video on the other machine means choosing its
+  takes again by ear.
 - Prints each file's length and word count, plus the total.
 - Writes `01.words.json` beside each WAV: when each word is spoken, found by the aligner from the
   script's own words.
