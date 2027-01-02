@@ -21,6 +21,7 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [x] 014 [What is a dead-letter queue?](014-dead-letter-queues/idea.md)
 - [x] 015 [AWS WAF vs Shield](015-aws-waf-vs-shield/idea.md)
 - [x] 016 [SQS standard vs FIFO](016-sqs-standard-vs-fifo/idea.md)
+- [x] 017 [SNS vs EventBridge](017-sns-vs-eventbridge/idea.md)
 
 ## Up next
 
@@ -33,7 +34,6 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [ ] Private DNS for S3 endpoints
 
 ### Messaging
-- [ ] SQS vs EventBridge
 
 ### Compute
 
