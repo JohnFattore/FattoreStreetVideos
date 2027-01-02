@@ -1,0 +1,217 @@
+[
+ {
+  "text": "EC2",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "text": "is",
+  "start": 0.72,
+  "end": 0.88
+ },
+ {
+  "text": "a",
+  "start": 0.88,
+  "end": 0.88
+ },
+ {
+  "text": "virtual",
+  "start": 0.88,
+  "end": 1.2
+ },
+ {
+  "text": "server,",
+  "start": 1.2,
+  "end": 1.6
+ },
+ {
+  "text": "while",
+  "start": 1.76,
+  "end": 2.0
+ },
+ {
+  "text": "ECS",
+  "start": 2.08,
+  "end": 2.56
+ },
+ {
+  "text": "runs",
+  "start": 2.56,
+  "end": 2.72
+ },
+ {
+  "text": "your",
+  "start": 2.72,
+  "end": 2.8
+ },
+ {
+  "text": "containers.",
+  "start": 2.8,
+  "end": 3.36
+ },
+ {
+  "text": "It",
+  "start": 3.52,
+  "end": 3.68
+ },
+ {
+  "text": "places",
+  "start": 3.68,
+  "end": 3.92
+ },
+ {
+  "text": "them",
+  "start": 3.92,
+  "end": 4.08
+ },
+ {
+  "text": "on",
+  "start": 4.08,
+  "end": 4.16
+ },
+ {
+  "text": "compute",
+  "start": 4.16,
+  "end": 4.48
+ },
+ {
+  "text": "underneath,",
+  "start": 4.56,
+  "end": 4.96
+ },
+ {
+  "text": "and",
+  "start": 5.12,
+  "end": 5.28
+ },
+ {
+  "text": "two",
+  "start": 5.52,
+  "end": 5.68
+ },
+ {
+  "text": "common",
+  "start": 5.68,
+  "end": 5.92
+ },
+ {
+  "text": "choices",
+  "start": 5.92,
+  "end": 6.32
+ },
+ {
+  "text": "are",
+  "start": 6.4,
+  "end": 6.48
+ },
+ {
+  "text": "EC2",
+  "start": 6.48,
+  "end": 7.04
+ },
+ {
+  "text": "and",
+  "start": 7.04,
+  "end": 7.2
+ },
+ {
+  "text": "Fargate.",
+  "start": 7.2,
+  "end": 7.6
+ },
+ {
+  "text": "Tell",
+  "start": 7.76,
+  "end": 8.0
+ },
+ {
+  "text": "ECS",
+  "start": 8.0,
+  "end": 8.4
+ },
+ {
+  "text": "to",
+  "start": 8.48,
+  "end": 8.48
+ },
+ {
+  "text": "keep",
+  "start": 8.48,
+  "end": 8.72
+ },
+ {
+  "text": "three",
+  "start": 8.72,
+  "end": 8.88
+ },
+ {
+  "text": "copies",
+  "start": 8.88,
+  "end": 9.2
+ },
+ {
+  "text": "of",
+  "start": 9.2,
+  "end": 9.28
+ },
+ {
+  "text": "your",
+  "start": 9.28,
+  "end": 9.36
+ },
+ {
+  "text": "order",
+  "start": 9.44,
+  "end": 9.6
+ },
+ {
+  "text": "service",
+  "start": 9.6,
+  "end": 9.84
+ },
+ {
+  "text": "running,",
+  "start": 9.84,
+  "end": 10.16
+ },
+ {
+  "text": "and",
+  "start": 10.32,
+  "end": 10.56
+ },
+ {
+  "text": "if",
+  "start": 10.72,
+  "end": 10.88
+ },
+ {
+  "text": "one",
+  "start": 10.88,
+  "end": 11.04
+ },
+ {
+  "text": "fails,",
+  "start": 11.04,
+  "end": 11.44
+ },
+ {
+  "text": "ECS",
+  "start": 11.68,
+  "end": 12.16
+ },
+ {
+  "text": "starts",
+  "start": 12.16,
+  "end": 12.48
+ },
+ {
+  "text": "a",
+  "start": 12.48,
+  "end": 12.56
+ },
+ {
+  "text": "replacement.",
+  "start": 12.56,
+  "end": 12.96
+ }
+]

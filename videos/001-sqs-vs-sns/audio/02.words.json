@@ -1,0 +1,162 @@
+[
+ {
+  "text": "SQS",
+  "start": 0.25,
+  "end": 0.85
+ },
+ {
+  "text": "is",
+  "start": 0.85,
+  "end": 0.963
+ },
+ {
+  "text": "a",
+  "start": 0.963,
+  "end": 1.062
+ },
+ {
+  "text": "queue.",
+  "start": 1.062,
+  "end": 1.488
+ },
+ {
+  "text": "Messages",
+  "start": 1.488,
+  "end": 1.962
+ },
+ {
+  "text": "wait",
+  "start": 1.962,
+  "end": 2.212
+ },
+ {
+  "text": "until",
+  "start": 2.212,
+  "end": 2.438
+ },
+ {
+  "text": "a",
+  "start": 2.438,
+  "end": 2.5
+ },
+ {
+  "text": "consumer",
+  "start": 2.5,
+  "end": 3.05
+ },
+ {
+  "text": "pulls",
+  "start": 3.05,
+  "end": 3.375
+ },
+ {
+  "text": "one.",
+  "start": 3.375,
+  "end": 3.975
+ },
+ {
+  "text": "While",
+  "start": 3.975,
+  "end": 4.162
+ },
+ {
+  "text": "it",
+  "start": 4.162,
+  "end": 4.25
+ },
+ {
+  "text": "works,",
+  "start": 4.25,
+  "end": 4.575
+ },
+ {
+  "text": "that",
+  "start": 4.575,
+  "end": 4.775
+ },
+ {
+  "text": "message",
+  "start": 4.775,
+  "end": 5.15
+ },
+ {
+  "text": "is",
+  "start": 5.15,
+  "end": 5.3
+ },
+ {
+  "text": "hidden",
+  "start": 5.3,
+  "end": 5.625
+ },
+ {
+  "text": "from",
+  "start": 5.625,
+  "end": 5.763
+ },
+ {
+  "text": "the",
+  "start": 5.763,
+  "end": 5.875
+ },
+ {
+  "text": "others.",
+  "start": 5.875,
+  "end": 6.612
+ },
+ {
+  "text": "Finish,",
+  "start": 6.612,
+  "end": 7.062
+ },
+ {
+  "text": "and",
+  "start": 7.062,
+  "end": 7.162
+ },
+ {
+  "text": "the",
+  "start": 7.162,
+  "end": 7.25
+ },
+ {
+  "text": "consumer",
+  "start": 7.25,
+  "end": 7.775
+ },
+ {
+  "text": "deletes",
+  "start": 7.775,
+  "end": 8.125
+ },
+ {
+  "text": "it.",
+  "start": 8.125,
+  "end": 8.312
+ },
+ {
+  "text": "Crash,",
+  "start": 8.312,
+  "end": 8.738
+ },
+ {
+  "text": "and",
+  "start": 8.738,
+  "end": 8.838
+ },
+ {
+  "text": "it",
+  "start": 8.838,
+  "end": 8.925
+ },
+ {
+  "text": "comes",
+  "start": 8.925,
+  "end": 9.2
+ },
+ {
+  "text": "back.",
+  "start": 9.2,
+  "end": 10.0
+ }
+]

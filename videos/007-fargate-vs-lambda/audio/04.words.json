@@ -1,0 +1,197 @@
+[
+ {
+  "text": "Now,",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "the",
+  "start": 0.32,
+  "end": 0.4
+ },
+ {
+  "text": "bill.",
+  "start": 0.4,
+  "end": 0.72
+ },
+ {
+  "text": "By",
+  "start": 0.88,
+  "end": 1.04
+ },
+ {
+  "text": "default,",
+  "start": 1.04,
+  "end": 1.44
+ },
+ {
+  "text": "Lambda",
+  "start": 1.44,
+  "end": 1.76
+ },
+ {
+  "text": "charges",
+  "start": 1.76,
+  "end": 2.08
+ },
+ {
+  "text": "per",
+  "start": 2.08,
+  "end": 2.24
+ },
+ {
+  "text": "request,",
+  "start": 2.24,
+  "end": 2.64
+ },
+ {
+  "text": "plus",
+  "start": 2.72,
+  "end": 3.04
+ },
+ {
+  "text": "the",
+  "start": 3.04,
+  "end": 3.12
+ },
+ {
+  "text": "time",
+  "start": 3.12,
+  "end": 3.36
+ },
+ {
+  "text": "your",
+  "start": 3.36,
+  "end": 3.44
+ },
+ {
+  "text": "code",
+  "start": 3.44,
+  "end": 3.68
+ },
+ {
+  "text": "runs.",
+  "start": 3.68,
+  "end": 4.08
+ },
+ {
+  "text": "No",
+  "start": 4.16,
+  "end": 4.32
+ },
+ {
+  "text": "requests,",
+  "start": 4.32,
+  "end": 4.88
+ },
+ {
+  "text": "no",
+  "start": 4.96,
+  "end": 5.12
+ },
+ {
+  "text": "compute",
+  "start": 5.12,
+  "end": 5.36
+ },
+ {
+  "text": "charge.",
+  "start": 5.36,
+  "end": 5.76
+ },
+ {
+  "text": "Fargate",
+  "start": 5.76,
+  "end": 6.16
+ },
+ {
+  "text": "charges",
+  "start": 6.16,
+  "end": 6.56
+ },
+ {
+  "text": "for",
+  "start": 6.56,
+  "end": 6.64
+ },
+ {
+  "text": "CPU",
+  "start": 6.64,
+  "end": 7.04
+ },
+ {
+  "text": "and",
+  "start": 7.12,
+  "end": 7.28
+ },
+ {
+  "text": "memory,",
+  "start": 7.28,
+  "end": 7.68
+ },
+ {
+  "text": "for",
+  "start": 7.76,
+  "end": 7.92
+ },
+ {
+  "text": "as",
+  "start": 7.92,
+  "end": 8.0
+ },
+ {
+  "text": "long",
+  "start": 8.0,
+  "end": 8.16
+ },
+ {
+  "text": "as",
+  "start": 8.16,
+  "end": 8.24
+ },
+ {
+  "text": "the",
+  "start": 8.24,
+  "end": 8.24
+ },
+ {
+  "text": "container",
+  "start": 8.24,
+  "end": 8.64
+ },
+ {
+  "text": "runs.",
+  "start": 8.64,
+  "end": 9.04
+ },
+ {
+  "text": "So",
+  "start": 9.12,
+  "end": 9.52
+ },
+ {
+  "text": "idle",
+  "start": 9.6,
+  "end": 9.84
+ },
+ {
+  "text": "time",
+  "start": 9.84,
+  "end": 10.08
+ },
+ {
+  "text": "still",
+  "start": 10.08,
+  "end": 10.4
+ },
+ {
+  "text": "costs",
+  "start": 10.4,
+  "end": 10.72
+ },
+ {
+  "text": "you.",
+  "start": 10.72,
+  "end": 10.88
+ }
+]

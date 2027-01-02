@@ -1,0 +1,147 @@
+[
+ {
+  "text": "Which",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "one?",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "text": "Pick",
+  "start": 0.64,
+  "end": 0.8
+ },
+ {
+  "text": "Multi",
+  "start": 0.8,
+  "end": 1.04
+ },
+ {
+  "text": "AZ",
+  "start": 1.12,
+  "end": 1.28
+ },
+ {
+  "text": "to",
+  "start": 1.28,
+  "end": 1.44
+ },
+ {
+  "text": "survive",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "text": "a",
+  "start": 1.92,
+  "end": 1.92
+ },
+ {
+  "text": "failure.",
+  "start": 1.92,
+  "end": 2.4
+ },
+ {
+  "text": "Failover",
+  "start": 2.48,
+  "end": 3.04
+ },
+ {
+  "text": "is",
+  "start": 3.04,
+  "end": 3.12
+ },
+ {
+  "text": "automatic.",
+  "start": 3.2,
+  "end": 3.68
+ },
+ {
+  "text": "Add",
+  "start": 3.76,
+  "end": 4.0
+ },
+ {
+  "text": "read",
+  "start": 4.0,
+  "end": 4.16
+ },
+ {
+  "text": "replicas",
+  "start": 4.16,
+  "end": 4.56
+ },
+ {
+  "text": "to",
+  "start": 4.64,
+  "end": 4.64
+ },
+ {
+  "text": "serve",
+  "start": 4.64,
+  "end": 4.88
+ },
+ {
+  "text": "more",
+  "start": 4.88,
+  "end": 5.12
+ },
+ {
+  "text": "reads.",
+  "start": 5.12,
+  "end": 5.44
+ },
+ {
+  "text": "Your",
+  "start": 5.68,
+  "end": 5.84
+ },
+ {
+  "text": "app",
+  "start": 5.84,
+  "end": 6.08
+ },
+ {
+  "text": "chooses",
+  "start": 6.08,
+  "end": 6.4
+ },
+ {
+  "text": "where",
+  "start": 6.4,
+  "end": 6.56
+ },
+ {
+  "text": "reads",
+  "start": 6.56,
+  "end": 6.88
+ },
+ {
+  "text": "go.",
+  "start": 6.88,
+  "end": 7.2
+ },
+ {
+  "text": "Both",
+  "start": 7.28,
+  "end": 7.52
+ },
+ {
+  "text": "problems?",
+  "start": 7.52,
+  "end": 8.0
+ },
+ {
+  "text": "Use",
+  "start": 8.16,
+  "end": 8.48
+ },
+ {
+  "text": "both.",
+  "start": 8.48,
+  "end": 8.64
+ }
+]

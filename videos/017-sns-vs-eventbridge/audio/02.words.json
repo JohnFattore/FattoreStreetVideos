@@ -1,0 +1,262 @@
+[
+ {
+  "text": "Say",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "text": "a",
+  "start": 0.24,
+  "end": 0.32
+ },
+ {
+  "text": "customer",
+  "start": 0.32,
+  "end": 0.64
+ },
+ {
+  "text": "places",
+  "start": 0.64,
+  "end": 0.96
+ },
+ {
+  "text": "an",
+  "start": 0.96,
+  "end": 1.04
+ },
+ {
+  "text": "order,",
+  "start": 1.12,
+  "end": 1.44
+ },
+ {
+  "text": "and",
+  "start": 1.52,
+  "end": 1.6
+ },
+ {
+  "text": "three",
+  "start": 1.6,
+  "end": 1.84
+ },
+ {
+  "text": "services",
+  "start": 1.84,
+  "end": 2.32
+ },
+ {
+  "text": "need",
+  "start": 2.32,
+  "end": 2.56
+ },
+ {
+  "text": "to",
+  "start": 2.56,
+  "end": 2.56
+ },
+ {
+  "text": "know.",
+  "start": 2.56,
+  "end": 2.88
+ },
+ {
+  "text": "Publish",
+  "start": 3.04,
+  "end": 3.36
+ },
+ {
+  "text": "that",
+  "start": 3.36,
+  "end": 3.44
+ },
+ {
+  "text": "event",
+  "start": 3.44,
+  "end": 3.76
+ },
+ {
+  "text": "to",
+  "start": 3.84,
+  "end": 3.84
+ },
+ {
+  "text": "an",
+  "start": 3.84,
+  "end": 3.92
+ },
+ {
+  "text": "SNS",
+  "start": 3.92,
+  "end": 4.32
+ },
+ {
+  "text": "topic,",
+  "start": 4.32,
+  "end": 4.72
+ },
+ {
+  "text": "and",
+  "start": 4.88,
+  "end": 4.96
+ },
+ {
+  "text": "it",
+  "start": 4.96,
+  "end": 5.04
+ },
+ {
+  "text": "pushes",
+  "start": 5.04,
+  "end": 5.28
+ },
+ {
+  "text": "a",
+  "start": 5.28,
+  "end": 5.36
+ },
+ {
+  "text": "copy",
+  "start": 5.36,
+  "end": 5.6
+ },
+ {
+  "text": "to",
+  "start": 5.68,
+  "end": 5.76
+ },
+ {
+  "text": "all",
+  "start": 5.76,
+  "end": 5.92
+ },
+ {
+  "text": "three.",
+  "start": 5.92,
+  "end": 6.24
+ },
+ {
+  "text": "Send",
+  "start": 6.4,
+  "end": 6.64
+ },
+ {
+  "text": "it",
+  "start": 6.64,
+  "end": 6.72
+ },
+ {
+  "text": "to",
+  "start": 6.8,
+  "end": 6.88
+ },
+ {
+  "text": "EventBridge",
+  "start": 6.88,
+  "end": 7.28
+ },
+ {
+  "text": "instead,",
+  "start": 7.28,
+  "end": 7.76
+ },
+ {
+  "text": "and",
+  "start": 7.92,
+  "end": 8.0
+ },
+ {
+  "text": "it",
+  "start": 8.0,
+  "end": 8.08
+ },
+ {
+  "text": "can",
+  "start": 8.08,
+  "end": 8.24
+ },
+ {
+  "text": "reach",
+  "start": 8.24,
+  "end": 8.48
+ },
+ {
+  "text": "the",
+  "start": 8.48,
+  "end": 8.56
+ },
+ {
+  "text": "same",
+  "start": 8.56,
+  "end": 8.88
+ },
+ {
+  "text": "three.",
+  "start": 8.88,
+  "end": 9.2
+ },
+ {
+  "text": "Both",
+  "start": 9.36,
+  "end": 9.6
+ },
+ {
+  "text": "can",
+  "start": 9.6,
+  "end": 9.76
+ },
+ {
+  "text": "filter",
+  "start": 9.76,
+  "end": 10.08
+ },
+ {
+  "text": "messages,",
+  "start": 10.08,
+  "end": 10.48
+ },
+ {
+  "text": "too.",
+  "start": 10.48,
+  "end": 10.72
+ },
+ {
+  "text": "For",
+  "start": 10.8,
+  "end": 11.04
+ },
+ {
+  "text": "a",
+  "start": 11.04,
+  "end": 11.04
+ },
+ {
+  "text": "job",
+  "start": 11.04,
+  "end": 11.28
+ },
+ {
+  "text": "like",
+  "start": 11.28,
+  "end": 11.52
+ },
+ {
+  "text": "this,",
+  "start": 11.52,
+  "end": 11.84
+ },
+ {
+  "text": "either",
+  "start": 12.0,
+  "end": 12.24
+ },
+ {
+  "text": "one",
+  "start": 12.24,
+  "end": 12.48
+ },
+ {
+  "text": "works.",
+  "start": 12.48,
+  "end": 12.8
+ }
+]

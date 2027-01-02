@@ -1,0 +1,257 @@
+[
+ {
+  "text": "An",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "text": "internet",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "text": "gateway",
+  "start": 0.48,
+  "end": 0.8
+ },
+ {
+  "text": "attaches",
+  "start": 0.8,
+  "end": 1.2
+ },
+ {
+  "text": "to",
+  "start": 1.2,
+  "end": 1.28
+ },
+ {
+  "text": "your",
+  "start": 1.28,
+  "end": 1.36
+ },
+ {
+  "text": "VPC.",
+  "start": 1.36,
+  "end": 1.92
+ },
+ {
+  "text": "A",
+  "start": 1.92,
+  "end": 1.92
+ },
+ {
+  "text": "subnet",
+  "start": 2.16,
+  "end": 2.56
+ },
+ {
+  "text": "is",
+  "start": 2.56,
+  "end": 2.64
+ },
+ {
+  "text": "public",
+  "start": 2.64,
+  "end": 2.96
+ },
+ {
+  "text": "when",
+  "start": 2.96,
+  "end": 3.12
+ },
+ {
+  "text": "its",
+  "start": 3.12,
+  "end": 3.2
+ },
+ {
+  "text": "route",
+  "start": 3.2,
+  "end": 3.36
+ },
+ {
+  "text": "table",
+  "start": 3.36,
+  "end": 3.6
+ },
+ {
+  "text": "points",
+  "start": 3.6,
+  "end": 3.84
+ },
+ {
+  "text": "to",
+  "start": 3.84,
+  "end": 3.92
+ },
+ {
+  "text": "that",
+  "start": 3.92,
+  "end": 4.08
+ },
+ {
+  "text": "gateway.",
+  "start": 4.08,
+  "end": 4.48
+ },
+ {
+  "text": "Put",
+  "start": 4.64,
+  "end": 4.72
+ },
+ {
+  "text": "a",
+  "start": 4.72,
+  "end": 4.72
+ },
+ {
+  "text": "web",
+  "start": 4.72,
+  "end": 4.96
+ },
+ {
+  "text": "server",
+  "start": 4.96,
+  "end": 5.12
+ },
+ {
+  "text": "there,",
+  "start": 5.12,
+  "end": 5.36
+ },
+ {
+  "text": "with",
+  "start": 5.36,
+  "end": 5.52
+ },
+ {
+  "text": "a",
+  "start": 5.52,
+  "end": 5.52
+ },
+ {
+  "text": "public",
+  "start": 5.52,
+  "end": 5.76
+ },
+ {
+  "text": "IP.",
+  "start": 5.76,
+  "end": 6.16
+ },
+ {
+  "text": "Its",
+  "start": 6.32,
+  "end": 6.48
+ },
+ {
+  "text": "request",
+  "start": 6.48,
+  "end": 6.88
+ },
+ {
+  "text": "goes",
+  "start": 6.88,
+  "end": 7.04
+ },
+ {
+  "text": "out",
+  "start": 7.04,
+  "end": 7.2
+ },
+ {
+  "text": "through",
+  "start": 7.2,
+  "end": 7.36
+ },
+ {
+  "text": "the",
+  "start": 7.36,
+  "end": 7.44
+ },
+ {
+  "text": "internet",
+  "start": 7.44,
+  "end": 7.76
+ },
+ {
+  "text": "gateway.",
+  "start": 7.76,
+  "end": 8.08
+ },
+ {
+  "text": "A",
+  "start": 8.24,
+  "end": 8.32
+ },
+ {
+  "text": "visitor's",
+  "start": 8.32,
+  "end": 8.72
+ },
+ {
+  "text": "request",
+  "start": 8.72,
+  "end": 9.04
+ },
+ {
+  "text": "can",
+  "start": 9.04,
+  "end": 9.12
+ },
+ {
+  "text": "come",
+  "start": 9.12,
+  "end": 9.36
+ },
+ {
+  "text": "in",
+  "start": 9.36,
+  "end": 9.44
+ },
+ {
+  "text": "the",
+  "start": 9.44,
+  "end": 9.44
+ },
+ {
+  "text": "same",
+  "start": 9.44,
+  "end": 9.68
+ },
+ {
+  "text": "way,",
+  "start": 9.68,
+  "end": 10.0
+ },
+ {
+  "text": "if",
+  "start": 10.16,
+  "end": 10.24
+ },
+ {
+  "text": "your",
+  "start": 10.24,
+  "end": 10.32
+ },
+ {
+  "text": "security",
+  "start": 10.32,
+  "end": 10.72
+ },
+ {
+  "text": "rules",
+  "start": 10.72,
+  "end": 10.96
+ },
+ {
+  "text": "allow",
+  "start": 10.96,
+  "end": 11.2
+ },
+ {
+  "text": "it.",
+  "start": 11.2,
+  "end": 11.28
+ }
+]

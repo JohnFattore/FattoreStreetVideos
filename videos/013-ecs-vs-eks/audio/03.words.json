@@ -1,0 +1,462 @@
+[
+ {
+  "text": "The",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "text": "difference",
+  "start": 0.08,
+  "end": 0.4
+ },
+ {
+  "text": "is",
+  "start": 0.4,
+  "end": 0.48
+ },
+ {
+  "text": "what",
+  "start": 0.48,
+  "end": 0.64
+ },
+ {
+  "text": "you",
+  "start": 0.64,
+  "end": 0.8
+ },
+ {
+  "text": "talk",
+  "start": 0.8,
+  "end": 0.96
+ },
+ {
+  "text": "to.",
+  "start": 1.04,
+  "end": 1.04
+ },
+ {
+  "text": "ECS",
+  "start": 1.36,
+  "end": 1.84
+ },
+ {
+  "text": "has",
+  "start": 1.84,
+  "end": 1.92
+ },
+ {
+  "text": "AWS's",
+  "start": 2.0,
+  "end": 2.56
+ },
+ {
+  "text": "own",
+  "start": 2.64,
+  "end": 2.8
+ },
+ {
+  "text": "API.",
+  "start": 2.88,
+  "end": 3.36
+ },
+ {
+  "text": "You",
+  "start": 3.52,
+  "end": 3.6
+ },
+ {
+  "text": "give",
+  "start": 3.6,
+  "end": 3.68
+ },
+ {
+  "text": "it",
+  "start": 3.68,
+  "end": 3.76
+ },
+ {
+  "text": "a",
+  "start": 3.76,
+  "end": 3.84
+ },
+ {
+  "text": "task",
+  "start": 3.84,
+  "end": 4.16
+ },
+ {
+  "text": "definition,",
+  "start": 4.16,
+  "end": 4.64
+ },
+ {
+  "text": "say",
+  "start": 4.72,
+  "end": 4.96
+ },
+ {
+  "text": "how",
+  "start": 4.96,
+  "end": 5.04
+ },
+ {
+  "text": "many",
+  "start": 5.04,
+  "end": 5.28
+ },
+ {
+  "text": "to",
+  "start": 5.28,
+  "end": 5.28
+ },
+ {
+  "text": "run,",
+  "start": 5.28,
+  "end": 5.6
+ },
+ {
+  "text": "and",
+  "start": 5.84,
+  "end": 6.0
+ },
+ {
+  "text": "it",
+  "start": 6.0,
+  "end": 6.08
+ },
+ {
+  "text": "starts",
+  "start": 6.08,
+  "end": 6.4
+ },
+ {
+  "text": "your",
+  "start": 6.4,
+  "end": 6.4
+ },
+ {
+  "text": "containers.",
+  "start": 6.4,
+  "end": 6.96
+ },
+ {
+  "text": "EKS",
+  "start": 7.12,
+  "end": 7.6
+ },
+ {
+  "text": "is",
+  "start": 7.6,
+  "end": 7.6
+ },
+ {
+  "text": "managed",
+  "start": 7.6,
+  "end": 8.0
+ },
+ {
+  "text": "Kubernetes.",
+  "start": 8.0,
+  "end": 8.4
+ },
+ {
+  "text": "Kubernetes",
+  "start": 8.965,
+  "end": 9.445
+ },
+ {
+  "text": "is",
+  "start": 9.445,
+  "end": 9.605
+ },
+ {
+  "text": "open-source",
+  "start": 9.605,
+  "end": 10.085
+ },
+ {
+  "text": "software",
+  "start": 10.085,
+  "end": 10.485
+ },
+ {
+  "text": "for",
+  "start": 10.485,
+  "end": 10.565
+ },
+ {
+  "text": "running",
+  "start": 10.565,
+  "end": 10.805
+ },
+ {
+  "text": "containers,",
+  "start": 10.805,
+  "end": 11.285
+ },
+ {
+  "text": "not",
+  "start": 11.525,
+  "end": 11.685
+ },
+ {
+  "text": "made",
+  "start": 11.685,
+  "end": 12.005
+ },
+ {
+  "text": "by",
+  "start": 12.005,
+  "end": 12.085
+ },
+ {
+  "text": "AWS.",
+  "start": 12.165,
+  "end": 12.805
+ },
+ {
+  "text": "You",
+  "start": 12.965,
+  "end": 13.125
+ },
+ {
+  "text": "use",
+  "start": 13.125,
+  "end": 13.365
+ },
+ {
+  "text": "its",
+  "start": 13.365,
+  "end": 13.445
+ },
+ {
+  "text": "standard",
+  "start": 13.445,
+  "end": 13.925
+ },
+ {
+  "text": "API,",
+  "start": 13.925,
+  "end": 14.485
+ },
+ {
+  "text": "give",
+  "start": 14.645,
+  "end": 14.805
+ },
+ {
+  "text": "it",
+  "start": 14.805,
+  "end": 14.885
+ },
+ {
+  "text": "a",
+  "start": 14.885,
+  "end": 14.885
+ },
+ {
+  "text": "setup",
+  "start": 14.885,
+  "end": 15.205
+ },
+ {
+  "text": "file,",
+  "start": 15.205,
+  "end": 15.525
+ },
+ {
+  "text": "and",
+  "start": 15.765,
+  "end": 15.845
+ },
+ {
+  "text": "it",
+  "start": 15.845,
+  "end": 15.845
+ },
+ {
+  "text": "starts",
+  "start": 15.845,
+  "end": 16.245
+ },
+ {
+  "text": "your",
+  "start": 16.245,
+  "end": 16.325
+ },
+ {
+  "text": "containers",
+  "start": 16.325,
+  "end": 16.725
+ },
+ {
+  "text": "in",
+  "start": 16.725,
+  "end": 16.805
+ },
+ {
+  "text": "pods.",
+  "start": 16.805,
+  "end": 17.205
+ },
+ {
+  "text": "Each",
+  "start": 17.445,
+  "end": 17.605
+ },
+ {
+  "text": "pod",
+  "start": 17.685,
+  "end": 18.005
+ },
+ {
+  "text": "holds",
+  "start": 18.085,
+  "end": 18.245
+ },
+ {
+  "text": "one",
+  "start": 18.245,
+  "end": 18.565
+ },
+ {
+  "text": "or",
+  "start": 18.565,
+  "end": 18.725
+ },
+ {
+  "text": "more.",
+  "start": 18.725,
+  "end": 19.045
+ },
+ {
+  "text": "Kubernetes",
+  "start": 19.205,
+  "end": 19.685
+ },
+ {
+  "text": "also",
+  "start": 19.765,
+  "end": 20.005
+ },
+ {
+  "text": "runs",
+  "start": 20.005,
+  "end": 20.325
+ },
+ {
+  "text": "outside",
+  "start": 20.405,
+  "end": 20.805
+ },
+ {
+  "text": "AWS.",
+  "start": 20.885,
+  "end": 21.525
+ },
+ {
+  "text": "With",
+  "start": 21.685,
+  "end": 21.845
+ },
+ {
+  "text": "a",
+  "start": 21.845,
+  "end": 21.845
+ },
+ {
+  "text": "few",
+  "start": 21.845,
+  "end": 22.005
+ },
+ {
+  "text": "changes,",
+  "start": 22.005,
+  "end": 22.565
+ },
+ {
+  "text": "you",
+  "start": 22.725,
+  "end": 22.805
+ },
+ {
+  "text": "can",
+  "start": 22.805,
+  "end": 22.885
+ },
+ {
+  "text": "take",
+  "start": 22.885,
+  "end": 23.045
+ },
+ {
+  "text": "the",
+  "start": 23.045,
+  "end": 23.125
+ },
+ {
+  "text": "same",
+  "start": 23.125,
+  "end": 23.445
+ },
+ {
+  "text": "basic",
+  "start": 23.445,
+  "end": 23.845
+ },
+ {
+  "text": "setup",
+  "start": 23.845,
+  "end": 24.165
+ },
+ {
+  "text": "to",
+  "start": 24.165,
+  "end": 24.245
+ },
+ {
+  "text": "your",
+  "start": 24.245,
+  "end": 24.325
+ },
+ {
+  "text": "own",
+  "start": 24.405,
+  "end": 24.565
+ },
+ {
+  "text": "data",
+  "start": 24.565,
+  "end": 24.805
+ },
+ {
+  "text": "center.",
+  "start": 24.805,
+  "end": 25.125
+ },
+ {
+  "text": "Your",
+  "start": 25.285,
+  "end": 25.445
+ },
+ {
+  "text": "skills",
+  "start": 25.445,
+  "end": 25.845
+ },
+ {
+  "text": "carry",
+  "start": 25.845,
+  "end": 26.165
+ },
+ {
+  "text": "over",
+  "start": 26.165,
+  "end": 26.325
+ },
+ {
+  "text": "too.",
+  "start": 26.325,
+  "end": 26.645
+ }
+]

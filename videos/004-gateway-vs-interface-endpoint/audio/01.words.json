@@ -1,0 +1,97 @@
+[
+ {
+  "text": "Gateway",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "endpoint,",
+  "start": 0.32,
+  "end": 0.72
+ },
+ {
+  "text": "or",
+  "start": 0.88,
+  "end": 1.2
+ },
+ {
+  "text": "interface",
+  "start": 1.28,
+  "end": 1.6
+ },
+ {
+  "text": "endpoint?",
+  "start": 1.6,
+  "end": 2.0
+ },
+ {
+  "text": "One",
+  "start": 2.16,
+  "end": 2.4
+ },
+ {
+  "text": "is",
+  "start": 2.4,
+  "end": 2.64
+ },
+ {
+  "text": "a",
+  "start": 2.64,
+  "end": 2.72
+ },
+ {
+  "text": "free",
+  "start": 2.72,
+  "end": 2.96
+ },
+ {
+  "text": "route.",
+  "start": 2.96,
+  "end": 3.2
+ },
+ {
+  "text": "The",
+  "start": 3.36,
+  "end": 3.44
+ },
+ {
+  "text": "other",
+  "start": 3.44,
+  "end": 3.68
+ },
+ {
+  "text": "is",
+  "start": 3.68,
+  "end": 3.92
+ },
+ {
+  "text": "a",
+  "start": 4.0,
+  "end": 4.08
+ },
+ {
+  "text": "private",
+  "start": 4.08,
+  "end": 4.4
+ },
+ {
+  "text": "IP",
+  "start": 4.4,
+  "end": 4.64
+ },
+ {
+  "text": "you",
+  "start": 4.64,
+  "end": 4.8
+ },
+ {
+  "text": "pay",
+  "start": 4.8,
+  "end": 5.04
+ },
+ {
+  "text": "for.",
+  "start": 5.04,
+  "end": 5.2
+ }
+]

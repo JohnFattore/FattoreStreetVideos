@@ -1,0 +1,77 @@
+[
+ {
+  "text": "Set",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "text": "an",
+  "start": 0.24,
+  "end": 0.32
+ },
+ {
+  "text": "alarm",
+  "start": 0.32,
+  "end": 0.64
+ },
+ {
+  "text": "on",
+  "start": 0.64,
+  "end": 0.64
+ },
+ {
+  "text": "the",
+  "start": 0.64,
+  "end": 0.72
+ },
+ {
+  "text": "dead-letter",
+  "start": 0.72,
+  "end": 1.12
+ },
+ {
+  "text": "queue,",
+  "start": 1.12,
+  "end": 1.44
+ },
+ {
+  "text": "fix",
+  "start": 1.6,
+  "end": 1.76
+ },
+ {
+  "text": "the",
+  "start": 1.76,
+  "end": 1.84
+ },
+ {
+  "text": "bug,",
+  "start": 1.84,
+  "end": 2.16
+ },
+ {
+  "text": "then",
+  "start": 2.32,
+  "end": 2.64
+ },
+ {
+  "text": "send",
+  "start": 2.72,
+  "end": 2.96
+ },
+ {
+  "text": "the",
+  "start": 2.96,
+  "end": 3.04
+ },
+ {
+  "text": "orders",
+  "start": 3.04,
+  "end": 3.28
+ },
+ {
+  "text": "back.",
+  "start": 3.28,
+  "end": 3.6
+ }
+]

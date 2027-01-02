@@ -1,0 +1,77 @@
+[
+ {
+  "text": "EC2,",
+  "start": 0.0,
+  "end": 0.64
+ },
+ {
+  "text": "ECS,",
+  "start": 0.88,
+  "end": 1.52
+ },
+ {
+  "text": "or",
+  "start": 1.68,
+  "end": 2.0
+ },
+ {
+  "text": "Fargate?",
+  "start": 2.08,
+  "end": 2.48
+ },
+ {
+  "text": "It's",
+  "start": 2.72,
+  "end": 2.88
+ },
+ {
+  "text": "not",
+  "start": 2.88,
+  "end": 3.12
+ },
+ {
+  "text": "a",
+  "start": 3.12,
+  "end": 3.12
+ },
+ {
+  "text": "three-way",
+  "start": 3.12,
+  "end": 3.52
+ },
+ {
+  "text": "choice,",
+  "start": 3.52,
+  "end": 4.0
+ },
+ {
+  "text": "because",
+  "start": 4.16,
+  "end": 4.88
+ },
+ {
+  "text": "they",
+  "start": 5.04,
+  "end": 5.12
+ },
+ {
+  "text": "sit",
+  "start": 5.12,
+  "end": 5.36
+ },
+ {
+  "text": "on",
+  "start": 5.36,
+  "end": 5.52
+ },
+ {
+  "text": "two",
+  "start": 5.52,
+  "end": 5.68
+ },
+ {
+  "text": "layers.",
+  "start": 5.68,
+  "end": 6.16
+ }
+]

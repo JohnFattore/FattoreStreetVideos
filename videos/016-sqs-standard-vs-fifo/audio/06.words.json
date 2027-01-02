@@ -1,0 +1,167 @@
+[
+ {
+  "text": "So,",
+  "start": 0.4,
+  "end": 0.72
+ },
+ {
+  "text": "which",
+  "start": 0.88,
+  "end": 1.2
+ },
+ {
+  "text": "queue",
+  "start": 1.2,
+  "end": 1.36
+ },
+ {
+  "text": "should",
+  "start": 1.36,
+  "end": 1.6
+ },
+ {
+  "text": "you",
+  "start": 1.6,
+  "end": 1.68
+ },
+ {
+  "text": "use?",
+  "start": 1.68,
+  "end": 2.08
+ },
+ {
+  "text": "If",
+  "start": 2.24,
+  "end": 2.4
+ },
+ {
+  "text": "order",
+  "start": 2.48,
+  "end": 2.72
+ },
+ {
+  "text": "matters,",
+  "start": 2.72,
+  "end": 3.12
+ },
+ {
+  "text": "use",
+  "start": 3.28,
+  "end": 3.6
+ },
+ {
+  "text": "FIFO,",
+  "start": 3.6,
+  "end": 4.0
+ },
+ {
+  "text": "with",
+  "start": 4.16,
+  "end": 4.32
+ },
+ {
+  "text": "a",
+  "start": 4.32,
+  "end": 4.4
+ },
+ {
+  "text": "group",
+  "start": 4.4,
+  "end": 4.64
+ },
+ {
+  "text": "for",
+  "start": 4.64,
+  "end": 4.8
+ },
+ {
+  "text": "each",
+  "start": 4.88,
+  "end": 5.04
+ },
+ {
+  "text": "account",
+  "start": 5.04,
+  "end": 5.36
+ },
+ {
+  "text": "or",
+  "start": 5.44,
+  "end": 5.52
+ },
+ {
+  "text": "customer.",
+  "start": 5.52,
+  "end": 6.0
+ },
+ {
+  "text": "If",
+  "start": 6.16,
+  "end": 6.24
+ },
+ {
+  "text": "order",
+  "start": 6.32,
+  "end": 6.56
+ },
+ {
+  "text": "doesn't",
+  "start": 6.56,
+  "end": 6.8
+ },
+ {
+  "text": "matter,",
+  "start": 6.8,
+  "end": 7.12
+ },
+ {
+  "text": "and",
+  "start": 7.28,
+  "end": 7.44
+ },
+ {
+  "text": "repeats",
+  "start": 7.44,
+  "end": 7.84
+ },
+ {
+  "text": "are",
+  "start": 7.84,
+  "end": 7.92
+ },
+ {
+  "text": "fine,",
+  "start": 7.92,
+  "end": 8.32
+ },
+ {
+  "text": "use",
+  "start": 8.4,
+  "end": 8.64
+ },
+ {
+  "text": "standard.",
+  "start": 8.64,
+  "end": 9.04
+ },
+ {
+  "text": "Follow",
+  "start": 9.405,
+  "end": 9.725
+ },
+ {
+  "text": "for",
+  "start": 9.725,
+  "end": 9.885
+ },
+ {
+  "text": "more",
+  "start": 9.885,
+  "end": 10.045
+ },
+ {
+  "text": "AWS.",
+  "start": 10.125,
+  "end": 10.525
+ }
+]

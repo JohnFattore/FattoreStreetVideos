@@ -1,0 +1,202 @@
+[
+ {
+  "text": "Here's",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "text": "the",
+  "start": 0.24,
+  "end": 0.32
+ },
+ {
+  "text": "catch.",
+  "start": 0.32,
+  "end": 0.72
+ },
+ {
+  "text": "FIFO",
+  "start": 0.8,
+  "end": 1.28
+ },
+ {
+  "text": "only",
+  "start": 1.28,
+  "end": 1.52
+ },
+ {
+  "text": "keeps",
+  "start": 1.52,
+  "end": 1.76
+ },
+ {
+  "text": "order",
+  "start": 1.76,
+  "end": 2.08
+ },
+ {
+  "text": "within",
+  "start": 2.08,
+  "end": 2.32
+ },
+ {
+  "text": "a",
+  "start": 2.32,
+  "end": 2.32
+ },
+ {
+  "text": "message",
+  "start": 2.32,
+  "end": 2.72
+ },
+ {
+  "text": "group.",
+  "start": 2.72,
+  "end": 2.96
+ },
+ {
+  "text": "Suppose",
+  "start": 3.04,
+  "end": 3.44
+ },
+ {
+  "text": "every",
+  "start": 3.52,
+  "end": 3.76
+ },
+ {
+  "text": "account",
+  "start": 3.76,
+  "end": 4.0
+ },
+ {
+  "text": "shares",
+  "start": 4.0,
+  "end": 4.32
+ },
+ {
+  "text": "one",
+  "start": 4.32,
+  "end": 4.56
+ },
+ {
+  "text": "group.",
+  "start": 4.56,
+  "end": 4.8
+ },
+ {
+  "text": "A",
+  "start": 4.96,
+  "end": 4.96
+ },
+ {
+  "text": "consumer",
+  "start": 4.96,
+  "end": 5.44
+ },
+ {
+  "text": "pulls",
+  "start": 5.44,
+  "end": 5.68
+ },
+ {
+  "text": "account",
+  "start": 5.68,
+  "end": 6.0
+ },
+ {
+  "text": "A's",
+  "start": 6.0,
+  "end": 6.16
+ },
+ {
+  "text": "deposit,",
+  "start": 6.16,
+  "end": 6.64
+ },
+ {
+  "text": "and",
+  "start": 6.8,
+  "end": 6.88
+ },
+ {
+  "text": "gets",
+  "start": 6.88,
+  "end": 7.12
+ },
+ {
+  "text": "stuck",
+  "start": 7.12,
+  "end": 7.36
+ },
+ {
+  "text": "on",
+  "start": 7.36,
+  "end": 7.52
+ },
+ {
+  "text": "it.",
+  "start": 7.52,
+  "end": 7.68
+ },
+ {
+  "text": "While",
+  "start": 7.76,
+  "end": 8.0
+ },
+ {
+  "text": "it's",
+  "start": 8.0,
+  "end": 8.08
+ },
+ {
+  "text": "stuck,",
+  "start": 8.08,
+  "end": 8.4
+ },
+ {
+  "text": "accounts",
+  "start": 8.56,
+  "end": 8.88
+ },
+ {
+  "text": "B",
+  "start": 8.88,
+  "end": 9.04
+ },
+ {
+  "text": "and",
+  "start": 9.04,
+  "end": 9.12
+ },
+ {
+  "text": "C",
+  "start": 9.12,
+  "end": 9.44
+ },
+ {
+  "text": "have",
+  "start": 9.6,
+  "end": 9.76
+ },
+ {
+  "text": "to",
+  "start": 9.76,
+  "end": 9.84
+ },
+ {
+  "text": "wait",
+  "start": 9.84,
+  "end": 10.0
+ },
+ {
+  "text": "behind",
+  "start": 10.0,
+  "end": 10.32
+ },
+ {
+  "text": "it.",
+  "start": 10.32,
+  "end": 10.4
+ }
+]

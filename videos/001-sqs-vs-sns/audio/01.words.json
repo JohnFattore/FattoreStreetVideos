@@ -1,0 +1,77 @@
+[
+ {
+  "text": "SQS",
+  "start": 0.225,
+  "end": 0.9
+ },
+ {
+  "text": "or",
+  "start": 0.9,
+  "end": 1.025
+ },
+ {
+  "text": "SNS?",
+  "start": 1.025,
+  "end": 1.975
+ },
+ {
+  "text": "Both",
+  "start": 1.975,
+  "end": 2.2
+ },
+ {
+  "text": "move",
+  "start": 2.2,
+  "end": 2.425
+ },
+ {
+  "text": "messages,",
+  "start": 2.425,
+  "end": 2.938
+ },
+ {
+  "text": "but",
+  "start": 2.938,
+  "end": 3.075
+ },
+ {
+  "text": "one",
+  "start": 3.075,
+  "end": 3.225
+ },
+ {
+  "text": "holds",
+  "start": 3.225,
+  "end": 3.55
+ },
+ {
+  "text": "work,",
+  "start": 3.55,
+  "end": 3.862
+ },
+ {
+  "text": "and",
+  "start": 3.862,
+  "end": 3.962
+ },
+ {
+  "text": "the",
+  "start": 3.962,
+  "end": 4.037
+ },
+ {
+  "text": "other",
+  "start": 4.037,
+  "end": 4.275
+ },
+ {
+  "text": "spreads",
+  "start": 4.275,
+  "end": 4.65
+ },
+ {
+  "text": "news.",
+  "start": 4.65,
+  "end": 5.525
+ }
+]

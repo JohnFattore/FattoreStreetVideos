@@ -1,0 +1,352 @@
+[
+ {
+  "text": "Now",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "text": "put",
+  "start": 0.48,
+  "end": 0.56
+ },
+ {
+  "text": "an",
+  "start": 0.56,
+  "end": 0.64
+ },
+ {
+  "text": "order",
+  "start": 0.72,
+  "end": 0.88
+ },
+ {
+  "text": "server",
+  "start": 0.88,
+  "end": 1.12
+ },
+ {
+  "text": "in",
+  "start": 1.2,
+  "end": 1.28
+ },
+ {
+  "text": "a",
+  "start": 1.28,
+  "end": 1.28
+ },
+ {
+  "text": "private",
+  "start": 1.28,
+  "end": 1.68
+ },
+ {
+  "text": "subnet.",
+  "start": 1.68,
+  "end": 2.0
+ },
+ {
+  "text": "It",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "text": "needs",
+  "start": 2.32,
+  "end": 2.56
+ },
+ {
+  "text": "to",
+  "start": 2.64,
+  "end": 2.64
+ },
+ {
+  "text": "download",
+  "start": 2.64,
+  "end": 3.04
+ },
+ {
+  "text": "updates,",
+  "start": 3.04,
+  "end": 3.52
+ },
+ {
+  "text": "so",
+  "start": 3.68,
+  "end": 3.84
+ },
+ {
+  "text": "it",
+  "start": 3.84,
+  "end": 3.92
+ },
+ {
+  "text": "uses",
+  "start": 3.92,
+  "end": 4.16
+ },
+ {
+  "text": "a",
+  "start": 4.16,
+  "end": 4.24
+ },
+ {
+  "text": "public",
+  "start": 4.24,
+  "end": 4.56
+ },
+ {
+  "text": "NAT",
+  "start": 4.56,
+  "end": 4.72
+ },
+ {
+  "text": "gateway.",
+  "start": 4.72,
+  "end": 5.2
+ },
+ {
+  "text": "In",
+  "start": 5.28,
+  "end": 5.36
+ },
+ {
+  "text": "the",
+  "start": 5.36,
+  "end": 5.44
+ },
+ {
+  "text": "standard",
+  "start": 5.44,
+  "end": 5.76
+ },
+ {
+  "text": "setup,",
+  "start": 5.76,
+  "end": 6.16
+ },
+ {
+  "text": "that",
+  "start": 6.24,
+  "end": 6.48
+ },
+ {
+  "text": "gateway",
+  "start": 6.48,
+  "end": 6.88
+ },
+ {
+  "text": "sits",
+  "start": 6.88,
+  "end": 7.12
+ },
+ {
+  "text": "in",
+  "start": 7.12,
+  "end": 7.2
+ },
+ {
+  "text": "the",
+  "start": 7.2,
+  "end": 7.2
+ },
+ {
+  "text": "public",
+  "start": 7.2,
+  "end": 7.52
+ },
+ {
+  "text": "subnet.",
+  "start": 7.52,
+  "end": 7.84
+ },
+ {
+  "text": "The",
+  "start": 8.0,
+  "end": 8.08
+ },
+ {
+  "text": "request",
+  "start": 8.08,
+  "end": 8.48
+ },
+ {
+  "text": "goes",
+  "start": 8.48,
+  "end": 8.72
+ },
+ {
+  "text": "to",
+  "start": 8.8,
+  "end": 8.8
+ },
+ {
+  "text": "the",
+  "start": 8.8,
+  "end": 8.88
+ },
+ {
+  "text": "NAT",
+  "start": 8.88,
+  "end": 9.12
+ },
+ {
+  "text": "gateway,",
+  "start": 9.12,
+  "end": 9.52
+ },
+ {
+  "text": "then",
+  "start": 9.6,
+  "end": 9.92
+ },
+ {
+  "text": "out",
+  "start": 9.92,
+  "end": 10.16
+ },
+ {
+  "text": "through",
+  "start": 10.16,
+  "end": 10.24
+ },
+ {
+  "text": "the",
+  "start": 10.24,
+  "end": 10.32
+ },
+ {
+  "text": "internet",
+  "start": 10.32,
+  "end": 10.64
+ },
+ {
+  "text": "gateway.",
+  "start": 10.64,
+  "end": 11.04
+ },
+ {
+  "text": "So",
+  "start": 11.2,
+  "end": 11.52
+ },
+ {
+  "text": "you",
+  "start": 11.68,
+  "end": 11.84
+ },
+ {
+  "text": "need",
+  "start": 11.84,
+  "end": 12.08
+ },
+ {
+  "text": "both.",
+  "start": 12.08,
+  "end": 12.4
+ },
+ {
+  "text": "The",
+  "start": 12.48,
+  "end": 12.64
+ },
+ {
+  "text": "reply",
+  "start": 12.64,
+  "end": 12.96
+ },
+ {
+  "text": "comes",
+  "start": 12.96,
+  "end": 13.12
+ },
+ {
+  "text": "back",
+  "start": 13.12,
+  "end": 13.44
+ },
+ {
+  "text": "the",
+  "start": 13.44,
+  "end": 13.44
+ },
+ {
+  "text": "same",
+  "start": 13.44,
+  "end": 13.76
+ },
+ {
+  "text": "way.",
+  "start": 13.76,
+  "end": 14.0
+ },
+ {
+  "text": "But",
+  "start": 14.08,
+  "end": 14.24
+ },
+ {
+  "text": "the",
+  "start": 14.24,
+  "end": 14.32
+ },
+ {
+  "text": "internet",
+  "start": 14.32,
+  "end": 14.64
+ },
+ {
+  "text": "can't",
+  "start": 14.64,
+  "end": 14.88
+ },
+ {
+  "text": "start",
+  "start": 14.88,
+  "end": 15.04
+ },
+ {
+  "text": "a",
+  "start": 15.04,
+  "end": 15.04
+ },
+ {
+  "text": "connection",
+  "start": 15.04,
+  "end": 15.44
+ },
+ {
+  "text": "to",
+  "start": 15.52,
+  "end": 15.52
+ },
+ {
+  "text": "that",
+  "start": 15.6,
+  "end": 15.76
+ },
+ {
+  "text": "server",
+  "start": 15.76,
+  "end": 16.08
+ },
+ {
+  "text": "through",
+  "start": 16.16,
+  "end": 16.32
+ },
+ {
+  "text": "the",
+  "start": 16.32,
+  "end": 16.32
+ },
+ {
+  "text": "NAT",
+  "start": 16.32,
+  "end": 16.56
+ },
+ {
+  "text": "gateway.",
+  "start": 16.56,
+  "end": 16.88
+ }
+]
