@@ -23,24 +23,13 @@ Several Claude sessions often share the main checkout. If one session commits wi
    uv sync --project "$wt/voice"     # to make audio
    ```
 
-   Audio, MP4s and thumbnails are git-ignored too, so existing videos arrive without them. To re-render one, copy its audio from the main checkout first:
-
-   ```bash
-   cp -R "$main/videos/<NNN-slug>/audio" "$wt/videos/<NNN-slug>/"
-   ```
+   Audio, MP4s and thumbnails are tracked in git, so existing videos arrive complete and can be re-rendered as they are. Commit a new or re-rendered video's audio, MP4 and thumbnail in its PR, along with its scripts and scenes.
 
 3. Do all edits, audio, renders, commits and pushes in the worktree, using absolute paths (each Bash call starts back in the main checkout). Leave the main checkout's branch and working tree alone. Another session may be using them.
 
 4. After the PR merges, and only once the user confirms or `gh pr view <n> --json state` says `MERGED`, clean up. Shell variables don't carry between Bash calls, so set `main` and `wt` again as in step 1.
 
-   First copy the audio, MP4s and thumbnails back to the main checkout. They exist nowhere else, and `git worktree remove` deletes git-ignored files without warning. `--update` keeps any newer copy already there. If this fails, stop and don't remove the worktree:
-
-   ```bash
-   (cd "$wt" && git ls-files -oi --exclude-standard videos) \
-     | rsync -a --update --files-from=- "$wt/" "$main/"
-   ```
-
-   Then clean up:
+   If `git worktree remove` refuses because of modified or untracked files, don't reach for `--force`. Something, possibly a finished video, was never committed. Look at it with `git -C "$wt" status --short` and get it merged, or ask the user, before removing the worktree.
 
    ```bash
    git -C "$main" fetch --prune origin
