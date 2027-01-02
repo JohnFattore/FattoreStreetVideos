@@ -1,0 +1,247 @@
+[
+ {
+  "text": "Both",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "text": "servers",
+  "start": 0.24,
+  "end": 0.72
+ },
+ {
+  "text": "need",
+  "start": 0.96,
+  "end": 1.2
+ },
+ {
+  "text": "the",
+  "start": 1.2,
+  "end": 1.2
+ },
+ {
+  "text": "same",
+  "start": 1.2,
+  "end": 1.52
+ },
+ {
+  "text": "page",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "text": "templates,",
+  "start": 1.84,
+  "end": 2.32
+ },
+ {
+  "text": "so",
+  "start": 2.48,
+  "end": 2.72
+ },
+ {
+  "text": "keep",
+  "start": 2.8,
+  "end": 3.04
+ },
+ {
+  "text": "those",
+  "start": 3.04,
+  "end": 3.2
+ },
+ {
+  "text": "in",
+  "start": 3.2,
+  "end": 3.28
+ },
+ {
+  "text": "EFS,",
+  "start": 3.36,
+  "end": 3.92
+ },
+ {
+  "text": "a",
+  "start": 4.08,
+  "end": 4.16
+ },
+ {
+  "text": "shared",
+  "start": 4.16,
+  "end": 4.48
+ },
+ {
+  "text": "file",
+  "start": 4.48,
+  "end": 4.72
+ },
+ {
+  "text": "system.",
+  "start": 4.72,
+  "end": 5.12
+ },
+ {
+  "text": "Many",
+  "start": 5.28,
+  "end": 5.52
+ },
+ {
+  "text": "Linux",
+  "start": 5.52,
+  "end": 5.84
+ },
+ {
+  "text": "instances",
+  "start": 5.84,
+  "end": 6.4
+ },
+ {
+  "text": "can",
+  "start": 6.56,
+  "end": 6.72
+ },
+ {
+  "text": "mount",
+  "start": 6.72,
+  "end": 6.96
+ },
+ {
+  "text": "it",
+  "start": 6.96,
+  "end": 7.12
+ },
+ {
+  "text": "at",
+  "start": 7.12,
+  "end": 7.28
+ },
+ {
+  "text": "once,",
+  "start": 7.28,
+  "end": 7.68
+ },
+ {
+  "text": "even",
+  "start": 7.84,
+  "end": 8.16
+ },
+ {
+  "text": "from",
+  "start": 8.16,
+  "end": 8.4
+ },
+ {
+  "text": "different",
+  "start": 8.4,
+  "end": 8.8
+ },
+ {
+  "text": "zones.",
+  "start": 8.8,
+  "end": 9.2
+ },
+ {
+  "text": "Someone",
+  "start": 9.36,
+  "end": 9.76
+ },
+ {
+  "text": "edits",
+  "start": 9.76,
+  "end": 10.08
+ },
+ {
+  "text": "a",
+  "start": 10.16,
+  "end": 10.4
+ },
+ {
+  "text": "template",
+  "start": 10.48,
+  "end": 10.88
+ },
+ {
+  "text": "through",
+  "start": 10.96,
+  "end": 11.28
+ },
+ {
+  "text": "the",
+  "start": 11.36,
+  "end": 11.36
+ },
+ {
+  "text": "first",
+  "start": 11.36,
+  "end": 11.68
+ },
+ {
+  "text": "server.",
+  "start": 11.68,
+  "end": 12.08
+ },
+ {
+  "text": "The",
+  "start": 12.16,
+  "end": 12.32
+ },
+ {
+  "text": "second",
+  "start": 12.32,
+  "end": 12.64
+ },
+ {
+  "text": "one",
+  "start": 12.64,
+  "end": 12.88
+ },
+ {
+  "text": "shares",
+  "start": 13.04,
+  "end": 13.52
+ },
+ {
+  "text": "the",
+  "start": 13.52,
+  "end": 13.6
+ },
+ {
+  "text": "same",
+  "start": 13.6,
+  "end": 13.92
+ },
+ {
+  "text": "folders,",
+  "start": 13.92,
+  "end": 14.4
+ },
+ {
+  "text": "so",
+  "start": 14.56,
+  "end": 14.88
+ },
+ {
+  "text": "it",
+  "start": 15.04,
+  "end": 15.2
+ },
+ {
+  "text": "sees",
+  "start": 15.2,
+  "end": 15.52
+ },
+ {
+  "text": "the",
+  "start": 15.52,
+  "end": 15.52
+ },
+ {
+  "text": "change",
+  "start": 15.52,
+  "end": 15.92
+ },
+ {
+  "text": "too.",
+  "start": 15.92,
+  "end": 16.24
+ }
+]

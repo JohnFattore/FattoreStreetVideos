@@ -63,6 +63,15 @@ const paths: Record<IconName, React.ReactNode> = {
       <circle cx="16" cy="8.7" r="1.6" />
     </>
   ),
+  disk: (
+    <>
+      <path d="M4 2.5h16v19H4zM12 10l-4.5 7.5M14.5 18.5H17" />
+      <circle cx="12" cy="10" r="5" />
+      <circle cx="12" cy="10" r="1.2" />
+    </>
+  ),
+  folder: <path d="M2.5 19.5v-15h7l2.5 3h9.5v12zM2.5 11h19" />,
+  link: <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.3-3.3a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.3 3.3a4.5 4.5 0 0 0 6.4 6.4l1.3-1.3" />,
 };
 
 export const Icon: React.FC<{ name: IconName; color: string; size: number }> = ({ name, color, size }) => (
