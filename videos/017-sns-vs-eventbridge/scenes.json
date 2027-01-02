@@ -1,0 +1,1555 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 4.845,
+      "props": {
+        "title": "SNS vs EventBridge",
+        "subtitle": "They look the same. What's different?",
+        "cues": [
+          "look like"
+        ],
+        "diagram": {
+          "height": 300,
+          "nodes": [
+            {
+              "id": "t",
+              "kind": "topic",
+              "x": 200,
+              "y": 80,
+              "at": "SNS"
+            },
+            {
+              "id": "th",
+              "kind": "point",
+              "x": 200,
+              "y": 80,
+              "at": 99
+            },
+            {
+              "id": "t0",
+              "kind": "point",
+              "x": 70,
+              "y": 270,
+              "at": "SNS"
+            },
+            {
+              "id": "t1",
+              "kind": "point",
+              "x": 200,
+              "y": 270,
+              "at": "SNS"
+            },
+            {
+              "id": "t2",
+              "kind": "point",
+              "x": 330,
+              "y": 270,
+              "at": "SNS"
+            },
+            {
+              "id": "b",
+              "kind": "box",
+              "x": 700,
+              "y": 80,
+              "at": "EventBridge"
+            },
+            {
+              "id": "bh",
+              "kind": "point",
+              "x": 700,
+              "y": 80,
+              "at": 99
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 570,
+              "y": 270,
+              "at": "EventBridge"
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 700,
+              "y": 270,
+              "at": "EventBridge"
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 830,
+              "y": 270,
+              "at": "EventBridge"
+            }
+          ],
+          "edges": [
+            {
+              "from": "t",
+              "to": "t0"
+            },
+            {
+              "from": "t",
+              "to": "t1"
+            },
+            {
+              "from": "t",
+              "to": "t2"
+            },
+            {
+              "from": "b",
+              "to": "b0"
+            },
+            {
+              "from": "b",
+              "to": "b1"
+            },
+            {
+              "from": "b",
+              "to": "b2"
+            }
+          ],
+          "messages": [
+            {
+              "from": "th",
+              "at": "look like",
+              "steps": [
+                {
+                  "at": "look like+0.25",
+                  "to": "t0",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "th",
+              "at": "look like",
+              "steps": [
+                {
+                  "at": "look like+0.25",
+                  "to": "t1",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "th",
+              "at": "look like",
+              "steps": [
+                {
+                  "at": "look like+0.25",
+                  "to": "t2",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "bh",
+              "at": "look like",
+              "steps": [
+                {
+                  "at": "look like+0.25",
+                  "to": "b0",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "bh",
+              "at": "look like",
+              "steps": [
+                {
+                  "at": "look like+0.25",
+                  "to": "b1",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "bh",
+              "at": "look like",
+              "steps": [
+                {
+                  "at": "look like+0.25",
+                  "to": "b2",
+                  "seconds": 0.7
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 13.32,
+      "props": {
+        "title": "The same job, twice",
+        "diagram": {
+          "height": 930,
+          "nodes": [
+            {
+              "id": "t0",
+              "kind": "point",
+              "x": 170,
+              "y": 58,
+              "at": 99
+            },
+            {
+              "id": "t",
+              "kind": "topic",
+              "x": 450,
+              "y": 90,
+              "label": "SNS topic",
+              "at": "SNS topic-0.3"
+            },
+            {
+              "id": "ts0",
+              "kind": "box",
+              "x": 130,
+              "y": 340,
+              "label": "Payment",
+              "icon": "bank",
+              "at": "three services"
+            },
+            {
+              "id": "ts1",
+              "kind": "box",
+              "x": 450,
+              "y": 340,
+              "label": "Shipping",
+              "icon": "shipping",
+              "at": "three services"
+            },
+            {
+              "id": "ts2",
+              "kind": "box",
+              "x": 770,
+              "y": 340,
+              "label": "Email receipts",
+              "icon": "email",
+              "at": "three services"
+            },
+            {
+              "id": "th",
+              "kind": "point",
+              "x": 450,
+              "y": 90,
+              "at": 99
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 170,
+              "y": 578,
+              "at": 99
+            },
+            {
+              "id": "b",
+              "kind": "box",
+              "x": 450,
+              "y": 610,
+              "at": "Send it"
+            },
+            {
+              "id": "bs0",
+              "kind": "box",
+              "x": 130,
+              "y": 860,
+              "label": "Payment",
+              "icon": "bank",
+              "at": "Send it"
+            },
+            {
+              "id": "bs1",
+              "kind": "box",
+              "x": 450,
+              "y": 860,
+              "label": "Shipping",
+              "icon": "shipping",
+              "at": "Send it"
+            },
+            {
+              "id": "bs2",
+              "kind": "box",
+              "x": 770,
+              "y": 860,
+              "label": "Email receipts",
+              "icon": "email",
+              "at": "Send it"
+            },
+            {
+              "id": "bh",
+              "kind": "point",
+              "x": 450,
+              "y": 610,
+              "at": 99
+            }
+          ],
+          "edges": [
+            {
+              "from": "t",
+              "to": "ts0"
+            },
+            {
+              "from": "t",
+              "to": "ts1"
+            },
+            {
+              "from": "t",
+              "to": "ts2"
+            },
+            {
+              "from": "b",
+              "to": "bs0"
+            },
+            {
+              "from": "b",
+              "to": "bs1"
+            },
+            {
+              "from": "b",
+              "to": "bs2"
+            }
+          ],
+          "messages": [
+            {
+              "from": "th",
+              "at": "pushes",
+              "steps": [
+                {
+                  "at": "pushes",
+                  "to": "ts0",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "th",
+              "at": "pushes",
+              "steps": [
+                {
+                  "at": "pushes",
+                  "to": "ts1",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "th",
+              "at": "pushes",
+              "steps": [
+                {
+                  "at": "pushes",
+                  "to": "ts2",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "t0",
+              "at": "customer places",
+              "steps": [
+                {
+                  "at": "topic-0.3",
+                  "to": "th",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "pushes",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "bh",
+              "at": "same three-0.2",
+              "steps": [
+                {
+                  "at": "same three-0.2",
+                  "to": "bs0",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "bh",
+              "at": "same three-0.2",
+              "steps": [
+                {
+                  "at": "same three-0.2",
+                  "to": "bs1",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "bh",
+              "at": "same three-0.2",
+              "steps": [
+                {
+                  "at": "same three-0.2",
+                  "to": "bs2",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "b0",
+              "at": "Send it",
+              "steps": [
+                {
+                  "at": "EventBridge",
+                  "to": "bh",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "same three-0.2",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Order placed",
+              "x": 170,
+              "y": 112,
+              "at": "customer places",
+              "until": "Both can"
+            },
+            {
+              "text": "Can filter",
+              "x": 170,
+              "y": 63,
+              "at": "Both can",
+              "tone": "good"
+            },
+            {
+              "text": "Order placed",
+              "x": 170,
+              "y": 632,
+              "at": "Send it",
+              "until": "Both can"
+            },
+            {
+              "text": "Can filter",
+              "x": 170,
+              "y": 583,
+              "at": "Both can",
+              "tone": "good"
+            },
+            {
+              "text": "EventBridge",
+              "x": 715,
+              "y": 583,
+              "at": "Send it"
+            },
+            {
+              "text": "Either works",
+              "x": 450,
+              "y": 442,
+              "at": "either one",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 12.57,
+      "props": {
+        "title": "SNS: quiet until something publishes",
+        "diagram": {
+          "height": 840,
+          "nodes": [
+            {
+              "id": "store",
+              "kind": "box",
+              "x": 450,
+              "y": 70,
+              "label": "Your store",
+              "icon": "building"
+            },
+            {
+              "id": "t",
+              "kind": "topic",
+              "x": 450,
+              "y": 350,
+              "label": "SNS topic"
+            },
+            {
+              "id": "sout",
+              "kind": "point",
+              "x": 450,
+              "y": 160,
+              "at": 99
+            },
+            {
+              "id": "s0",
+              "kind": "box",
+              "x": 130,
+              "y": 700,
+              "label": "App",
+              "icon": "app"
+            },
+            {
+              "id": "m0",
+              "kind": "point",
+              "x": 290,
+              "y": 525,
+              "at": 99
+            },
+            {
+              "id": "s1",
+              "kind": "box",
+              "x": 450,
+              "y": 700,
+              "label": "Phone"
+            },
+            {
+              "id": "m1",
+              "kind": "point",
+              "x": 450,
+              "y": 525,
+              "at": 99
+            },
+            {
+              "id": "s2",
+              "kind": "box",
+              "x": 770,
+              "y": 700,
+              "label": "Email inbox",
+              "icon": "email"
+            },
+            {
+              "id": "m2",
+              "kind": "point",
+              "x": 610,
+              "y": 525,
+              "at": 99
+            }
+          ],
+          "edges": [
+            {
+              "from": "store",
+              "to": "t",
+              "at": "publishes an"
+            },
+            {
+              "from": "t",
+              "to": "s0"
+            },
+            {
+              "from": "t",
+              "to": "s1"
+            },
+            {
+              "from": "t",
+              "to": "s2"
+            }
+          ],
+          "messages": [
+            {
+              "from": "sout",
+              "at": "sale starts",
+              "steps": [
+                {
+                  "at": "sale starts+0.2",
+                  "to": "t",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "gets a",
+                  "look": "gone",
+                  "seconds": 0.2
+                }
+              ]
+            },
+            {
+              "from": "t",
+              "at": "gets a",
+              "steps": [
+                {
+                  "at": "gets a",
+                  "to": "m0",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "app-0.5",
+                  "to": "s0",
+                  "seconds": 0.6
+                }
+              ]
+            },
+            {
+              "from": "t",
+              "at": "gets a",
+              "steps": [
+                {
+                  "at": "gets a",
+                  "to": "m1",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "text-0.5",
+                  "to": "s1",
+                  "seconds": 0.6
+                }
+              ]
+            },
+            {
+              "from": "t",
+              "at": "gets a",
+              "steps": [
+                {
+                  "at": "gets a",
+                  "to": "m2",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "email-0.5",
+                  "to": "s2",
+                  "seconds": 0.6
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Quiet",
+              "x": 230,
+              "y": 323,
+              "at": "stays-0.3",
+              "until": "publishes an+0.2"
+            },
+            {
+              "text": "Sale starts now",
+              "x": 640,
+              "y": 183,
+              "at": "sale starts",
+              "until": "One copy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 22.53,
+      "props": {
+        "title": "EventBridge: events already arriving",
+        "diagram": {
+          "height": 840,
+          "nodes": [
+            {
+              "id": "LT",
+              "kind": "point",
+              "x": 380,
+              "y": 318,
+              "at": 99
+            },
+            {
+              "id": "CT",
+              "kind": "point",
+              "x": 450,
+              "y": 318,
+              "at": 99
+            },
+            {
+              "id": "RT",
+              "kind": "point",
+              "x": 520,
+              "y": 318,
+              "at": 99
+            },
+            {
+              "id": "LB",
+              "kind": "point",
+              "x": 380,
+              "y": 382,
+              "at": 99
+            },
+            {
+              "id": "CB",
+              "kind": "point",
+              "x": 450,
+              "y": 382,
+              "at": 99
+            },
+            {
+              "id": "RB",
+              "kind": "point",
+              "x": 520,
+              "y": 382,
+              "at": 99
+            },
+            {
+              "id": "C",
+              "kind": "point",
+              "x": 450,
+              "y": 350,
+              "at": 99
+            },
+            {
+              "id": "aout",
+              "kind": "point",
+              "x": 210,
+              "y": 140,
+              "at": 99
+            },
+            {
+              "id": "yout",
+              "kind": "point",
+              "x": 690,
+              "y": 140,
+              "at": 99
+            },
+            {
+              "id": "eout",
+              "kind": "point",
+              "x": 450,
+              "y": 160,
+              "at": 99
+            },
+            {
+              "id": "pout",
+              "kind": "point",
+              "x": 770,
+              "y": 455,
+              "at": 99
+            },
+            {
+              "id": "aws",
+              "kind": "box",
+              "x": 130,
+              "y": 70,
+              "label": "AWS service",
+              "icon": "worker",
+              "at": "events are"
+            },
+            {
+              "id": "ec2",
+              "kind": "box",
+              "x": 450,
+              "y": 70,
+              "label": "AWS service",
+              "icon": "computer",
+              "at": "events are",
+              "renames": [
+                {
+                  "at": "Say an",
+                  "label": "EC2 instance"
+                },
+                {
+                  "at": "stops",
+                  "label": "EC2 stopped"
+                }
+              ],
+              "states": [
+                {
+                  "at": "stops",
+                  "state": "down"
+                },
+                {
+                  "at": "If no",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "bus",
+              "kind": "box",
+              "x": 450,
+              "y": 350,
+              "at": "EventBridge"
+            },
+            {
+              "id": "fn",
+              "kind": "box",
+              "x": 450,
+              "y": 700,
+              "label": "Lambda",
+              "icon": "function",
+              "at": "sends it"
+            },
+            {
+              "id": "you",
+              "kind": "box",
+              "x": 770,
+              "y": 70,
+              "label": "Your app",
+              "icon": "app",
+              "at": "own apps"
+            },
+            {
+              "id": "pa",
+              "kind": "box",
+              "x": 770,
+              "y": 365,
+              "label": "Partner app",
+              "icon": "plug",
+              "at": "partner apps"
+            },
+            {
+              "id": "pb",
+              "kind": "box",
+              "x": 770,
+              "y": 650,
+              "at": "partner apps+0.3"
+            },
+            {
+              "id": "pbin",
+              "kind": "point",
+              "x": 770,
+              "y": 650,
+              "at": 99
+            }
+          ],
+          "edges": [
+            {
+              "from": "aws",
+              "to": "bus"
+            },
+            {
+              "from": "ec2",
+              "to": "bus"
+            },
+            {
+              "from": "bus",
+              "to": "fn"
+            },
+            {
+              "from": "you",
+              "to": "bus"
+            },
+            {
+              "from": "pa",
+              "to": "pb"
+            }
+          ],
+          "messages": [
+            {
+              "from": "aout",
+              "at": "already",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "already+0.10",
+                  "to": "LT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "already+2.10",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "eout",
+              "at": "arriving",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "arriving+0.10",
+                  "to": "RT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "arriving+2.10",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "Many-0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "Many+0.00",
+                  "to": "LB",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "Many+2.00",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "eout",
+              "at": "Many+0.4",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "Many+0.50",
+                  "to": "RB",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "Many+2.50",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "services+0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "services+0.20",
+                  "to": "CT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "services+2.20",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "eout",
+              "at": "services+0.6",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "services+0.70",
+                  "to": "LT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "services+2.70",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "own.",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "own.+0.10",
+                  "to": "RT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "own.+2.10",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "Say an+0.3",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "Say an+0.40",
+                  "to": "LB",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "Say an+2.40",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "instance+0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "instance+0.20",
+                  "to": "RB",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "instance+2.20",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "event arrives-0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "event arrives+0.00",
+                  "to": "LT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "event arrives+2.00",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "default+0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "default+0.20",
+                  "to": "RT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "default+2.20",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "write+0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "write+0.20",
+                  "to": "LB",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "write+2.20",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "You didn't",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "You didn't+0.10",
+                  "to": "LT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "You didn't+2.10",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "announce",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "announce+0.10",
+                  "to": "RT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "announce+2.10",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "any of+0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "any of+0.20",
+                  "to": "LB",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "any of+2.20",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "You chose-0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "You chose+0.00",
+                  "to": "RB",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "You chose+2.00",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "what to+0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "what to+0.20",
+                  "to": "CT",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "what to+1.70",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "eout",
+              "at": "That event",
+              "steps": [
+                {
+                  "at": "arrives on",
+                  "to": "CB",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "Lambda",
+                  "to": "fn",
+                  "seconds": 0.8
+                },
+                {
+                  "at": "If no+0.5",
+                  "look": "gone",
+                  "seconds": 0.4
+                }
+              ]
+            },
+            {
+              "from": "aout",
+              "at": "If no-0.1",
+              "tone": "other",
+              "steps": [
+                {
+                  "at": "If no",
+                  "to": "C",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "nowhere",
+                  "look": "gone",
+                  "seconds": 0.7
+                }
+              ]
+            },
+            {
+              "from": "yout",
+              "at": "can send-0.1",
+              "steps": [
+                {
+                  "at": "can send",
+                  "to": "C",
+                  "seconds": 0.8
+                }
+              ]
+            },
+            {
+              "from": "pout",
+              "at": "send theirs",
+              "steps": [
+                {
+                  "at": "separate-0.3",
+                  "to": "pbin",
+                  "seconds": 0.6
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "EventBridge",
+              "x": 165,
+              "y": 323,
+              "at": "EventBridge",
+              "until": "default event"
+            },
+            {
+              "text": "Default",
+              "x": 165,
+              "y": 298,
+              "at": "default event"
+            },
+            {
+              "text": "event bus",
+              "x": 165,
+              "y": 348,
+              "at": "default event"
+            },
+            {
+              "text": "Instance stopped",
+              "x": 668,
+              "y": 183,
+              "at": "That event",
+              "until": "write a"
+            },
+            {
+              "text": "Rule: instance stopped",
+              "x": 450,
+              "y": 448,
+              "at": "write a"
+            },
+            {
+              "text": "No match",
+              "x": 700,
+              "y": 323,
+              "at": "matches an",
+              "until": "You didn't",
+              "tone": "problem"
+            },
+            {
+              "text": "You choose",
+              "x": 450,
+              "y": 503,
+              "at": "You chose",
+              "until": "once connected",
+              "tone": "good"
+            },
+            {
+              "text": "Partner",
+              "x": 770,
+              "y": 726,
+              "at": "partner apps+0.3"
+            },
+            {
+              "text": "event bus",
+              "x": 770,
+              "y": 776,
+              "at": "partner apps+0.3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/05.wav",
+      "durationSeconds": 16.245,
+      "props": {
+        "title": "Replay",
+        "diagram": {
+          "height": 830,
+          "nodes": [
+            {
+              "id": "store",
+              "kind": "box",
+              "x": 150,
+              "y": 135,
+              "label": "Kept events",
+              "icon": "database",
+              "at": "Once it's"
+            },
+            {
+              "id": "bus",
+              "kind": "box",
+              "x": 620,
+              "y": 135
+            },
+            {
+              "id": "fn",
+              "kind": "box",
+              "x": 620,
+              "y": 440,
+              "label": "Lambda",
+              "icon": "function",
+              "states": [
+                {
+                  "at": "had a",
+                  "state": "down"
+                },
+                {
+                  "at": "fixed",
+                  "state": "ok"
+                }
+              ]
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 690,
+              "y": 135,
+              "at": 99
+            },
+            {
+              "id": "f0",
+              "kind": "point",
+              "x": 690,
+              "y": 370,
+              "at": 99
+            },
+            {
+              "id": "x0",
+              "kind": "point",
+              "x": 678,
+              "y": 370,
+              "at": 99
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 620,
+              "y": 135,
+              "at": 99
+            },
+            {
+              "id": "f1",
+              "kind": "point",
+              "x": 620,
+              "y": 370,
+              "at": 99
+            },
+            {
+              "id": "x1",
+              "kind": "point",
+              "x": 608,
+              "y": 370,
+              "at": 99
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 550,
+              "y": 135,
+              "at": 99
+            },
+            {
+              "id": "f2",
+              "kind": "point",
+              "x": 550,
+              "y": 370,
+              "at": 99
+            },
+            {
+              "id": "x2",
+              "kind": "point",
+              "x": 538,
+              "y": 370,
+              "at": 99
+            },
+            {
+              "id": "sout",
+              "kind": "point",
+              "x": 275,
+              "y": 135,
+              "at": 99
+            }
+          ],
+          "edges": [
+            {
+              "from": "store",
+              "to": "bus"
+            },
+            {
+              "from": "bus",
+              "to": "fn"
+            }
+          ],
+          "messages": [
+            {
+              "from": "b0",
+              "at": "function+0.00",
+              "steps": [
+                {
+                  "at": "mishandled+0.00",
+                  "to": "x0",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "events+0.20",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "sout",
+              "at": "run them+0.00",
+              "steps": [
+                {
+                  "at": "run them+0.10",
+                  "to": "b0",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "again+0.20",
+                  "to": "f0",
+                  "seconds": 0.6
+                }
+              ]
+            },
+            {
+              "from": "b1",
+              "at": "function+0.15",
+              "steps": [
+                {
+                  "at": "mishandled+0.15",
+                  "to": "x1",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "events+0.35",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "sout",
+              "at": "run them+0.20",
+              "steps": [
+                {
+                  "at": "run them+0.30",
+                  "to": "b1",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "again+0.40",
+                  "to": "f1",
+                  "seconds": 0.6
+                }
+              ]
+            },
+            {
+              "from": "b2",
+              "at": "function+0.30",
+              "steps": [
+                {
+                  "at": "mishandled+0.30",
+                  "to": "x2",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "events+0.50",
+                  "look": "lost",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "sout",
+              "at": "run them+0.40",
+              "steps": [
+                {
+                  "at": "run them+0.50",
+                  "to": "b2",
+                  "seconds": 0.6
+                },
+                {
+                  "at": "again+0.60",
+                  "to": "f2",
+                  "seconds": 0.6
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Default event bus",
+              "x": 620,
+              "y": 0,
+              "at": 0
+            },
+            {
+              "text": "Bug",
+              "x": 370,
+              "y": 413,
+              "at": "had a",
+              "until": "fixed",
+              "tone": "problem"
+            },
+            {
+              "text": "Bug fixed",
+              "x": 370,
+              "y": 413,
+              "at": "fixed",
+              "tone": "good"
+            },
+            {
+              "text": "Only if kept",
+              "x": 150,
+              "y": 215,
+              "at": "keeping them"
+            },
+            {
+              "text": "Standard SNS topic: no built-in replay",
+              "x": 450,
+              "y": 590,
+              "at": "standard SNS"
+            },
+            {
+              "text": "FIFO topic: replay if set up,",
+              "x": 450,
+              "y": 690,
+              "at": "FIFO topic"
+            },
+            {
+              "text": "no text or email",
+              "x": 450,
+              "y": 745,
+              "at": "FIFO topic"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 14.97,
+      "props": {
+        "title": "Which one?",
+        "picks": [
+          {
+            "when": "One announcement for many, or texting and emailing people",
+            "use": "SNS",
+            "icon": "email"
+          },
+          {
+            "when": "Events from AWS or partner apps, or many types to sort",
+            "use": "EventBridge",
+            "icon": "routes"
+          }
+        ],
+        "cues": [
+          "one announcement",
+          "SNS#2",
+          "reacting to",
+          "EventBridge#2"
+        ]
+      }
+    }
+  ]
+}
