@@ -15,16 +15,13 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+import backends
+from backends import LISTENER_RATE, SAMPLE_RATE, Align, Word
 from check_script import check, report
 from script_text import PAUSE, TAKE, parse_segments, written
 
-VOICE_MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit"
-ALIGNER_MODEL = "mlx-community/Qwen3-ForcedAligner-0.6B-8bit"
-CHECKER_MODEL = "mlx-community/whisper-large-v3-turbo-asr-fp16"
 STYLE = "Speak in a calm, even, matter-of-fact tone at a steady pace, like a clear technical narrator."
 TEMPERATURE = 0.6  # below the model's 0.9, so readings vary less from line to line
-SAMPLE_RATE = 24000  # Qwen3-TTS's native rate
-LISTENER_RATE = 16000  # what the aligner and the checker expect
 SCENE_GAP_SECONDS = 0.45  # silence at the end of each WAV, before the next scene starts
 MAX_GAP_SECONDS = 0.35  # longest silence the voice may leave inside a line; [pause] markers are separate
 SPEED = 1.5  # how much faster than the voice's own pace; scripted pauses and scene gaps keep their length
@@ -148,10 +145,10 @@ def captioned(word: str) -> str:
     return re.sub(r"\w+", lambda match: CAPTIONED.get(match.group(), match.group()), word)
 
 
-def align(aligner, audio: np.ndarray, text: str, offset: float) -> list[dict]:
+def align(aligner: Align, audio: np.ndarray, text: str, offset: float) -> list[dict]:
     """Find when each word is spoken: {text, start, end} in seconds, with the script's punctuation."""
     length = len(audio) / SAMPLE_RATE
-    found = list(aligner.generate(audio=resample(audio), text=text, language="English"))
+    found: list[Word] = aligner(resample(audio), text)
     words = text.split()
     plain = [re.sub(r"[^\w']", "", word) for word in words]
     if plain != [item.text for item in found]:
@@ -159,8 +156,8 @@ def align(aligner, audio: np.ndarray, text: str, offset: float) -> list[dict]:
     return [
         {
             "text": captioned(word),
-            "start": round(min(item.start_time, length) + offset, 3),
-            "end": round(min(item.end_time, length) + offset, 3),
+            "start": round(min(item.start, length) + offset, 3),
+            "end": round(min(item.end, length) + offset, 3),
         }
         for word, item in zip(words, found)
     ]
@@ -181,9 +178,8 @@ def main() -> None:
     if errors:
         sys.exit("error: fix the wording above in final-script.md first. Nothing was recorded.")
 
-    import mlx.core as mx  # slow imports; only after the script parses
-    from mlx_audio.stt.utils import load_model as load_listener
-    from mlx_audio.tts.utils import load_model as load_voice
+    backend = backends.load()  # slow imports; only after the script parses
+    print(f"voice models on {backend.name}")
 
     # Each segment is a list of pieces: seconds of silence, or a line to say.
     # Splitting on a pattern with one group alternates text, pause, text, pause, ..., text.
@@ -204,55 +200,46 @@ def main() -> None:
 
     # Every reading is of the whole script, because the voice changes its delivery each time it starts.
     # It sometimes adds or drops words, so each line is heard back, and taken from a later reading until it matches.
-    # The models take turns, because together they don't fit in 8 GB.
+    # The models take turns, because together they don't fit in the Mac's 8 GB or the PC card's 6 GB.
     spoken: dict = {}
     tries = dict.fromkeys(lines, 0)
     while waiting := [key for key in lines if key not in spoken]:
         if max(tries.values()) == MAX_TAKES:
             sys.exit(f"error: {len(waiting)} line(s) not matched to the script in {MAX_TAKES} takes. No audio was replaced.")
         reading = min(first_take.get(key, 0) + tries[key] for key in waiting)
-        voice = load_voice(VOICE_MODEL)
-        mx.random.seed(reading * 10000 + 1)  # the same script gives the same reading
         script = " ".join(lines.values())
-        results = voice.generate(text=script, voice=args.voice, lang_code="English", instruct=STYLE, temperature=TEMPERATURE, max_tokens=MAX_TOKENS)
-        audio = np.concatenate([np.asarray(result.audio, dtype=np.float32).reshape(-1) for result in results])
-        del voice
-        mx.clear_cache()
-        aligner = load_listener(ALIGNER_MODEL)
-        clips = dict(zip(lines, cut(audio, list(lines.values()), align(aligner, audio, script, 0.0))))
-        del aligner
-        mx.clear_cache()
-        checker = load_listener(CHECKER_MODEL)
-        for key in waiting:
-            if first_take.get(key, 0) + tries[key] != reading:
-                continue  # the script asked for a later reading of this line
-            tries[key] += 1
-            clip = level(speed_up(trim(clips[key]), SPEED))
-            heard = checker.generate(resample(clip), language="en").text.strip()
-            if comparable(heard) == comparable(lines[key]):
-                spoken[key] = clip
-            else:
-                print(f"take {reading + 1}, segment {key[0]}: expected {lines[key]!r}, heard {heard!r}")
-        del checker
-        mx.clear_cache()
+        with backend.voice(args.voice, STYLE, TEMPERATURE, MAX_TOKENS) as speak:
+            audio = speak(script, reading * 10000 + 1)  # the same script gives the same reading, on the same runtime
+        with backend.aligner() as aligner:
+            clips = dict(zip(lines, cut(audio, list(lines.values()), align(aligner, audio, script, 0.0))))
+        with backend.listener() as listen:
+            for key in waiting:
+                if first_take.get(key, 0) + tries[key] != reading:
+                    continue  # the script asked for a later reading of this line
+                tries[key] += 1
+                clip = level(speed_up(trim(clips[key]), SPEED))
+                heard = listen(resample(clip)).strip()
+                if comparable(heard) == comparable(lines[key]):
+                    spoken[key] = clip
+                else:
+                    print(f"take {reading + 1}, segment {key[0]}: expected {lines[key]!r}, heard {heard!r}")
 
     recorded = [
         (number, [(piece, spoken[number, index]) if isinstance(piece, str) else piece for index, piece in enumerate(pieces)])
         for number, pieces in planned
     ]
-    aligner = load_listener(ALIGNER_MODEL)
-
     finished = []
-    for number, pieces in recorded:
-        chunks, words = [], []
-        for piece in [*pieces, SCENE_GAP_SECONDS]:
-            if isinstance(piece, float):
-                chunks.append(np.zeros(round(SAMPLE_RATE * piece), dtype=np.float32))
-            else:
-                line, audio = piece
-                words += align(aligner, audio, line, sum(len(chunk) for chunk in chunks) / SAMPLE_RATE)
-                chunks.append(audio)
-        finished.append((number, np.concatenate(chunks), words))
+    with backend.aligner() as aligner:
+        for number, pieces in recorded:
+            chunks, words = [], []
+            for piece in [*pieces, SCENE_GAP_SECONDS]:
+                if isinstance(piece, float):
+                    chunks.append(np.zeros(round(SAMPLE_RATE * piece), dtype=np.float32))
+                else:
+                    line, audio = piece
+                    words += align(aligner, audio, line, sum(len(chunk) for chunk in chunks) / SAMPLE_RATE)
+                    chunks.append(audio)
+            finished.append((number, np.concatenate(chunks), words))
 
     # Old audio is replaced only once all the new audio exists.
     audio_dir = args.video_dir / "audio"
