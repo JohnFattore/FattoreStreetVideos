@@ -1,0 +1,272 @@
+[
+ {
+  "text": "Your",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "text": "online",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "text": "store",
+  "start": 0.48,
+  "end": 0.72
+ },
+ {
+  "text": "sits",
+  "start": 0.72,
+  "end": 0.88
+ },
+ {
+  "text": "behind",
+  "start": 0.88,
+  "end": 1.2
+ },
+ {
+  "text": "an",
+  "start": 1.28,
+  "end": 1.28
+ },
+ {
+  "text": "Application",
+  "start": 1.36,
+  "end": 1.76
+ },
+ {
+  "text": "Load",
+  "start": 1.76,
+  "end": 1.92
+ },
+ {
+  "text": "Balancer.",
+  "start": 1.92,
+  "end": 2.24
+ },
+ {
+  "text": "WAF",
+  "start": 2.24,
+  "end": 2.88
+ },
+ {
+  "text": "adds",
+  "start": 2.88,
+  "end": 3.12
+ },
+ {
+  "text": "rules",
+  "start": 3.12,
+  "end": 3.44
+ },
+ {
+  "text": "there",
+  "start": 3.44,
+  "end": 3.6
+ },
+ {
+  "text": "that",
+  "start": 3.6,
+  "end": 3.76
+ },
+ {
+  "text": "check",
+  "start": 3.76,
+  "end": 4.0
+ },
+ {
+  "text": "each",
+  "start": 4.0,
+  "end": 4.24
+ },
+ {
+  "text": "web",
+  "start": 4.24,
+  "end": 4.4
+ },
+ {
+  "text": "request.",
+  "start": 4.4,
+  "end": 4.8
+ },
+ {
+  "text": "That's",
+  "start": 4.96,
+  "end": 5.2
+ },
+ {
+  "text": "layer",
+  "start": 5.2,
+  "end": 5.44
+ },
+ {
+  "text": "seven.",
+  "start": 5.44,
+  "end": 5.76
+ },
+ {
+  "text": "A",
+  "start": 6.0,
+  "end": 6.0
+ },
+ {
+  "text": "normal",
+  "start": 6.0,
+  "end": 6.32
+ },
+ {
+  "text": "search",
+  "start": 6.32,
+  "end": 6.64
+ },
+ {
+  "text": "gets",
+  "start": 6.64,
+  "end": 6.88
+ },
+ {
+  "text": "through.",
+  "start": 6.88,
+  "end": 7.2
+ },
+ {
+  "text": "SQL",
+  "start": 7.36,
+  "end": 7.76
+ },
+ {
+  "text": "injection,",
+  "start": 7.76,
+  "end": 8.24
+ },
+ {
+  "text": "code",
+  "start": 8.32,
+  "end": 8.64
+ },
+ {
+  "text": "aimed",
+  "start": 8.72,
+  "end": 8.88
+ },
+ {
+  "text": "at",
+  "start": 8.88,
+  "end": 8.96
+ },
+ {
+  "text": "your",
+  "start": 8.96,
+  "end": 9.04
+ },
+ {
+  "text": "database,",
+  "start": 9.04,
+  "end": 9.44
+ },
+ {
+  "text": "gets",
+  "start": 9.44,
+  "end": 9.6
+ },
+ {
+  "text": "blocked",
+  "start": 9.6,
+  "end": 9.92
+ },
+ {
+  "text": "by",
+  "start": 9.92,
+  "end": 10.0
+ },
+ {
+  "text": "a",
+  "start": 10.0,
+  "end": 10.08
+ },
+ {
+  "text": "rule",
+  "start": 10.08,
+  "end": 10.32
+ },
+ {
+  "text": "that",
+  "start": 10.32,
+  "end": 10.4
+ },
+ {
+  "text": "looks",
+  "start": 10.4,
+  "end": 10.56
+ },
+ {
+  "text": "for",
+  "start": 10.64,
+  "end": 10.8
+ },
+ {
+  "text": "it.",
+  "start": 10.8,
+  "end": 10.88
+ },
+ {
+  "text": "WAF",
+  "start": 11.04,
+  "end": 11.36
+ },
+ {
+  "text": "can",
+  "start": 11.36,
+  "end": 11.44
+ },
+ {
+  "text": "also",
+  "start": 11.44,
+  "end": 11.68
+ },
+ {
+  "text": "block",
+  "start": 11.68,
+  "end": 12.0
+ },
+ {
+  "text": "cross-site",
+  "start": 12.0,
+  "end": 12.48
+ },
+ {
+  "text": "scripting,",
+  "start": 12.48,
+  "end": 12.96
+ },
+ {
+  "text": "bad",
+  "start": 13.04,
+  "end": 13.2
+ },
+ {
+  "text": "IP",
+  "start": 13.2,
+  "end": 13.44
+ },
+ {
+  "text": "addresses,",
+  "start": 13.44,
+  "end": 13.76
+ },
+ {
+  "text": "or",
+  "start": 13.84,
+  "end": 14.0
+ },
+ {
+  "text": "whole",
+  "start": 14.0,
+  "end": 14.08
+ },
+ {
+  "text": "countries.",
+  "start": 14.08,
+  "end": 14.56
+ }
+]

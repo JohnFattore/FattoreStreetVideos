@@ -1,0 +1,227 @@
+[
+ {
+  "text": "Aurora",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "moves",
+  "start": 0.32,
+  "end": 0.56
+ },
+ {
+  "text": "storage",
+  "start": 0.56,
+  "end": 0.88
+ },
+ {
+  "text": "out",
+  "start": 0.96,
+  "end": 1.12
+ },
+ {
+  "text": "of",
+  "start": 1.12,
+  "end": 1.12
+ },
+ {
+  "text": "the",
+  "start": 1.12,
+  "end": 1.2
+ },
+ {
+  "text": "database.",
+  "start": 1.2,
+  "end": 1.76
+ },
+ {
+  "text": "Writes",
+  "start": 1.92,
+  "end": 2.16
+ },
+ {
+  "text": "go",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "text": "through",
+  "start": 2.32,
+  "end": 2.48
+ },
+ {
+  "text": "the",
+  "start": 2.48,
+  "end": 2.56
+ },
+ {
+  "text": "primary",
+  "start": 2.56,
+  "end": 3.04
+ },
+ {
+  "text": "into",
+  "start": 3.04,
+  "end": 3.28
+ },
+ {
+  "text": "one",
+  "start": 3.28,
+  "end": 3.44
+ },
+ {
+  "text": "shared",
+  "start": 3.44,
+  "end": 3.76
+ },
+ {
+  "text": "volume.",
+  "start": 3.76,
+  "end": 4.16
+ },
+ {
+  "text": "It",
+  "start": 4.32,
+  "end": 4.48
+ },
+ {
+  "text": "holds",
+  "start": 4.48,
+  "end": 4.72
+ },
+ {
+  "text": "six",
+  "start": 4.72,
+  "end": 4.96
+ },
+ {
+  "text": "copies",
+  "start": 4.96,
+  "end": 5.28
+ },
+ {
+  "text": "of",
+  "start": 5.28,
+  "end": 5.36
+ },
+ {
+  "text": "your",
+  "start": 5.36,
+  "end": 5.44
+ },
+ {
+  "text": "data,",
+  "start": 5.44,
+  "end": 5.84
+ },
+ {
+  "text": "across",
+  "start": 5.84,
+  "end": 6.24
+ },
+ {
+  "text": "three",
+  "start": 6.24,
+  "end": 6.48
+ },
+ {
+  "text": "Availability",
+  "start": 6.48,
+  "end": 6.96
+ },
+ {
+  "text": "Zones.",
+  "start": 7.04,
+  "end": 7.36
+ },
+ {
+  "text": "Add",
+  "start": 7.6,
+  "end": 7.76
+ },
+ {
+  "text": "a",
+  "start": 7.84,
+  "end": 7.92
+ },
+ {
+  "text": "replica,",
+  "start": 7.92,
+  "end": 8.4
+ },
+ {
+  "text": "and",
+  "start": 8.56,
+  "end": 8.64
+ },
+ {
+  "text": "it",
+  "start": 8.64,
+  "end": 8.72
+ },
+ {
+  "text": "attaches",
+  "start": 8.72,
+  "end": 9.12
+ },
+ {
+  "text": "to",
+  "start": 9.12,
+  "end": 9.2
+ },
+ {
+  "text": "the",
+  "start": 9.2,
+  "end": 9.28
+ },
+ {
+  "text": "same",
+  "start": 9.28,
+  "end": 9.52
+ },
+ {
+  "text": "volume.",
+  "start": 9.52,
+  "end": 9.92
+ },
+ {
+  "text": "It",
+  "start": 10.16,
+  "end": 10.24
+ },
+ {
+  "text": "can",
+  "start": 10.24,
+  "end": 10.48
+ },
+ {
+  "text": "serve",
+  "start": 10.48,
+  "end": 10.8
+ },
+ {
+  "text": "reads",
+  "start": 10.8,
+  "end": 11.12
+ },
+ {
+  "text": "without",
+  "start": 11.12,
+  "end": 11.44
+ },
+ {
+  "text": "its",
+  "start": 11.52,
+  "end": 11.6
+ },
+ {
+  "text": "own",
+  "start": 11.68,
+  "end": 11.84
+ },
+ {
+  "text": "copy.",
+  "start": 11.84,
+  "end": 12.24
+ }
+]

@@ -1,0 +1,157 @@
+[
+ {
+  "text": "What",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "if",
+  "start": 0.16,
+  "end": 0.24
+ },
+ {
+  "text": "the",
+  "start": 0.24,
+  "end": 0.32
+ },
+ {
+  "text": "primary",
+  "start": 0.32,
+  "end": 0.72
+ },
+ {
+  "text": "fails?",
+  "start": 0.72,
+  "end": 1.2
+ },
+ {
+  "text": "RDS",
+  "start": 1.44,
+  "end": 1.84
+ },
+ {
+  "text": "won't",
+  "start": 1.84,
+  "end": 2.0
+ },
+ {
+  "text": "fail",
+  "start": 2.0,
+  "end": 2.32
+ },
+ {
+  "text": "over",
+  "start": 2.4,
+  "end": 2.56
+ },
+ {
+  "text": "to",
+  "start": 2.64,
+  "end": 2.72
+ },
+ {
+  "text": "a",
+  "start": 2.72,
+  "end": 2.72
+ },
+ {
+  "text": "read",
+  "start": 2.72,
+  "end": 2.96
+ },
+ {
+  "text": "replica",
+  "start": 2.96,
+  "end": 3.28
+ },
+ {
+  "text": "for",
+  "start": 3.28,
+  "end": 3.44
+ },
+ {
+  "text": "you.",
+  "start": 3.44,
+  "end": 3.68
+ },
+ {
+  "text": "You",
+  "start": 3.84,
+  "end": 3.92
+ },
+ {
+  "text": "can",
+  "start": 3.92,
+  "end": 4.0
+ },
+ {
+  "text": "promote",
+  "start": 4.0,
+  "end": 4.32
+ },
+ {
+  "text": "one",
+  "start": 4.32,
+  "end": 4.4
+ },
+ {
+  "text": "yourself.",
+  "start": 4.4,
+  "end": 4.88
+ },
+ {
+  "text": "It",
+  "start": 4.96,
+  "end": 5.04
+ },
+ {
+  "text": "becomes",
+  "start": 5.04,
+  "end": 5.28
+ },
+ {
+  "text": "a",
+  "start": 5.28,
+  "end": 5.28
+ },
+ {
+  "text": "separate",
+  "start": 5.28,
+  "end": 5.6
+ },
+ {
+  "text": "database,",
+  "start": 5.6,
+  "end": 6.16
+ },
+ {
+  "text": "and",
+  "start": 6.32,
+  "end": 6.4
+ },
+ {
+  "text": "recent",
+  "start": 6.4,
+  "end": 6.72
+ },
+ {
+  "text": "writes",
+  "start": 6.72,
+  "end": 6.96
+ },
+ {
+  "text": "may",
+  "start": 6.96,
+  "end": 7.04
+ },
+ {
+  "text": "be",
+  "start": 7.04,
+  "end": 7.12
+ },
+ {
+  "text": "missing.",
+  "start": 7.12,
+  "end": 7.5
+ }
+]

@@ -1,0 +1,247 @@
+[
+ {
+  "text": "Aurora",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "comes",
+  "start": 0.32,
+  "end": 0.64
+ },
+ {
+  "text": "in",
+  "start": 0.72,
+  "end": 0.8
+ },
+ {
+  "text": "MySQL",
+  "start": 0.8,
+  "end": 1.2
+ },
+ {
+  "text": "and",
+  "start": 1.44,
+  "end": 1.6
+ },
+ {
+  "text": "Postgres",
+  "start": 1.6,
+  "end": 2.0
+ },
+ {
+  "text": "versions.",
+  "start": 2.0,
+  "end": 2.56
+ },
+ {
+  "text": "RDS",
+  "start": 2.72,
+  "end": 3.2
+ },
+ {
+  "text": "also",
+  "start": 3.28,
+  "end": 3.52
+ },
+ {
+  "text": "has",
+  "start": 3.52,
+  "end": 3.76
+ },
+ {
+  "text": "MariaDB,",
+  "start": 3.76,
+  "end": 4.48
+ },
+ {
+  "text": "Oracle,",
+  "start": 4.64,
+  "end": 5.04
+ },
+ {
+  "text": "SQL",
+  "start": 5.2,
+  "end": 5.6
+ },
+ {
+  "text": "Server",
+  "start": 5.6,
+  "end": 6.0
+ },
+ {
+  "text": "and",
+  "start": 6.16,
+  "end": 6.4
+ },
+ {
+  "text": "Db2.",
+  "start": 6.4,
+  "end": 6.96
+ },
+ {
+  "text": "With",
+  "start": 7.2,
+  "end": 7.36
+ },
+ {
+  "text": "both,",
+  "start": 7.36,
+  "end": 7.68
+ },
+ {
+  "text": "you",
+  "start": 7.84,
+  "end": 7.92
+ },
+ {
+  "text": "pay",
+  "start": 7.92,
+  "end": 8.16
+ },
+ {
+  "text": "to",
+  "start": 8.16,
+  "end": 8.16
+ },
+ {
+  "text": "run",
+  "start": 8.16,
+  "end": 8.48
+ },
+ {
+  "text": "every",
+  "start": 8.48,
+  "end": 8.72
+ },
+ {
+  "text": "replica.",
+  "start": 8.72,
+  "end": 9.2
+ },
+ {
+  "text": "On",
+  "start": 9.36,
+  "end": 9.6
+ },
+ {
+  "text": "storage,",
+  "start": 9.6,
+  "end": 10.08
+ },
+ {
+  "text": "RDS",
+  "start": 10.24,
+  "end": 10.64
+ },
+ {
+  "text": "bills",
+  "start": 10.64,
+  "end": 10.96
+ },
+ {
+  "text": "what",
+  "start": 10.96,
+  "end": 11.12
+ },
+ {
+  "text": "you",
+  "start": 11.12,
+  "end": 11.2
+ },
+ {
+  "text": "set",
+  "start": 11.2,
+  "end": 11.36
+ },
+ {
+  "text": "aside,",
+  "start": 11.36,
+  "end": 11.76
+ },
+ {
+  "text": "for",
+  "start": 11.76,
+  "end": 11.84
+ },
+ {
+  "text": "every",
+  "start": 11.92,
+  "end": 12.08
+ },
+ {
+  "text": "copy.",
+  "start": 12.08,
+  "end": 12.48
+ },
+ {
+  "text": "Aurora",
+  "start": 12.64,
+  "end": 12.96
+ },
+ {
+  "text": "bills",
+  "start": 12.96,
+  "end": 13.28
+ },
+ {
+  "text": "what",
+  "start": 13.28,
+  "end": 13.44
+ },
+ {
+  "text": "you",
+  "start": 13.44,
+  "end": 13.52
+ },
+ {
+  "text": "use,",
+  "start": 13.52,
+  "end": 13.92
+ },
+ {
+  "text": "once.",
+  "start": 13.92,
+  "end": 14.32
+ },
+ {
+  "text": "Aurora",
+  "start": 14.56,
+  "end": 14.88
+ },
+ {
+  "text": "Standard",
+  "start": 14.88,
+  "end": 15.28
+ },
+ {
+  "text": "also",
+  "start": 15.28,
+  "end": 15.6
+ },
+ {
+  "text": "bills",
+  "start": 15.6,
+  "end": 15.84
+ },
+ {
+  "text": "storage",
+  "start": 15.84,
+  "end": 16.32
+ },
+ {
+  "text": "reads",
+  "start": 16.4,
+  "end": 16.72
+ },
+ {
+  "text": "and",
+  "start": 16.8,
+  "end": 17.04
+ },
+ {
+  "text": "writes.",
+  "start": 17.04,
+  "end": 17.36
+ }
+]

@@ -1,0 +1,232 @@
+[
+ {
+  "text": "Say",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "text": "customers",
+  "start": 0.24,
+  "end": 0.64
+ },
+ {
+  "text": "keep",
+  "start": 0.64,
+  "end": 0.8
+ },
+ {
+  "text": "checking",
+  "start": 0.8,
+  "end": 1.12
+ },
+ {
+  "text": "their",
+  "start": 1.12,
+  "end": 1.2
+ },
+ {
+  "text": "orders,",
+  "start": 1.2,
+  "end": 1.52
+ },
+ {
+  "text": "and",
+  "start": 1.52,
+  "end": 1.6
+ },
+ {
+  "text": "reads",
+  "start": 1.6,
+  "end": 1.84
+ },
+ {
+  "text": "pile",
+  "start": 1.84,
+  "end": 2.16
+ },
+ {
+  "text": "up.",
+  "start": 2.16,
+  "end": 2.4
+ },
+ {
+  "text": "Read",
+  "start": 2.56,
+  "end": 2.8
+ },
+ {
+  "text": "replicas",
+  "start": 2.8,
+  "end": 3.2
+ },
+ {
+  "text": "are",
+  "start": 3.2,
+  "end": 3.28
+ },
+ {
+  "text": "copies",
+  "start": 3.28,
+  "end": 3.68
+ },
+ {
+  "text": "your",
+  "start": 3.68,
+  "end": 3.76
+ },
+ {
+  "text": "app",
+  "start": 3.76,
+  "end": 3.92
+ },
+ {
+  "text": "can",
+  "start": 3.92,
+  "end": 4.16
+ },
+ {
+  "text": "query.",
+  "start": 4.16,
+  "end": 4.48
+ },
+ {
+  "text": "Each",
+  "start": 4.64,
+  "end": 4.88
+ },
+ {
+  "text": "has",
+  "start": 4.88,
+  "end": 5.04
+ },
+ {
+  "text": "its",
+  "start": 5.04,
+  "end": 5.12
+ },
+ {
+  "text": "own",
+  "start": 5.12,
+  "end": 5.36
+ },
+ {
+  "text": "endpoint,",
+  "start": 5.36,
+  "end": 5.76
+ },
+ {
+  "text": "so",
+  "start": 5.76,
+  "end": 6.08
+ },
+ {
+  "text": "your",
+  "start": 6.24,
+  "end": 6.4
+ },
+ {
+  "text": "app",
+  "start": 6.4,
+  "end": 6.64
+ },
+ {
+  "text": "must",
+  "start": 6.64,
+  "end": 6.88
+ },
+ {
+  "text": "send",
+  "start": 6.88,
+  "end": 7.04
+ },
+ {
+  "text": "reads",
+  "start": 7.04,
+  "end": 7.28
+ },
+ {
+  "text": "there.",
+  "start": 7.28,
+  "end": 7.52
+ },
+ {
+  "text": "Writes",
+  "start": 7.6,
+  "end": 7.92
+ },
+ {
+  "text": "still",
+  "start": 7.92,
+  "end": 8.16
+ },
+ {
+  "text": "go",
+  "start": 8.16,
+  "end": 8.32
+ },
+ {
+  "text": "to",
+  "start": 8.32,
+  "end": 8.48
+ },
+ {
+  "text": "the",
+  "start": 8.48,
+  "end": 8.48
+ },
+ {
+  "text": "primary.",
+  "start": 8.48,
+  "end": 8.96
+ },
+ {
+  "text": "Copying",
+  "start": 9.12,
+  "end": 9.44
+ },
+ {
+  "text": "is",
+  "start": 9.44,
+  "end": 9.52
+ },
+ {
+  "text": "asynchronous,",
+  "start": 9.52,
+  "end": 10.08
+ },
+ {
+  "text": "so",
+  "start": 10.24,
+  "end": 10.4
+ },
+ {
+  "text": "a",
+  "start": 10.4,
+  "end": 10.48
+ },
+ {
+  "text": "replica",
+  "start": 10.48,
+  "end": 10.8
+ },
+ {
+  "text": "can",
+  "start": 10.8,
+  "end": 10.96
+ },
+ {
+  "text": "be",
+  "start": 10.96,
+  "end": 11.04
+ },
+ {
+  "text": "slightly",
+  "start": 11.04,
+  "end": 11.36
+ },
+ {
+  "text": "behind.",
+  "start": 11.36,
+  "end": 11.745
+ }
+]

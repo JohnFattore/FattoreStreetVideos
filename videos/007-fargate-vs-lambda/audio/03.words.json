@@ -1,0 +1,292 @@
+[
+ {
+  "text": "Fargate",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "text": "runs",
+  "start": 0.4,
+  "end": 0.72
+ },
+ {
+  "text": "containers.",
+  "start": 0.72,
+  "end": 1.36
+ },
+ {
+  "text": "Say",
+  "start": 1.52,
+  "end": 1.76
+ },
+ {
+  "text": "your",
+  "start": 1.76,
+  "end": 1.92
+ },
+ {
+  "text": "order",
+  "start": 1.92,
+  "end": 2.16
+ },
+ {
+  "text": "service",
+  "start": 2.16,
+  "end": 2.56
+ },
+ {
+  "text": "has",
+  "start": 2.56,
+  "end": 2.72
+ },
+ {
+  "text": "to",
+  "start": 2.8,
+  "end": 2.8
+ },
+ {
+  "text": "listen",
+  "start": 2.8,
+  "end": 3.12
+ },
+ {
+  "text": "for",
+  "start": 3.12,
+  "end": 3.2
+ },
+ {
+  "text": "requests",
+  "start": 3.2,
+  "end": 3.6
+ },
+ {
+  "text": "all",
+  "start": 3.6,
+  "end": 3.84
+ },
+ {
+  "text": "day.",
+  "start": 3.84,
+  "end": 4.24
+ },
+ {
+  "text": "ECS",
+  "start": 4.4,
+  "end": 4.88
+ },
+ {
+  "text": "keeps",
+  "start": 4.88,
+  "end": 5.12
+ },
+ {
+  "text": "its",
+  "start": 5.12,
+  "end": 5.28
+ },
+ {
+  "text": "container",
+  "start": 5.28,
+  "end": 5.6
+ },
+ {
+  "text": "running",
+  "start": 5.6,
+  "end": 5.92
+ },
+ {
+  "text": "on",
+  "start": 5.92,
+  "end": 6.0
+ },
+ {
+  "text": "Fargate,",
+  "start": 6.0,
+  "end": 6.4
+ },
+ {
+  "text": "and",
+  "start": 6.56,
+  "end": 6.72
+ },
+ {
+  "text": "one",
+  "start": 6.72,
+  "end": 6.88
+ },
+ {
+  "text": "container",
+  "start": 6.88,
+  "end": 7.28
+ },
+ {
+  "text": "can",
+  "start": 7.28,
+  "end": 7.44
+ },
+ {
+  "text": "handle",
+  "start": 7.44,
+  "end": 7.6
+ },
+ {
+  "text": "many",
+  "start": 7.6,
+  "end": 7.84
+ },
+ {
+  "text": "requests",
+  "start": 7.84,
+  "end": 8.24
+ },
+ {
+  "text": "at",
+  "start": 8.32,
+  "end": 8.4
+ },
+ {
+  "text": "once.",
+  "start": 8.4,
+  "end": 8.8
+ },
+ {
+  "text": "There's",
+  "start": 9.04,
+  "end": 9.2
+ },
+ {
+  "text": "no",
+  "start": 9.2,
+  "end": 9.36
+ },
+ {
+  "text": "thirty",
+  "start": 9.36,
+  "end": 9.6
+ },
+ {
+  "text": "minute",
+  "start": 9.6,
+  "end": 9.84
+ },
+ {
+  "text": "limit,",
+  "start": 9.84,
+  "end": 10.08
+ },
+ {
+  "text": "so",
+  "start": 10.24,
+  "end": 10.56
+ },
+ {
+  "text": "a",
+  "start": 10.64,
+  "end": 10.72
+ },
+ {
+  "text": "two",
+  "start": 10.72,
+  "end": 11.04
+ },
+ {
+  "text": "hour",
+  "start": 11.04,
+  "end": 11.28
+ },
+ {
+  "text": "job",
+  "start": 11.28,
+  "end": 11.6
+ },
+ {
+  "text": "fits",
+  "start": 11.6,
+  "end": 11.92
+ },
+ {
+  "text": "too.",
+  "start": 11.92,
+  "end": 12.24
+ },
+ {
+  "text": "But",
+  "start": 12.4,
+  "end": 12.64
+ },
+ {
+  "text": "you",
+  "start": 12.8,
+  "end": 12.96
+ },
+ {
+  "text": "choose",
+  "start": 12.96,
+  "end": 13.2
+ },
+ {
+  "text": "the",
+  "start": 13.2,
+  "end": 13.44
+ },
+ {
+  "text": "CPU",
+  "start": 13.44,
+  "end": 13.68
+ },
+ {
+  "text": "and",
+  "start": 13.76,
+  "end": 13.92
+ },
+ {
+  "text": "memory,",
+  "start": 13.92,
+  "end": 14.32
+ },
+ {
+  "text": "and",
+  "start": 14.4,
+  "end": 14.64
+ },
+ {
+  "text": "you",
+  "start": 14.8,
+  "end": 14.88
+ },
+ {
+  "text": "set",
+  "start": 14.88,
+  "end": 15.12
+ },
+ {
+  "text": "the",
+  "start": 15.12,
+  "end": 15.2
+ },
+ {
+  "text": "rules",
+  "start": 15.2,
+  "end": 15.52
+ },
+ {
+  "text": "for",
+  "start": 15.52,
+  "end": 15.68
+ },
+ {
+  "text": "adding",
+  "start": 15.68,
+  "end": 16.0
+ },
+ {
+  "text": "more",
+  "start": 16.0,
+  "end": 16.16
+ },
+ {
+  "text": "copies.",
+  "start": 16.16,
+  "end": 16.64
+ }
+]

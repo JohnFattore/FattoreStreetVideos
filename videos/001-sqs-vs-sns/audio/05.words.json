@@ -1,0 +1,117 @@
+[
+ {
+  "text": "Here's",
+  "start": 0.225,
+  "end": 0.463
+ },
+ {
+  "text": "the",
+  "start": 0.463,
+  "end": 0.55
+ },
+ {
+  "text": "catch.",
+  "start": 0.55,
+  "end": 0.975
+ },
+ {
+  "text": "If",
+  "start": 0.975,
+  "end": 1.113
+ },
+ {
+  "text": "a",
+  "start": 1.113,
+  "end": 1.175
+ },
+ {
+  "text": "subscriber",
+  "start": 1.175,
+  "end": 1.75
+ },
+ {
+  "text": "stays",
+  "start": 1.75,
+  "end": 2.1
+ },
+ {
+  "text": "down",
+  "start": 2.1,
+  "end": 2.362
+ },
+ {
+  "text": "until",
+  "start": 2.362,
+  "end": 2.587
+ },
+ {
+  "text": "the",
+  "start": 2.587,
+  "end": 2.675
+ },
+ {
+  "text": "retries",
+  "start": 2.675,
+  "end": 3.2
+ },
+ {
+  "text": "run",
+  "start": 3.2,
+  "end": 3.4
+ },
+ {
+  "text": "out,",
+  "start": 3.4,
+  "end": 3.925
+ },
+ {
+  "text": "that",
+  "start": 3.925,
+  "end": 4.15
+ },
+ {
+  "text": "message",
+  "start": 4.15,
+  "end": 4.525
+ },
+ {
+  "text": "is",
+  "start": 4.525,
+  "end": 4.675
+ },
+ {
+  "text": "discarded,",
+  "start": 4.675,
+  "end": 5.287
+ },
+ {
+  "text": "unless",
+  "start": 5.287,
+  "end": 5.6
+ },
+ {
+  "text": "you",
+  "start": 5.6,
+  "end": 5.725
+ },
+ {
+  "text": "attached",
+  "start": 5.725,
+  "end": 6.162
+ },
+ {
+  "text": "a",
+  "start": 6.162,
+  "end": 6.225
+ },
+ {
+  "text": "dead-letter",
+  "start": 6.225,
+  "end": 6.787
+ },
+ {
+  "text": "queue.",
+  "start": 6.787,
+  "end": 7.625
+ }
+]

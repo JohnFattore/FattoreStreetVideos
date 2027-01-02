@@ -1,0 +1,117 @@
+[
+ {
+  "text": "Let's",
+  "start": 0.4,
+  "end": 0.72
+ },
+ {
+  "text": "recap.",
+  "start": 0.72,
+  "end": 1.2
+ },
+ {
+  "text": "Multi",
+  "start": 1.71,
+  "end": 2.11
+ },
+ {
+  "text": "AZ",
+  "start": 2.11,
+  "end": 2.19
+ },
+ {
+  "text": "survives",
+  "start": 2.35,
+  "end": 2.67
+ },
+ {
+  "text": "a",
+  "start": 2.67,
+  "end": 2.67
+ },
+ {
+  "text": "database",
+  "start": 2.75,
+  "end": 3.15
+ },
+ {
+  "text": "or",
+  "start": 3.15,
+  "end": 3.31
+ },
+ {
+  "text": "zone",
+  "start": 3.31,
+  "end": 3.47
+ },
+ {
+  "text": "failure.",
+  "start": 3.47,
+  "end": 3.79
+ },
+ {
+  "text": "Read",
+  "start": 4.22,
+  "end": 4.54
+ },
+ {
+  "text": "replicas",
+  "start": 4.54,
+  "end": 4.86
+ },
+ {
+  "text": "serve",
+  "start": 4.86,
+  "end": 5.18
+ },
+ {
+  "text": "more",
+  "start": 5.18,
+  "end": 5.42
+ },
+ {
+  "text": "reads.",
+  "start": 5.42,
+  "end": 5.74
+ },
+ {
+  "text": "Need",
+  "start": 6.205,
+  "end": 6.445
+ },
+ {
+  "text": "both?",
+  "start": 6.445,
+  "end": 6.765
+ },
+ {
+  "text": "Use",
+  "start": 6.925,
+  "end": 7.165
+ },
+ {
+  "text": "both.",
+  "start": 7.165,
+  "end": 7.405
+ },
+ {
+  "text": "Follow",
+  "start": 7.77,
+  "end": 8.09
+ },
+ {
+  "text": "for",
+  "start": 8.09,
+  "end": 8.25
+ },
+ {
+  "text": "more",
+  "start": 8.25,
+  "end": 8.41
+ },
+ {
+  "text": "AWS.",
+  "start": 8.49,
+  "end": 9.29
+ }
+]

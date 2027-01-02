@@ -1,0 +1,212 @@
+[
+ {
+  "text": "So,",
+  "start": 0.4,
+  "end": 0.72
+ },
+ {
+  "text": "what",
+  "start": 0.88,
+  "end": 1.04
+ },
+ {
+  "text": "is",
+  "start": 1.04,
+  "end": 1.12
+ },
+ {
+  "text": "a",
+  "start": 1.12,
+  "end": 1.2
+ },
+ {
+  "text": "dead-letter",
+  "start": 1.2,
+  "end": 1.6
+ },
+ {
+  "text": "queue",
+  "start": 1.6,
+  "end": 1.84
+ },
+ {
+  "text": "for?",
+  "start": 1.84,
+  "end": 2.08
+ },
+ {
+  "text": "When",
+  "start": 2.24,
+  "end": 2.4
+ },
+ {
+  "text": "a",
+  "start": 2.4,
+  "end": 2.4
+ },
+ {
+  "text": "message",
+  "start": 2.4,
+  "end": 2.72
+ },
+ {
+  "text": "keeps",
+  "start": 2.72,
+  "end": 2.96
+ },
+ {
+  "text": "failing,",
+  "start": 2.96,
+  "end": 3.44
+ },
+ {
+  "text": "a",
+  "start": 3.6,
+  "end": 3.6
+ },
+ {
+  "text": "dead-letter",
+  "start": 3.6,
+  "end": 4.08
+ },
+ {
+  "text": "queue",
+  "start": 4.08,
+  "end": 4.32
+ },
+ {
+  "text": "takes",
+  "start": 4.32,
+  "end": 4.56
+ },
+ {
+  "text": "it",
+  "start": 4.56,
+  "end": 4.64
+ },
+ {
+  "text": "out",
+  "start": 4.64,
+  "end": 4.8
+ },
+ {
+  "text": "of",
+  "start": 4.8,
+  "end": 4.88
+ },
+ {
+  "text": "the",
+  "start": 4.88,
+  "end": 4.88
+ },
+ {
+  "text": "way.",
+  "start": 4.88,
+  "end": 5.2
+ },
+ {
+  "text": "You'll",
+  "start": 5.36,
+  "end": 5.52
+ },
+ {
+  "text": "need",
+  "start": 5.52,
+  "end": 5.68
+ },
+ {
+  "text": "time",
+  "start": 5.68,
+  "end": 5.92
+ },
+ {
+  "text": "to",
+  "start": 5.92,
+  "end": 6.0
+ },
+ {
+  "text": "find",
+  "start": 6.0,
+  "end": 6.16
+ },
+ {
+  "text": "out",
+  "start": 6.16,
+  "end": 6.32
+ },
+ {
+  "text": "why,",
+  "start": 6.32,
+  "end": 6.64
+ },
+ {
+  "text": "so",
+  "start": 6.72,
+  "end": 6.88
+ },
+ {
+  "text": "keep",
+  "start": 6.88,
+  "end": 7.12
+ },
+ {
+  "text": "messages",
+  "start": 7.12,
+  "end": 7.52
+ },
+ {
+  "text": "there",
+  "start": 7.52,
+  "end": 7.68
+ },
+ {
+  "text": "longer",
+  "start": 7.68,
+  "end": 8.0
+ },
+ {
+  "text": "than",
+  "start": 8.0,
+  "end": 8.16
+ },
+ {
+  "text": "in",
+  "start": 8.16,
+  "end": 8.24
+ },
+ {
+  "text": "the",
+  "start": 8.24,
+  "end": 8.32
+ },
+ {
+  "text": "original",
+  "start": 8.32,
+  "end": 8.64
+ },
+ {
+  "text": "queue.",
+  "start": 8.64,
+  "end": 8.88
+ },
+ {
+  "text": "Follow",
+  "start": 9.3,
+  "end": 9.54
+ },
+ {
+  "text": "for",
+  "start": 9.54,
+  "end": 9.7
+ },
+ {
+  "text": "more",
+  "start": 9.7,
+  "end": 9.94
+ },
+ {
+  "text": "AWS.",
+  "start": 9.94,
+  "end": 10.56
+ }
+]

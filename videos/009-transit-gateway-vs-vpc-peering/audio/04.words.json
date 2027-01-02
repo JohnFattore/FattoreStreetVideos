@@ -1,0 +1,252 @@
+[
+ {
+  "text": "Transit",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "Gateway",
+  "start": 0.32,
+  "end": 0.64
+ },
+ {
+  "text": "is",
+  "start": 0.64,
+  "end": 0.72
+ },
+ {
+  "text": "a",
+  "start": 0.72,
+  "end": 0.8
+ },
+ {
+  "text": "hub",
+  "start": 0.8,
+  "end": 0.88
+ },
+ {
+  "text": "instead,",
+  "start": 0.88,
+  "end": 1.28
+ },
+ {
+  "text": "and",
+  "start": 1.44,
+  "end": 1.6
+ },
+ {
+  "text": "each",
+  "start": 1.6,
+  "end": 1.76
+ },
+ {
+  "text": "VPC",
+  "start": 1.76,
+  "end": 2.16
+ },
+ {
+  "text": "attaches",
+  "start": 2.16,
+  "end": 2.56
+ },
+ {
+  "text": "to",
+  "start": 2.56,
+  "end": 2.64
+ },
+ {
+  "text": "it",
+  "start": 2.64,
+  "end": 2.72
+ },
+ {
+  "text": "once.",
+  "start": 2.72,
+  "end": 3.04
+ },
+ {
+  "text": "With",
+  "start": 3.28,
+  "end": 3.36
+ },
+ {
+  "text": "routes",
+  "start": 3.36,
+  "end": 3.68
+ },
+ {
+  "text": "set",
+  "start": 3.68,
+  "end": 3.76
+ },
+ {
+  "text": "up,",
+  "start": 3.76,
+  "end": 4.0
+ },
+ {
+  "text": "orders",
+  "start": 4.16,
+  "end": 4.4
+ },
+ {
+  "text": "can",
+  "start": 4.4,
+  "end": 4.56
+ },
+ {
+  "text": "reach",
+  "start": 4.56,
+  "end": 4.72
+ },
+ {
+  "text": "reports",
+  "start": 4.72,
+  "end": 5.04
+ },
+ {
+  "text": "through",
+  "start": 5.04,
+  "end": 5.2
+ },
+ {
+  "text": "the",
+  "start": 5.2,
+  "end": 5.28
+ },
+ {
+  "text": "hub.",
+  "start": 5.28,
+  "end": 5.44
+ },
+ {
+  "text": "Your",
+  "start": 5.6,
+  "end": 5.76
+ },
+ {
+  "text": "office",
+  "start": 5.76,
+  "end": 6.0
+ },
+ {
+  "text": "can",
+  "start": 6.0,
+  "end": 6.16
+ },
+ {
+  "text": "connect",
+  "start": 6.16,
+  "end": 6.4
+ },
+ {
+  "text": "too,",
+  "start": 6.4,
+  "end": 6.72
+ },
+ {
+  "text": "over",
+  "start": 6.88,
+  "end": 7.04
+ },
+ {
+  "text": "a",
+  "start": 7.04,
+  "end": 7.12
+ },
+ {
+  "text": "VPN",
+  "start": 7.12,
+  "end": 7.52
+ },
+ {
+  "text": "or",
+  "start": 7.68,
+  "end": 7.84
+ },
+ {
+  "text": "Direct",
+  "start": 7.84,
+  "end": 8.08
+ },
+ {
+  "text": "Connect,",
+  "start": 8.08,
+  "end": 8.4
+ },
+ {
+  "text": "and",
+  "start": 8.56,
+  "end": 8.64
+ },
+ {
+  "text": "the",
+  "start": 8.64,
+  "end": 8.72
+ },
+ {
+  "text": "VPCs",
+  "start": 8.72,
+  "end": 9.28
+ },
+ {
+  "text": "can",
+  "start": 9.28,
+  "end": 9.36
+ },
+ {
+  "text": "share",
+  "start": 9.36,
+  "end": 9.6
+ },
+ {
+  "text": "that",
+  "start": 9.6,
+  "end": 9.76
+ },
+ {
+  "text": "connection.",
+  "start": 9.76,
+  "end": 10.16
+ },
+ {
+  "text": "With",
+  "start": 10.32,
+  "end": 10.48
+ },
+ {
+  "text": "peering,",
+  "start": 10.48,
+  "end": 10.88
+ },
+ {
+  "text": "VPCs",
+  "start": 11.04,
+  "end": 11.52
+ },
+ {
+  "text": "can't",
+  "start": 11.52,
+  "end": 11.76
+ },
+ {
+  "text": "borrow",
+  "start": 11.76,
+  "end": 11.92
+ },
+ {
+  "text": "each",
+  "start": 12.0,
+  "end": 12.08
+ },
+ {
+  "text": "other's",
+  "start": 12.08,
+  "end": 12.32
+ },
+ {
+  "text": "VPN.",
+  "start": 12.32,
+  "end": 12.64
+ }
+]

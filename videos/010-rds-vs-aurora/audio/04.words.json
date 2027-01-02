@@ -1,0 +1,217 @@
+[
+ {
+  "text": "Now",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "the",
+  "start": 0.32,
+  "end": 0.4
+ },
+ {
+  "text": "primary",
+  "start": 0.4,
+  "end": 0.8
+ },
+ {
+  "text": "fails.",
+  "start": 0.8,
+  "end": 1.28
+ },
+ {
+  "text": "The",
+  "start": 1.44,
+  "end": 1.6
+ },
+ {
+  "text": "volume",
+  "start": 1.6,
+  "end": 1.92
+ },
+ {
+  "text": "is",
+  "start": 1.92,
+  "end": 2.08
+ },
+ {
+  "text": "still",
+  "start": 2.08,
+  "end": 2.32
+ },
+ {
+  "text": "there,",
+  "start": 2.32,
+  "end": 2.56
+ },
+ {
+  "text": "so",
+  "start": 2.72,
+  "end": 3.12
+ },
+ {
+  "text": "if",
+  "start": 3.2,
+  "end": 3.28
+ },
+ {
+  "text": "you",
+  "start": 3.28,
+  "end": 3.36
+ },
+ {
+  "text": "have",
+  "start": 3.36,
+  "end": 3.52
+ },
+ {
+  "text": "a",
+  "start": 3.52,
+  "end": 3.6
+ },
+ {
+  "text": "replica,",
+  "start": 3.6,
+  "end": 4.08
+ },
+ {
+  "text": "Aurora",
+  "start": 4.24,
+  "end": 4.56
+ },
+ {
+  "text": "promotes",
+  "start": 4.56,
+  "end": 4.96
+ },
+ {
+  "text": "it",
+  "start": 4.96,
+  "end": 5.04
+ },
+ {
+  "text": "automatically.",
+  "start": 5.04,
+  "end": 5.68
+ },
+ {
+  "text": "New",
+  "start": 5.84,
+  "end": 6.08
+ },
+ {
+  "text": "writes",
+  "start": 6.08,
+  "end": 6.32
+ },
+ {
+  "text": "go",
+  "start": 6.32,
+  "end": 6.4
+ },
+ {
+  "text": "to",
+  "start": 6.4,
+  "end": 6.48
+ },
+ {
+  "text": "the",
+  "start": 6.48,
+  "end": 6.56
+ },
+ {
+  "text": "same",
+  "start": 6.56,
+  "end": 6.8
+ },
+ {
+  "text": "volume.",
+  "start": 6.8,
+  "end": 7.28
+ },
+ {
+  "text": "Regular",
+  "start": 7.44,
+  "end": 7.76
+ },
+ {
+  "text": "RDS",
+  "start": 7.84,
+  "end": 8.24
+ },
+ {
+  "text": "can",
+  "start": 8.24,
+  "end": 8.4
+ },
+ {
+  "text": "fail",
+  "start": 8.4,
+  "end": 8.64
+ },
+ {
+  "text": "over",
+  "start": 8.72,
+  "end": 8.96
+ },
+ {
+  "text": "automatically",
+  "start": 8.96,
+  "end": 9.44
+ },
+ {
+  "text": "too,",
+  "start": 9.44,
+  "end": 9.76
+ },
+ {
+  "text": "but",
+  "start": 9.92,
+  "end": 10.08
+ },
+ {
+  "text": "to",
+  "start": 10.08,
+  "end": 10.16
+ },
+ {
+  "text": "a",
+  "start": 10.16,
+  "end": 10.24
+ },
+ {
+  "text": "Multi",
+  "start": 10.24,
+  "end": 10.56
+ },
+ {
+  "text": "AZ",
+  "start": 10.56,
+  "end": 10.8
+ },
+ {
+  "text": "standby,",
+  "start": 10.96,
+  "end": 11.44
+ },
+ {
+  "text": "not",
+  "start": 11.6,
+  "end": 11.92
+ },
+ {
+  "text": "a",
+  "start": 11.92,
+  "end": 12.0
+ },
+ {
+  "text": "read",
+  "start": 12.0,
+  "end": 12.32
+ },
+ {
+  "text": "replica.",
+  "start": 12.32,
+  "end": 12.64
+ }
+]

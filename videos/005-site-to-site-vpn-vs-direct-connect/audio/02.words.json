@@ -1,0 +1,262 @@
+[
+ {
+  "text": "Both",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "connect",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "text": "your",
+  "start": 0.48,
+  "end": 0.56
+ },
+ {
+  "text": "office",
+  "start": 0.56,
+  "end": 0.8
+ },
+ {
+  "text": "network",
+  "start": 0.8,
+  "end": 1.04
+ },
+ {
+  "text": "to",
+  "start": 1.12,
+  "end": 1.2
+ },
+ {
+  "text": "your",
+  "start": 1.2,
+  "end": 1.2
+ },
+ {
+  "text": "VPC.",
+  "start": 1.2,
+  "end": 1.76
+ },
+ {
+  "text": "Say",
+  "start": 1.84,
+  "end": 2.08
+ },
+ {
+  "text": "an",
+  "start": 2.08,
+  "end": 2.16
+ },
+ {
+  "text": "office",
+  "start": 2.24,
+  "end": 2.48
+ },
+ {
+  "text": "app",
+  "start": 2.48,
+  "end": 2.64
+ },
+ {
+  "text": "saves",
+  "start": 2.64,
+  "end": 2.96
+ },
+ {
+  "text": "orders",
+  "start": 2.96,
+  "end": 3.28
+ },
+ {
+  "text": "to",
+  "start": 3.36,
+  "end": 3.36
+ },
+ {
+  "text": "a",
+  "start": 3.36,
+  "end": 3.36
+ },
+ {
+  "text": "database",
+  "start": 3.36,
+  "end": 3.84
+ },
+ {
+  "text": "in",
+  "start": 3.84,
+  "end": 3.84
+ },
+ {
+  "text": "AWS.",
+  "start": 3.92,
+  "end": 4.48
+ },
+ {
+  "text": "A",
+  "start": 4.72,
+  "end": 4.72
+ },
+ {
+  "text": "Site-to-Site",
+  "start": 4.72,
+  "end": 5.2
+ },
+ {
+  "text": "VPN",
+  "start": 5.2,
+  "end": 5.6
+ },
+ {
+  "text": "usually",
+  "start": 5.6,
+  "end": 5.92
+ },
+ {
+  "text": "runs",
+  "start": 5.92,
+  "end": 6.08
+ },
+ {
+  "text": "over",
+  "start": 6.16,
+  "end": 6.32
+ },
+ {
+  "text": "the",
+  "start": 6.32,
+  "end": 6.4
+ },
+ {
+  "text": "internet",
+  "start": 6.4,
+  "end": 6.72
+ },
+ {
+  "text": "you",
+  "start": 6.72,
+  "end": 6.8
+ },
+ {
+  "text": "already",
+  "start": 6.8,
+  "end": 7.04
+ },
+ {
+  "text": "have.",
+  "start": 7.04,
+  "end": 7.36
+ },
+ {
+  "text": "It",
+  "start": 7.44,
+  "end": 7.52
+ },
+ {
+  "text": "sends",
+  "start": 7.52,
+  "end": 7.84
+ },
+ {
+  "text": "each",
+  "start": 7.84,
+  "end": 8.08
+ },
+ {
+  "text": "order",
+  "start": 8.08,
+  "end": 8.32
+ },
+ {
+  "text": "through",
+  "start": 8.32,
+  "end": 8.56
+ },
+ {
+  "text": "an",
+  "start": 8.56,
+  "end": 8.56
+ },
+ {
+  "text": "encrypted",
+  "start": 8.56,
+  "end": 8.88
+ },
+ {
+  "text": "tunnel.",
+  "start": 8.88,
+  "end": 9.12
+ },
+ {
+  "text": "It's",
+  "start": 9.28,
+  "end": 9.44
+ },
+ {
+  "text": "quick",
+  "start": 9.44,
+  "end": 9.6
+ },
+ {
+  "text": "to",
+  "start": 9.68,
+  "end": 9.68
+ },
+ {
+  "text": "set",
+  "start": 9.68,
+  "end": 9.92
+ },
+ {
+  "text": "up.",
+  "start": 9.92,
+  "end": 10.08
+ },
+ {
+  "text": "But",
+  "start": 10.16,
+  "end": 10.4
+ },
+ {
+  "text": "internet",
+  "start": 10.56,
+  "end": 10.8
+ },
+ {
+  "text": "performance",
+  "start": 10.8,
+  "end": 11.2
+ },
+ {
+  "text": "varies,",
+  "start": 11.2,
+  "end": 11.52
+ },
+ {
+  "text": "so",
+  "start": 11.52,
+  "end": 11.84
+ },
+ {
+  "text": "your",
+  "start": 11.92,
+  "end": 12.08
+ },
+ {
+  "text": "speed",
+  "start": 12.08,
+  "end": 12.4
+ },
+ {
+  "text": "does",
+  "start": 12.4,
+  "end": 12.56
+ },
+ {
+  "text": "too.",
+  "start": 12.56,
+  "end": 12.8
+ }
+]

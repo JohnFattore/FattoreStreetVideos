@@ -1,0 +1,227 @@
+[
+ {
+  "text": "Peering",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "links",
+  "start": 0.32,
+  "end": 0.48
+ },
+ {
+  "text": "two",
+  "start": 0.48,
+  "end": 0.64
+ },
+ {
+  "text": "VPCs,",
+  "start": 0.64,
+  "end": 1.28
+ },
+ {
+  "text": "like",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "text": "orders",
+  "start": 2.0,
+  "end": 2.4
+ },
+ {
+  "text": "and",
+  "start": 2.48,
+  "end": 2.72
+ },
+ {
+  "text": "payments.",
+  "start": 2.72,
+  "end": 3.12
+ },
+ {
+  "text": "With",
+  "start": 3.36,
+  "end": 3.44
+ },
+ {
+  "text": "routes",
+  "start": 3.44,
+  "end": 3.76
+ },
+ {
+  "text": "on",
+  "start": 3.76,
+  "end": 3.84
+ },
+ {
+  "text": "both",
+  "start": 3.84,
+  "end": 4.0
+ },
+ {
+  "text": "sides,",
+  "start": 4.0,
+  "end": 4.48
+ },
+ {
+  "text": "orders",
+  "start": 4.64,
+  "end": 4.96
+ },
+ {
+  "text": "can",
+  "start": 4.96,
+  "end": 5.12
+ },
+ {
+  "text": "reach",
+  "start": 5.12,
+  "end": 5.28
+ },
+ {
+  "text": "payments.",
+  "start": 5.28,
+  "end": 5.76
+ },
+ {
+  "text": "Now",
+  "start": 5.92,
+  "end": 6.32
+ },
+ {
+  "text": "peer",
+  "start": 6.48,
+  "end": 6.64
+ },
+ {
+  "text": "payments",
+  "start": 6.64,
+  "end": 6.96
+ },
+ {
+  "text": "with",
+  "start": 6.96,
+  "end": 7.04
+ },
+ {
+  "text": "a",
+  "start": 7.04,
+  "end": 7.12
+ },
+ {
+  "text": "third",
+  "start": 7.12,
+  "end": 7.36
+ },
+ {
+  "text": "VPC,",
+  "start": 7.36,
+  "end": 7.92
+ },
+ {
+  "text": "reports.",
+  "start": 8.08,
+  "end": 8.64
+ },
+ {
+  "text": "Can",
+  "start": 8.8,
+  "end": 9.04
+ },
+ {
+  "text": "orders",
+  "start": 9.04,
+  "end": 9.36
+ },
+ {
+  "text": "reach",
+  "start": 9.36,
+  "end": 9.6
+ },
+ {
+  "text": "reports",
+  "start": 9.6,
+  "end": 9.92
+ },
+ {
+  "text": "through",
+  "start": 9.92,
+  "end": 10.08
+ },
+ {
+  "text": "payments?",
+  "start": 10.08,
+  "end": 10.56
+ },
+ {
+  "text": "No,",
+  "start": 10.8,
+  "end": 11.12
+ },
+ {
+  "text": "because",
+  "start": 11.28,
+  "end": 11.52
+ },
+ {
+  "text": "peering",
+  "start": 11.52,
+  "end": 11.84
+ },
+ {
+  "text": "doesn't",
+  "start": 11.84,
+  "end": 12.08
+ },
+ {
+  "text": "pass",
+  "start": 12.08,
+  "end": 12.32
+ },
+ {
+  "text": "traffic",
+  "start": 12.32,
+  "end": 12.64
+ },
+ {
+  "text": "along.",
+  "start": 12.64,
+  "end": 13.04
+ },
+ {
+  "text": "Orders",
+  "start": 13.2,
+  "end": 13.52
+ },
+ {
+  "text": "needs",
+  "start": 13.52,
+  "end": 13.68
+ },
+ {
+  "text": "its",
+  "start": 13.68,
+  "end": 13.84
+ },
+ {
+  "text": "own",
+  "start": 13.84,
+  "end": 14.08
+ },
+ {
+  "text": "link",
+  "start": 14.08,
+  "end": 14.32
+ },
+ {
+  "text": "to",
+  "start": 14.32,
+  "end": 14.4
+ },
+ {
+  "text": "reports.",
+  "start": 14.4,
+  "end": 14.88
+ }
+]

@@ -1,0 +1,287 @@
+[
+ {
+  "text": "Say",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "text": "a",
+  "start": 0.56,
+  "end": 0.64
+ },
+ {
+  "text": "Lambda",
+  "start": 0.64,
+  "end": 0.96
+ },
+ {
+  "text": "function",
+  "start": 0.96,
+  "end": 1.36
+ },
+ {
+  "text": "saves",
+  "start": 1.36,
+  "end": 1.76
+ },
+ {
+  "text": "orders.",
+  "start": 1.76,
+  "end": 2.24
+ },
+ {
+  "text": "It",
+  "start": 2.4,
+  "end": 2.56
+ },
+ {
+  "text": "opens",
+  "start": 2.56,
+  "end": 2.88
+ },
+ {
+  "text": "a",
+  "start": 2.88,
+  "end": 2.96
+ },
+ {
+  "text": "connection,",
+  "start": 2.96,
+  "end": 3.52
+ },
+ {
+  "text": "its",
+  "start": 3.68,
+  "end": 3.84
+ },
+ {
+  "text": "own",
+  "start": 3.84,
+  "end": 4.16
+ },
+ {
+  "text": "line",
+  "start": 4.16,
+  "end": 4.48
+ },
+ {
+  "text": "to",
+  "start": 4.48,
+  "end": 4.56
+ },
+ {
+  "text": "the",
+  "start": 4.56,
+  "end": 4.64
+ },
+ {
+  "text": "database.",
+  "start": 4.64,
+  "end": 5.2
+ },
+ {
+  "text": "In",
+  "start": 5.44,
+  "end": 5.52
+ },
+ {
+  "text": "a",
+  "start": 5.52,
+  "end": 5.6
+ },
+ {
+  "text": "rush,",
+  "start": 5.6,
+  "end": 6.0
+ },
+ {
+  "text": "Lambda",
+  "start": 6.24,
+  "end": 6.56
+ },
+ {
+  "text": "runs",
+  "start": 6.56,
+  "end": 6.88
+ },
+ {
+  "text": "more",
+  "start": 6.88,
+  "end": 7.12
+ },
+ {
+  "text": "copies,",
+  "start": 7.12,
+  "end": 7.6
+ },
+ {
+  "text": "and",
+  "start": 7.84,
+  "end": 7.92
+ },
+ {
+  "text": "each",
+  "start": 8.0,
+  "end": 8.32
+ },
+ {
+  "text": "opens",
+  "start": 8.4,
+  "end": 8.8
+ },
+ {
+  "text": "its",
+  "start": 8.8,
+  "end": 8.96
+ },
+ {
+  "text": "own.",
+  "start": 9.04,
+  "end": 9.36
+ },
+ {
+  "text": "A",
+  "start": 9.52,
+  "end": 9.68
+ },
+ {
+  "text": "hundred",
+  "start": 9.68,
+  "end": 10.0
+ },
+ {
+  "text": "copies",
+  "start": 10.0,
+  "end": 10.48
+ },
+ {
+  "text": "can",
+  "start": 10.64,
+  "end": 10.8
+ },
+ {
+  "text": "mean",
+  "start": 10.8,
+  "end": 11.04
+ },
+ {
+  "text": "a",
+  "start": 11.2,
+  "end": 11.28
+ },
+ {
+  "text": "hundred",
+  "start": 11.28,
+  "end": 11.6
+ },
+ {
+  "text": "connections.",
+  "start": 11.6,
+  "end": 12.24
+ },
+ {
+  "text": "Past",
+  "start": 12.4,
+  "end": 12.8
+ },
+ {
+  "text": "the",
+  "start": 12.8,
+  "end": 12.8
+ },
+ {
+  "text": "limit,",
+  "start": 12.8,
+  "end": 13.2
+ },
+ {
+  "text": "the",
+  "start": 13.36,
+  "end": 13.44
+ },
+ {
+  "text": "database",
+  "start": 13.44,
+  "end": 14.0
+ },
+ {
+  "text": "refuses",
+  "start": 14.0,
+  "end": 14.56
+ },
+ {
+  "text": "new",
+  "start": 14.56,
+  "end": 14.72
+ },
+ {
+  "text": "ones.",
+  "start": 14.72,
+  "end": 15.12
+ },
+ {
+  "text": "A",
+  "start": 15.36,
+  "end": 15.44
+ },
+ {
+  "text": "copy",
+  "start": 15.44,
+  "end": 15.76
+ },
+ {
+  "text": "can",
+  "start": 15.76,
+  "end": 15.92
+ },
+ {
+  "text": "reuse",
+  "start": 15.92,
+  "end": 16.56
+ },
+ {
+  "text": "its",
+  "start": 16.56,
+  "end": 16.72
+ },
+ {
+  "text": "connection,",
+  "start": 16.72,
+  "end": 17.2
+ },
+ {
+  "text": "but",
+  "start": 17.36,
+  "end": 17.52
+ },
+ {
+  "text": "it",
+  "start": 17.52,
+  "end": 17.68
+ },
+ {
+  "text": "can't",
+  "start": 17.68,
+  "end": 17.92
+ },
+ {
+  "text": "lend",
+  "start": 17.92,
+  "end": 18.16
+ },
+ {
+  "text": "it",
+  "start": 18.16,
+  "end": 18.32
+ },
+ {
+  "text": "to",
+  "start": 18.32,
+  "end": 18.4
+ },
+ {
+  "text": "another.",
+  "start": 18.4,
+  "end": 18.84
+ }
+]

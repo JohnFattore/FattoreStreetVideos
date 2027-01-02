@@ -1,0 +1,147 @@
+[
+ {
+  "text": "You",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "create",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "text": "the",
+  "start": 0.48,
+  "end": 0.56
+ },
+ {
+  "text": "dead-letter",
+  "start": 0.56,
+  "end": 0.96
+ },
+ {
+  "text": "queue",
+  "start": 0.96,
+  "end": 1.12
+ },
+ {
+  "text": "yourself.",
+  "start": 1.12,
+  "end": 1.68
+ },
+ {
+  "text": "It's",
+  "start": 1.76,
+  "end": 1.84
+ },
+ {
+  "text": "a",
+  "start": 1.84,
+  "end": 1.92
+ },
+ {
+  "text": "normal",
+  "start": 1.92,
+  "end": 2.24
+ },
+ {
+  "text": "SQS",
+  "start": 2.32,
+  "end": 2.8
+ },
+ {
+  "text": "queue.",
+  "start": 2.8,
+  "end": 3.04
+ },
+ {
+  "text": "Both",
+  "start": 3.2,
+  "end": 3.44
+ },
+ {
+  "text": "queues",
+  "start": 3.44,
+  "end": 3.76
+ },
+ {
+  "text": "must",
+  "start": 3.76,
+  "end": 4.0
+ },
+ {
+  "text": "match.",
+  "start": 4.0,
+  "end": 4.32
+ },
+ {
+  "text": "Use",
+  "start": 4.48,
+  "end": 4.64
+ },
+ {
+  "text": "standard",
+  "start": 4.64,
+  "end": 5.04
+ },
+ {
+  "text": "for",
+  "start": 5.04,
+  "end": 5.12
+ },
+ {
+  "text": "both",
+  "start": 5.12,
+  "end": 5.44
+ },
+ {
+  "text": "or",
+  "start": 5.44,
+  "end": 5.52
+ },
+ {
+  "text": "FIFO",
+  "start": 5.52,
+  "end": 5.92
+ },
+ {
+  "text": "for",
+  "start": 5.92,
+  "end": 6.0
+ },
+ {
+  "text": "both,",
+  "start": 6.0,
+  "end": 6.4
+ },
+ {
+  "text": "in",
+  "start": 6.48,
+  "end": 6.56
+ },
+ {
+  "text": "the",
+  "start": 6.56,
+  "end": 6.56
+ },
+ {
+  "text": "same",
+  "start": 6.56,
+  "end": 6.88
+ },
+ {
+  "text": "account",
+  "start": 6.88,
+  "end": 7.2
+ },
+ {
+  "text": "and",
+  "start": 7.2,
+  "end": 7.36
+ },
+ {
+  "text": "Region.",
+  "start": 7.36,
+  "end": 7.76
+ }
+]

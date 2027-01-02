@@ -1,0 +1,167 @@
+[
+ {
+  "text": "So",
+  "start": 0.25,
+  "end": 0.438
+ },
+ {
+  "text": "often",
+  "start": 0.438,
+  "end": 0.738
+ },
+ {
+  "text": "the",
+  "start": 0.738,
+  "end": 0.875
+ },
+ {
+  "text": "answer",
+  "start": 0.875,
+  "end": 1.188
+ },
+ {
+  "text": "is",
+  "start": 1.188,
+  "end": 1.325
+ },
+ {
+  "text": "both.",
+  "start": 1.325,
+  "end": 2.0
+ },
+ {
+  "text": "Publish",
+  "start": 2.0,
+  "end": 2.362
+ },
+ {
+  "text": "the",
+  "start": 2.362,
+  "end": 2.475
+ },
+ {
+  "text": "order",
+  "start": 2.475,
+  "end": 2.7
+ },
+ {
+  "text": "to",
+  "start": 2.7,
+  "end": 2.825
+ },
+ {
+  "text": "one",
+  "start": 2.825,
+  "end": 3.05
+ },
+ {
+  "text": "topic,",
+  "start": 3.05,
+  "end": 3.5
+ },
+ {
+  "text": "and",
+  "start": 3.5,
+  "end": 3.625
+ },
+ {
+  "text": "give",
+  "start": 3.625,
+  "end": 3.862
+ },
+ {
+  "text": "shipping,",
+  "start": 3.862,
+  "end": 4.275
+ },
+ {
+  "text": "email",
+  "start": 4.275,
+  "end": 4.725
+ },
+ {
+  "text": "and",
+  "start": 4.725,
+  "end": 4.85
+ },
+ {
+  "text": "analytics",
+  "start": 4.85,
+  "end": 5.35
+ },
+ {
+  "text": "each",
+  "start": 5.35,
+  "end": 5.575
+ },
+ {
+  "text": "their",
+  "start": 5.575,
+  "end": 5.75
+ },
+ {
+  "text": "own",
+  "start": 5.75,
+  "end": 5.963
+ },
+ {
+  "text": "queue.",
+  "start": 5.963,
+  "end": 6.75
+ },
+ {
+  "text": "If",
+  "start": 6.75,
+  "end": 6.925
+ },
+ {
+  "text": "analytics",
+  "start": 6.925,
+  "end": 7.45
+ },
+ {
+  "text": "goes",
+  "start": 7.45,
+  "end": 7.7
+ },
+ {
+  "text": "down,",
+  "start": 7.7,
+  "end": 8.062
+ },
+ {
+  "text": "its",
+  "start": 8.062,
+  "end": 8.25
+ },
+ {
+  "text": "messages",
+  "start": 8.25,
+  "end": 8.713
+ },
+ {
+  "text": "wait,",
+  "start": 8.713,
+  "end": 9.012
+ },
+ {
+  "text": "and",
+  "start": 9.012,
+  "end": 9.137
+ },
+ {
+  "text": "shipping",
+  "start": 9.137,
+  "end": 9.525
+ },
+ {
+  "text": "never",
+  "start": 9.525,
+  "end": 9.775
+ },
+ {
+  "text": "notices.",
+  "start": 9.775,
+  "end": 10.825
+ }
+]

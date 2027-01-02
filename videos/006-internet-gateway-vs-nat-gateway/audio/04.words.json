@@ -1,0 +1,292 @@
+[
+ {
+  "text": "Which",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "one?",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "text": "If",
+  "start": 0.64,
+  "end": 0.72
+ },
+ {
+  "text": "the",
+  "start": 0.72,
+  "end": 0.8
+ },
+ {
+  "text": "internet",
+  "start": 0.8,
+  "end": 1.12
+ },
+ {
+  "text": "must",
+  "start": 1.12,
+  "end": 1.36
+ },
+ {
+  "text": "reach",
+  "start": 1.36,
+  "end": 1.44
+ },
+ {
+  "text": "a",
+  "start": 1.44,
+  "end": 1.52
+ },
+ {
+  "text": "server",
+  "start": 1.52,
+  "end": 1.76
+ },
+ {
+  "text": "directly,",
+  "start": 1.76,
+  "end": 2.16
+ },
+ {
+  "text": "use",
+  "start": 2.32,
+  "end": 2.56
+ },
+ {
+  "text": "an",
+  "start": 2.56,
+  "end": 2.64
+ },
+ {
+  "text": "internet",
+  "start": 2.64,
+  "end": 2.88
+ },
+ {
+  "text": "gateway",
+  "start": 2.88,
+  "end": 3.28
+ },
+ {
+  "text": "and",
+  "start": 3.28,
+  "end": 3.52
+ },
+ {
+  "text": "give",
+  "start": 3.52,
+  "end": 3.68
+ },
+ {
+  "text": "the",
+  "start": 3.68,
+  "end": 3.68
+ },
+ {
+  "text": "server",
+  "start": 3.68,
+  "end": 4.0
+ },
+ {
+  "text": "a",
+  "start": 4.0,
+  "end": 4.08
+ },
+ {
+  "text": "public",
+  "start": 4.08,
+  "end": 4.32
+ },
+ {
+  "text": "IP.",
+  "start": 4.32,
+  "end": 4.64
+ },
+ {
+  "text": "There's",
+  "start": 4.8,
+  "end": 4.96
+ },
+ {
+  "text": "no",
+  "start": 4.96,
+  "end": 5.04
+ },
+ {
+  "text": "charge",
+  "start": 5.04,
+  "end": 5.36
+ },
+ {
+  "text": "for",
+  "start": 5.36,
+  "end": 5.44
+ },
+ {
+  "text": "the",
+  "start": 5.44,
+  "end": 5.52
+ },
+ {
+  "text": "gateway",
+  "start": 5.52,
+  "end": 5.76
+ },
+ {
+  "text": "itself.",
+  "start": 5.76,
+  "end": 6.24
+ },
+ {
+  "text": "If",
+  "start": 6.24,
+  "end": 6.4
+ },
+ {
+  "text": "a",
+  "start": 6.4,
+  "end": 6.4
+ },
+ {
+  "text": "private",
+  "start": 6.4,
+  "end": 6.72
+ },
+ {
+  "text": "server",
+  "start": 6.72,
+  "end": 6.96
+ },
+ {
+  "text": "only",
+  "start": 7.04,
+  "end": 7.2
+ },
+ {
+  "text": "needs",
+  "start": 7.2,
+  "end": 7.36
+ },
+ {
+  "text": "to",
+  "start": 7.36,
+  "end": 7.44
+ },
+ {
+  "text": "reach",
+  "start": 7.44,
+  "end": 7.6
+ },
+ {
+  "text": "out,",
+  "start": 7.6,
+  "end": 7.84
+ },
+ {
+  "text": "add",
+  "start": 8.0,
+  "end": 8.16
+ },
+ {
+  "text": "a",
+  "start": 8.24,
+  "end": 8.24
+ },
+ {
+  "text": "NAT",
+  "start": 8.24,
+  "end": 8.48
+ },
+ {
+  "text": "gateway.",
+  "start": 8.48,
+  "end": 8.88
+ },
+ {
+  "text": "Keep",
+  "start": 8.96,
+  "end": 9.12
+ },
+ {
+  "text": "the",
+  "start": 9.12,
+  "end": 9.2
+ },
+ {
+  "text": "internet",
+  "start": 9.2,
+  "end": 9.52
+ },
+ {
+  "text": "gateway",
+  "start": 9.52,
+  "end": 9.76
+ },
+ {
+  "text": "too.",
+  "start": 9.76,
+  "end": 10.0
+ },
+ {
+  "text": "You",
+  "start": 10.16,
+  "end": 10.32
+ },
+ {
+  "text": "pay",
+  "start": 10.32,
+  "end": 10.48
+ },
+ {
+  "text": "for",
+  "start": 10.48,
+  "end": 10.56
+ },
+ {
+  "text": "the",
+  "start": 10.56,
+  "end": 10.64
+ },
+ {
+  "text": "NAT",
+  "start": 10.64,
+  "end": 10.88
+ },
+ {
+  "text": "gateway",
+  "start": 10.88,
+  "end": 11.12
+ },
+ {
+  "text": "by",
+  "start": 11.12,
+  "end": 11.28
+ },
+ {
+  "text": "the",
+  "start": 11.28,
+  "end": 11.36
+ },
+ {
+  "text": "hour",
+  "start": 11.36,
+  "end": 11.68
+ },
+ {
+  "text": "and",
+  "start": 11.84,
+  "end": 12.08
+ },
+ {
+  "text": "the",
+  "start": 12.08,
+  "end": 12.16
+ },
+ {
+  "text": "gigabyte.",
+  "start": 12.16,
+  "end": 12.48
+ }
+]

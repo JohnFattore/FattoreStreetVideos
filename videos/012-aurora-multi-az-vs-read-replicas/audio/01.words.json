@@ -1,0 +1,122 @@
+[
+ {
+  "text": "Aurora",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "text": "Multi",
+  "start": 0.4,
+  "end": 0.72
+ },
+ {
+  "text": "AZ",
+  "start": 0.72,
+  "end": 0.96
+ },
+ {
+  "text": "and",
+  "start": 1.2,
+  "end": 1.36
+ },
+ {
+  "text": "read",
+  "start": 1.36,
+  "end": 1.6
+ },
+ {
+  "text": "replicas.",
+  "start": 1.6,
+  "end": 2.16
+ },
+ {
+  "text": "Do",
+  "start": 2.24,
+  "end": 2.32
+ },
+ {
+  "text": "you",
+  "start": 2.32,
+  "end": 2.4
+ },
+ {
+  "text": "need",
+  "start": 2.4,
+  "end": 2.64
+ },
+ {
+  "text": "both?",
+  "start": 2.64,
+  "end": 2.88
+ },
+ {
+  "text": "On",
+  "start": 3.12,
+  "end": 3.2
+ },
+ {
+  "text": "RDS,",
+  "start": 3.28,
+  "end": 3.84
+ },
+ {
+  "text": "they're",
+  "start": 3.84,
+  "end": 3.92
+ },
+ {
+  "text": "usually",
+  "start": 3.92,
+  "end": 4.32
+ },
+ {
+  "text": "two",
+  "start": 4.32,
+  "end": 4.48
+ },
+ {
+  "text": "copies.",
+  "start": 4.48,
+  "end": 4.96
+ },
+ {
+  "text": "On",
+  "start": 5.12,
+  "end": 5.28
+ },
+ {
+  "text": "Aurora,",
+  "start": 5.28,
+  "end": 5.76
+ },
+ {
+  "text": "one",
+  "start": 5.84,
+  "end": 6.08
+ },
+ {
+  "text": "replica",
+  "start": 6.08,
+  "end": 6.48
+ },
+ {
+  "text": "can",
+  "start": 6.48,
+  "end": 6.64
+ },
+ {
+  "text": "do",
+  "start": 6.64,
+  "end": 6.72
+ },
+ {
+  "text": "both",
+  "start": 6.72,
+  "end": 6.96
+ },
+ {
+  "text": "jobs.",
+  "start": 6.96,
+  "end": 7.36
+ }
+]

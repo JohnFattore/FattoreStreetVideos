@@ -1,0 +1,407 @@
+[
+ {
+  "text": "With",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "EventBridge,",
+  "start": 0.16,
+  "end": 0.72
+ },
+ {
+  "text": "events",
+  "start": 0.88,
+  "end": 1.2
+ },
+ {
+  "text": "are",
+  "start": 1.2,
+  "end": 1.28
+ },
+ {
+  "text": "already",
+  "start": 1.36,
+  "end": 1.68
+ },
+ {
+  "text": "arriving.",
+  "start": 1.68,
+  "end": 2.16
+ },
+ {
+  "text": "Many",
+  "start": 2.32,
+  "end": 2.64
+ },
+ {
+  "text": "AWS",
+  "start": 2.64,
+  "end": 3.12
+ },
+ {
+  "text": "services",
+  "start": 3.12,
+  "end": 3.52
+ },
+ {
+  "text": "send",
+  "start": 3.52,
+  "end": 3.84
+ },
+ {
+  "text": "them",
+  "start": 3.84,
+  "end": 3.92
+ },
+ {
+  "text": "on",
+  "start": 3.92,
+  "end": 4.0
+ },
+ {
+  "text": "their",
+  "start": 4.0,
+  "end": 4.08
+ },
+ {
+  "text": "own.",
+  "start": 4.16,
+  "end": 4.4
+ },
+ {
+  "text": "Say",
+  "start": 4.56,
+  "end": 4.88
+ },
+ {
+  "text": "an",
+  "start": 4.88,
+  "end": 4.96
+ },
+ {
+  "text": "EC2",
+  "start": 5.04,
+  "end": 5.6
+ },
+ {
+  "text": "instance",
+  "start": 5.6,
+  "end": 5.92
+ },
+ {
+  "text": "stops.",
+  "start": 5.92,
+  "end": 6.4
+ },
+ {
+  "text": "That",
+  "start": 6.56,
+  "end": 6.8
+ },
+ {
+  "text": "event",
+  "start": 6.8,
+  "end": 7.12
+ },
+ {
+  "text": "arrives",
+  "start": 7.12,
+  "end": 7.52
+ },
+ {
+  "text": "on",
+  "start": 7.52,
+  "end": 7.52
+ },
+ {
+  "text": "your",
+  "start": 7.52,
+  "end": 7.68
+ },
+ {
+  "text": "default",
+  "start": 7.68,
+  "end": 8.0
+ },
+ {
+  "text": "event",
+  "start": 8.0,
+  "end": 8.32
+ },
+ {
+  "text": "bus.",
+  "start": 8.32,
+  "end": 8.64
+ },
+ {
+  "text": "You",
+  "start": 8.8,
+  "end": 8.96
+ },
+ {
+  "text": "write",
+  "start": 8.96,
+  "end": 9.12
+ },
+ {
+  "text": "a",
+  "start": 9.12,
+  "end": 9.12
+ },
+ {
+  "text": "rule",
+  "start": 9.12,
+  "end": 9.44
+ },
+ {
+  "text": "that",
+  "start": 9.44,
+  "end": 9.6
+ },
+ {
+  "text": "picks",
+  "start": 9.6,
+  "end": 9.76
+ },
+ {
+  "text": "it",
+  "start": 9.76,
+  "end": 9.84
+ },
+ {
+  "text": "out",
+  "start": 9.84,
+  "end": 10.08
+ },
+ {
+  "text": "and",
+  "start": 10.08,
+  "end": 10.16
+ },
+ {
+  "text": "sends",
+  "start": 10.16,
+  "end": 10.48
+ },
+ {
+  "text": "it",
+  "start": 10.48,
+  "end": 10.56
+ },
+ {
+  "text": "to",
+  "start": 10.56,
+  "end": 10.64
+ },
+ {
+  "text": "a",
+  "start": 10.64,
+  "end": 10.72
+ },
+ {
+  "text": "Lambda",
+  "start": 10.72,
+  "end": 10.96
+ },
+ {
+  "text": "function.",
+  "start": 10.96,
+  "end": 11.36
+ },
+ {
+  "text": "If",
+  "start": 11.52,
+  "end": 11.68
+ },
+ {
+  "text": "no",
+  "start": 11.68,
+  "end": 11.84
+ },
+ {
+  "text": "rule",
+  "start": 11.84,
+  "end": 12.08
+ },
+ {
+  "text": "matches",
+  "start": 12.08,
+  "end": 12.4
+ },
+ {
+  "text": "an",
+  "start": 12.4,
+  "end": 12.48
+ },
+ {
+  "text": "event,",
+  "start": 12.48,
+  "end": 12.8
+ },
+ {
+  "text": "it",
+  "start": 12.96,
+  "end": 13.12
+ },
+ {
+  "text": "goes",
+  "start": 13.12,
+  "end": 13.44
+ },
+ {
+  "text": "nowhere.",
+  "start": 13.44,
+  "end": 13.84
+ },
+ {
+  "text": "You",
+  "start": 14.0,
+  "end": 14.24
+ },
+ {
+  "text": "didn't",
+  "start": 14.24,
+  "end": 14.48
+ },
+ {
+  "text": "announce",
+  "start": 14.48,
+  "end": 14.8
+ },
+ {
+  "text": "any",
+  "start": 14.88,
+  "end": 15.04
+ },
+ {
+  "text": "of",
+  "start": 15.04,
+  "end": 15.2
+ },
+ {
+  "text": "this.",
+  "start": 15.2,
+  "end": 15.44
+ },
+ {
+  "text": "You",
+  "start": 15.6,
+  "end": 15.84
+ },
+ {
+  "text": "chose",
+  "start": 15.84,
+  "end": 16.16
+ },
+ {
+  "text": "what",
+  "start": 16.16,
+  "end": 16.32
+ },
+ {
+  "text": "to",
+  "start": 16.4,
+  "end": 16.4
+ },
+ {
+  "text": "react",
+  "start": 16.4,
+  "end": 16.72
+ },
+ {
+  "text": "to.",
+  "start": 16.8,
+  "end": 16.88
+ },
+ {
+  "text": "Your",
+  "start": 17.12,
+  "end": 17.28
+ },
+ {
+  "text": "own",
+  "start": 17.36,
+  "end": 17.52
+ },
+ {
+  "text": "apps",
+  "start": 17.52,
+  "end": 17.76
+ },
+ {
+  "text": "can",
+  "start": 17.76,
+  "end": 17.92
+ },
+ {
+  "text": "send",
+  "start": 17.92,
+  "end": 18.08
+ },
+ {
+  "text": "events",
+  "start": 18.08,
+  "end": 18.4
+ },
+ {
+  "text": "too,",
+  "start": 18.4,
+  "end": 18.72
+ },
+ {
+  "text": "and",
+  "start": 18.88,
+  "end": 19.2
+ },
+ {
+  "text": "once",
+  "start": 19.28,
+  "end": 19.52
+ },
+ {
+  "text": "connected,",
+  "start": 19.52,
+  "end": 20.0
+ },
+ {
+  "text": "partner",
+  "start": 20.16,
+  "end": 20.48
+ },
+ {
+  "text": "apps",
+  "start": 20.48,
+  "end": 20.72
+ },
+ {
+  "text": "send",
+  "start": 20.72,
+  "end": 20.96
+ },
+ {
+  "text": "theirs",
+  "start": 20.96,
+  "end": 21.2
+ },
+ {
+  "text": "to",
+  "start": 21.28,
+  "end": 21.36
+ },
+ {
+  "text": "a",
+  "start": 21.36,
+  "end": 21.36
+ },
+ {
+  "text": "separate",
+  "start": 21.36,
+  "end": 21.68
+ },
+ {
+  "text": "bus.",
+  "start": 21.68,
+  "end": 22.08
+ }
+]

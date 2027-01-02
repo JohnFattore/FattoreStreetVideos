@@ -1,0 +1,207 @@
+[
+ {
+  "text": "And",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "here's",
+  "start": 0.32,
+  "end": 0.56
+ },
+ {
+  "text": "a",
+  "start": 0.56,
+  "end": 0.64
+ },
+ {
+  "text": "trap.",
+  "start": 0.64,
+  "end": 0.88
+ },
+ {
+  "text": "Your",
+  "start": 1.04,
+  "end": 1.12
+ },
+ {
+  "text": "app",
+  "start": 1.2,
+  "end": 1.36
+ },
+ {
+  "text": "is",
+  "start": 1.36,
+  "end": 1.44
+ },
+ {
+  "text": "packaged",
+  "start": 1.44,
+  "end": 1.76
+ },
+ {
+  "text": "as",
+  "start": 1.84,
+  "end": 1.92
+ },
+ {
+  "text": "a",
+  "start": 1.92,
+  "end": 1.92
+ },
+ {
+  "text": "container",
+  "start": 1.92,
+  "end": 2.24
+ },
+ {
+  "text": "image,",
+  "start": 2.24,
+  "end": 2.56
+ },
+ {
+  "text": "so",
+  "start": 2.64,
+  "end": 2.72
+ },
+ {
+  "text": "it",
+  "start": 2.72,
+  "end": 2.88
+ },
+ {
+  "text": "has",
+  "start": 2.88,
+  "end": 3.04
+ },
+ {
+  "text": "to",
+  "start": 3.04,
+  "end": 3.12
+ },
+ {
+  "text": "be",
+  "start": 3.12,
+  "end": 3.2
+ },
+ {
+  "text": "Fargate,",
+  "start": 3.2,
+  "end": 3.52
+ },
+ {
+  "text": "right?",
+  "start": 3.52,
+  "end": 3.84
+ },
+ {
+  "text": "No.",
+  "start": 4.0,
+  "end": 4.32
+ },
+ {
+  "text": "Lambda",
+  "start": 4.4,
+  "end": 4.8
+ },
+ {
+  "text": "can",
+  "start": 4.8,
+  "end": 4.96
+ },
+ {
+  "text": "run",
+  "start": 4.96,
+  "end": 5.12
+ },
+ {
+  "text": "container",
+  "start": 5.12,
+  "end": 5.44
+ },
+ {
+  "text": "images",
+  "start": 5.44,
+  "end": 5.76
+ },
+ {
+  "text": "too,",
+  "start": 5.76,
+  "end": 6.0
+ },
+ {
+  "text": "if",
+  "start": 6.0,
+  "end": 6.08
+ },
+ {
+  "text": "they're",
+  "start": 6.08,
+  "end": 6.24
+ },
+ {
+  "text": "built",
+  "start": 6.24,
+  "end": 6.4
+ },
+ {
+  "text": "for",
+  "start": 6.4,
+  "end": 6.56
+ },
+ {
+  "text": "it.",
+  "start": 6.56,
+  "end": 6.72
+ },
+ {
+  "text": "Look",
+  "start": 6.88,
+  "end": 7.04
+ },
+ {
+  "text": "at",
+  "start": 7.04,
+  "end": 7.04
+ },
+ {
+  "text": "how",
+  "start": 7.04,
+  "end": 7.2
+ },
+ {
+  "text": "the",
+  "start": 7.2,
+  "end": 7.2
+ },
+ {
+  "text": "work",
+  "start": 7.2,
+  "end": 7.44
+ },
+ {
+  "text": "runs,",
+  "start": 7.44,
+  "end": 7.84
+ },
+ {
+  "text": "not",
+  "start": 7.92,
+  "end": 8.24
+ },
+ {
+  "text": "how",
+  "start": 8.24,
+  "end": 8.32
+ },
+ {
+  "text": "it's",
+  "start": 8.32,
+  "end": 8.4
+ },
+ {
+  "text": "packaged.",
+  "start": 8.4,
+  "end": 8.8
+ }
+]

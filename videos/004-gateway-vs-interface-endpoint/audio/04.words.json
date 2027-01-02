@@ -1,0 +1,192 @@
+[
+ {
+  "text": "Which",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "one?",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "text": "For",
+  "start": 0.56,
+  "end": 0.72
+ },
+ {
+  "text": "S3",
+  "start": 0.72,
+  "end": 1.12
+ },
+ {
+  "text": "or",
+  "start": 1.2,
+  "end": 1.28
+ },
+ {
+  "text": "DynamoDB",
+  "start": 1.28,
+  "end": 1.92
+ },
+ {
+  "text": "from",
+  "start": 1.92,
+  "end": 2.08
+ },
+ {
+  "text": "inside",
+  "start": 2.08,
+  "end": 2.4
+ },
+ {
+  "text": "the",
+  "start": 2.4,
+  "end": 2.48
+ },
+ {
+  "text": "VPC,",
+  "start": 2.48,
+  "end": 2.96
+ },
+ {
+  "text": "pick",
+  "start": 3.12,
+  "end": 3.2
+ },
+ {
+  "text": "the",
+  "start": 3.2,
+  "end": 3.28
+ },
+ {
+  "text": "gateway",
+  "start": 3.28,
+  "end": 3.52
+ },
+ {
+  "text": "endpoint.",
+  "start": 3.6,
+  "end": 3.92
+ },
+ {
+  "text": "There's",
+  "start": 4.08,
+  "end": 4.24
+ },
+ {
+  "text": "no",
+  "start": 4.24,
+  "end": 4.4
+ },
+ {
+  "text": "extra",
+  "start": 4.4,
+  "end": 4.64
+ },
+ {
+  "text": "charge.",
+  "start": 4.64,
+  "end": 5.04
+ },
+ {
+  "text": "For",
+  "start": 5.12,
+  "end": 5.2
+ },
+ {
+  "text": "many",
+  "start": 5.2,
+  "end": 5.44
+ },
+ {
+  "text": "other",
+  "start": 5.44,
+  "end": 5.6
+ },
+ {
+  "text": "services,",
+  "start": 5.6,
+  "end": 6.08
+ },
+ {
+  "text": "or",
+  "start": 6.24,
+  "end": 6.32
+ },
+ {
+  "text": "from",
+  "start": 6.32,
+  "end": 6.48
+ },
+ {
+  "text": "on",
+  "start": 6.48,
+  "end": 6.64
+ },
+ {
+  "text": "premises,",
+  "start": 6.64,
+  "end": 7.04
+ },
+ {
+  "text": "pick",
+  "start": 7.28,
+  "end": 7.36
+ },
+ {
+  "text": "an",
+  "start": 7.36,
+  "end": 7.44
+ },
+ {
+  "text": "interface",
+  "start": 7.44,
+  "end": 7.84
+ },
+ {
+  "text": "endpoint.",
+  "start": 7.84,
+  "end": 8.16
+ },
+ {
+  "text": "You",
+  "start": 8.32,
+  "end": 8.4
+ },
+ {
+  "text": "pay",
+  "start": 8.4,
+  "end": 8.56
+ },
+ {
+  "text": "by",
+  "start": 8.56,
+  "end": 8.64
+ },
+ {
+  "text": "the",
+  "start": 8.64,
+  "end": 8.8
+ },
+ {
+  "text": "hour",
+  "start": 8.8,
+  "end": 9.12
+ },
+ {
+  "text": "and",
+  "start": 9.2,
+  "end": 9.28
+ },
+ {
+  "text": "the",
+  "start": 9.28,
+  "end": 9.36
+ },
+ {
+  "text": "gigabyte.",
+  "start": 9.36,
+  "end": 9.75
+ }
+]

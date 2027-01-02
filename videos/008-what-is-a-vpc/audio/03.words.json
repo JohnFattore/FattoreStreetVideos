@@ -1,0 +1,527 @@
+[
+ {
+  "text": "Those",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "addresses",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "text": "come",
+  "start": 0.48,
+  "end": 0.64
+ },
+ {
+  "text": "from",
+  "start": 0.64,
+  "end": 0.8
+ },
+ {
+  "text": "a",
+  "start": 0.8,
+  "end": 0.8
+ },
+ {
+  "text": "range,",
+  "start": 0.8,
+  "end": 1.2
+ },
+ {
+  "text": "called",
+  "start": 1.28,
+  "end": 1.44
+ },
+ {
+  "text": "a",
+  "start": 1.52,
+  "end": 1.52
+ },
+ {
+  "text": "CIDR",
+  "start": 1.52,
+  "end": 1.76
+ },
+ {
+  "text": "block.",
+  "start": 1.76,
+  "end": 2.08
+ },
+ {
+  "text": "Say",
+  "start": 2.24,
+  "end": 2.4
+ },
+ {
+  "text": "yours",
+  "start": 2.4,
+  "end": 2.72
+ },
+ {
+  "text": "is",
+  "start": 2.72,
+  "end": 2.8
+ },
+ {
+  "text": "ten",
+  "start": 2.8,
+  "end": 3.12
+ },
+ {
+  "text": "dot",
+  "start": 3.12,
+  "end": 3.28
+ },
+ {
+  "text": "zero",
+  "start": 3.28,
+  "end": 3.6
+ },
+ {
+  "text": "dot",
+  "start": 3.6,
+  "end": 3.84
+ },
+ {
+  "text": "zero",
+  "start": 3.84,
+  "end": 4.08
+ },
+ {
+  "text": "dot",
+  "start": 4.08,
+  "end": 4.32
+ },
+ {
+  "text": "zero,",
+  "start": 4.32,
+  "end": 4.64
+ },
+ {
+  "text": "slash",
+  "start": 4.64,
+  "end": 5.04
+ },
+ {
+  "text": "sixteen.",
+  "start": 5.04,
+  "end": 5.52
+ },
+ {
+  "text": "The",
+  "start": 5.76,
+  "end": 5.84
+ },
+ {
+  "text": "address",
+  "start": 5.84,
+  "end": 6.16
+ },
+ {
+  "text": "part",
+  "start": 6.16,
+  "end": 6.4
+ },
+ {
+  "text": "is",
+  "start": 6.4,
+  "end": 6.48
+ },
+ {
+  "text": "four",
+  "start": 6.48,
+  "end": 6.72
+ },
+ {
+  "text": "numbers,",
+  "start": 6.72,
+  "end": 7.12
+ },
+ {
+  "text": "eight",
+  "start": 7.28,
+  "end": 7.52
+ },
+ {
+  "text": "bits",
+  "start": 7.52,
+  "end": 7.76
+ },
+ {
+  "text": "each.",
+  "start": 7.84,
+  "end": 8.08
+ },
+ {
+  "text": "Slash",
+  "start": 8.24,
+  "end": 8.64
+ },
+ {
+  "text": "sixteen",
+  "start": 8.64,
+  "end": 9.2
+ },
+ {
+  "text": "means",
+  "start": 9.36,
+  "end": 9.6
+ },
+ {
+  "text": "the",
+  "start": 9.6,
+  "end": 9.68
+ },
+ {
+  "text": "first",
+  "start": 9.68,
+  "end": 9.92
+ },
+ {
+  "text": "sixteen",
+  "start": 9.92,
+  "end": 10.32
+ },
+ {
+  "text": "bits",
+  "start": 10.32,
+  "end": 10.48
+ },
+ {
+  "text": "are",
+  "start": 10.48,
+  "end": 10.56
+ },
+ {
+  "text": "fixed.",
+  "start": 10.56,
+  "end": 10.96
+ },
+ {
+  "text": "That's",
+  "start": 11.04,
+  "end": 11.2
+ },
+ {
+  "text": "the",
+  "start": 11.2,
+  "end": 11.28
+ },
+ {
+  "text": "first",
+  "start": 11.28,
+  "end": 11.6
+ },
+ {
+  "text": "two",
+  "start": 11.6,
+  "end": 11.68
+ },
+ {
+  "text": "numbers.",
+  "start": 11.68,
+  "end": 12.08
+ },
+ {
+  "text": "The",
+  "start": 12.24,
+  "end": 12.32
+ },
+ {
+  "text": "last",
+  "start": 12.32,
+  "end": 12.56
+ },
+ {
+  "text": "two",
+  "start": 12.56,
+  "end": 12.64
+ },
+ {
+  "text": "are",
+  "start": 12.72,
+  "end": 12.72
+ },
+ {
+  "text": "free",
+  "start": 12.72,
+  "end": 12.88
+ },
+ {
+  "text": "to",
+  "start": 12.96,
+  "end": 12.96
+ },
+ {
+  "text": "change,",
+  "start": 12.96,
+  "end": 13.36
+ },
+ {
+  "text": "which",
+  "start": 13.52,
+  "end": 13.68
+ },
+ {
+  "text": "gives",
+  "start": 13.68,
+  "end": 13.92
+ },
+ {
+  "text": "you",
+  "start": 13.92,
+  "end": 13.92
+ },
+ {
+  "text": "65,536",
+  "start": 13.92,
+  "end": 14.88
+ },
+ {
+  "text": "addresses.",
+  "start": 15.92,
+  "end": 16.48
+ },
+ {
+  "text": "Now",
+  "start": 16.64,
+  "end": 16.96
+ },
+ {
+  "text": "take",
+  "start": 16.96,
+  "end": 17.2
+ },
+ {
+  "text": "ten",
+  "start": 17.2,
+  "end": 17.44
+ },
+ {
+  "text": "dot",
+  "start": 17.44,
+  "end": 17.68
+ },
+ {
+  "text": "zero",
+  "start": 17.68,
+  "end": 18.0
+ },
+ {
+  "text": "dot",
+  "start": 18.0,
+  "end": 18.24
+ },
+ {
+  "text": "one",
+  "start": 18.24,
+  "end": 18.64
+ },
+ {
+  "text": "dot",
+  "start": 18.64,
+  "end": 18.88
+ },
+ {
+  "text": "zero,",
+  "start": 18.88,
+  "end": 19.28
+ },
+ {
+  "text": "slash",
+  "start": 19.36,
+  "end": 19.76
+ },
+ {
+  "text": "twenty",
+  "start": 19.84,
+  "end": 20.08
+ },
+ {
+  "text": "four.",
+  "start": 20.08,
+  "end": 20.48
+ },
+ {
+  "text": "Twenty",
+  "start": 20.56,
+  "end": 20.8
+ },
+ {
+  "text": "four",
+  "start": 20.8,
+  "end": 21.04
+ },
+ {
+  "text": "bits",
+  "start": 21.04,
+  "end": 21.28
+ },
+ {
+  "text": "is",
+  "start": 21.28,
+  "end": 21.44
+ },
+ {
+  "text": "three",
+  "start": 21.44,
+  "end": 21.6
+ },
+ {
+  "text": "numbers,",
+  "start": 21.6,
+  "end": 22.0
+ },
+ {
+  "text": "so",
+  "start": 22.16,
+  "end": 22.4
+ },
+ {
+  "text": "only",
+  "start": 22.4,
+  "end": 22.56
+ },
+ {
+  "text": "the",
+  "start": 22.56,
+  "end": 22.72
+ },
+ {
+  "text": "last",
+  "start": 22.72,
+  "end": 22.96
+ },
+ {
+  "text": "one",
+  "start": 22.96,
+  "end": 23.04
+ },
+ {
+  "text": "is",
+  "start": 23.04,
+  "end": 23.2
+ },
+ {
+  "text": "free.",
+  "start": 23.2,
+  "end": 23.44
+ },
+ {
+  "text": "That's",
+  "start": 23.6,
+  "end": 23.84
+ },
+ {
+  "text": "just",
+  "start": 23.84,
+  "end": 24.0
+ },
+ {
+  "text": "256",
+  "start": 24.0,
+  "end": 24.48
+ },
+ {
+  "text": "addresses.",
+  "start": 24.96,
+  "end": 25.515
+ },
+ {
+  "text": "The",
+  "start": 25.815,
+  "end": 25.895
+ },
+ {
+  "text": "more",
+  "start": 25.895,
+  "end": 26.055
+ },
+ {
+  "text": "bits",
+  "start": 26.055,
+  "end": 26.295
+ },
+ {
+  "text": "you",
+  "start": 26.295,
+  "end": 26.295
+ },
+ {
+  "text": "fix,",
+  "start": 26.295,
+  "end": 26.695
+ },
+ {
+  "text": "the",
+  "start": 26.855,
+  "end": 26.935
+ },
+ {
+  "text": "fewer",
+  "start": 26.935,
+  "end": 27.095
+ },
+ {
+  "text": "addresses",
+  "start": 27.175,
+  "end": 27.575
+ },
+ {
+  "text": "are",
+  "start": 27.575,
+  "end": 27.655
+ },
+ {
+  "text": "left.",
+  "start": 27.655,
+  "end": 27.975
+ },
+ {
+  "text": "So",
+  "start": 28.135,
+  "end": 28.295
+ },
+ {
+  "text": "a",
+  "start": 28.295,
+  "end": 28.295
+ },
+ {
+  "text": "bigger",
+  "start": 28.295,
+  "end": 28.535
+ },
+ {
+  "text": "slash",
+  "start": 28.535,
+  "end": 28.855
+ },
+ {
+  "text": "number",
+  "start": 28.855,
+  "end": 29.015
+ },
+ {
+  "text": "means",
+  "start": 29.015,
+  "end": 29.335
+ },
+ {
+  "text": "a",
+  "start": 29.335,
+  "end": 29.415
+ },
+ {
+  "text": "smaller",
+  "start": 29.415,
+  "end": 29.735
+ },
+ {
+  "text": "range.",
+  "start": 29.735,
+  "end": 30.135
+ }
+]
