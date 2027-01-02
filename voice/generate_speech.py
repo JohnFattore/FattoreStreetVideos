@@ -18,6 +18,7 @@ import soundfile as sf
 import backends
 from backends import LISTENER_RATE, SAMPLE_RATE, Align, Word
 from check_script import check, report
+from matching import CAPTIONED, comparable
 from script_text import PAUSE, TAKE, parse_segments, written
 
 STYLE = "Speak in a calm, even, matter-of-fact tone at a steady pace, like a clear technical narrator."
@@ -30,32 +31,12 @@ LEVEL_SECONDS = 0.5  # how far around each moment loudness is averaged: shorter 
 MAX_BOOST_DB = 12.0  # most a quiet stretch is raised, so breaths and noise aren't blown up
 PEAK = 0.89  # about -1 dB: the loudest a sample may be
 MAX_TAKES = 3  # readings of a line before giving up on a match
-MAX_TOKENS = 4096  # longest reading, over five minutes; the voice makes about 12 tokens a second
+# The voice sometimes misses its stopping point and keeps going, so a reading is cut off well past the script's
+# length. Video 016 took 1.2 tokens a character, and the slowest video about 1.4.
+TOKENS_PER_CHARACTER = 2
+TOKENS_PER_SECOND = 12.5  # of the voice's audio
+MAX_TOKENS = 4096  # longest reading of any script, over five minutes
 EDGE_SECONDS = 0.04  # kept on each side of trimmed speech, so soft consonants aren't clipped
-ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
-TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
-# Whisper writes "30" for "thirty". Spacing is dropped when comparing, so 21 is "twentyone".
-DIGITS = {str(n): ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "") for n in range(100)}
-SOUNDS_LIKE = {"rights": "writes", "queue": "q", "queues": "qs", "sin": "syn"}  # Whisper's spelling of words that sound exactly like the script's
-CAPTIONED = {"cider": "CIDR"}  # words respelled so the voice says them right; captions show the real spelling
-ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")  # "10.0.0.0"
-THOUSANDS = re.compile(r"\$(\d{1,3}),000\b(?!,)")  # "$3,000"
-
-
-def comparable(text: str) -> str:
-    """Reduce text to its bare letters, so only a real difference in what was said counts.
-
-    Spacing is dropped because nobody can hear it: Whisper writes "onto" for "on to".
-    It also writes "10.0.0.0/16" for "ten dot zero dot zero dot zero, slash sixteen", and "CIDR" for "cider",
-    and "$3,000" for "three thousand dollars".
-    """
-    text = ADDRESS.sub(lambda match: match.group().replace(".", " dot "), text.lower())
-    text = THOUSANDS.sub(r"\1 thousand dollars", text)
-    text = re.sub(r"/(?=\d)", " slash ", text)
-    for respelled, name in CAPTIONED.items():
-        text = re.sub(rf"\b{name.lower()}\b", respelled, text)
-    words = re.sub(r"[^a-z0-9 ]", "", re.sub(r"[-\u2013\u2014]", " ", text)).split()
-    return "".join(DIGITS.get(word, SOUNDS_LIKE.get(word, word)) for word in words)
 
 
 def resample(audio: np.ndarray) -> np.ndarray:
@@ -208,8 +189,16 @@ def main() -> None:
             sys.exit(f"error: {len(waiting)} line(s) not matched to the script in {MAX_TAKES} takes. No audio was replaced.")
         reading = min(first_take.get(key, 0) + tries[key] for key in waiting)
         script = " ".join(lines.values())
-        with backend.voice(args.voice, STYLE, TEMPERATURE, MAX_TOKENS) as speak:
+        max_tokens = min(MAX_TOKENS, round(len(script) * TOKENS_PER_CHARACTER))
+        with backend.voice(args.voice, STYLE, TEMPERATURE, max_tokens) as speak:
             audio = speak(script, reading * 10000 + 1)  # the same script gives the same reading, on the same runtime
+        if len(audio) / SAMPLE_RATE * TOKENS_PER_SECOND > max_tokens - 5:  # a few short, in case the last ones make no sound
+            # Not aligned: the script isn't all of what was said, and audio this long overfills the PC's card.
+            print(f"take {reading + 1}: the voice ran on past the script and was cut off at {len(audio) / SAMPLE_RATE:.0f}s")
+            for key in waiting:
+                if first_take.get(key, 0) + tries[key] == reading:
+                    tries[key] += 1
+            continue
         with backend.aligner() as aligner:
             clips = dict(zip(lines, cut(audio, list(lines.values()), align(aligner, audio, script, 0.0))))
         with backend.listener() as listen:

@@ -58,6 +58,9 @@ uv run --project voice python voice/generate_speech.py videos/001-sqs-vs-sns
 - Says "cider" but captions it "CIDR" (`CAPTIONED` in the script). A cue in `scenes.json` uses the
   caption's spelling.
 - The listen-back check treats "10.0.0.0/16" and "ten dot zero dot zero dot zero, slash sixteen" as the same.
+  Numbers match either way too: "180" and "a hundred and eighty".
+- Cuts a reading off if it runs well past the script's length, because the voice sometimes misses its
+  stopping point and keeps going. That reading is thrown away and counts as one of the tries.
 - `--voice ryan` is the default. Keep it, so every video sounds the same.
 
 ## Check the wording first
