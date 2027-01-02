@@ -1,0 +1,242 @@
+[
+ {
+  "text": "Product",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "photos",
+  "start": 0.32,
+  "end": 0.8
+ },
+ {
+  "text": "are",
+  "start": 0.88,
+  "end": 1.2
+ },
+ {
+  "text": "different,",
+  "start": 1.28,
+  "end": 1.68
+ },
+ {
+  "text": "because",
+  "start": 1.76,
+  "end": 2.16
+ },
+ {
+  "text": "customers",
+  "start": 2.32,
+  "end": 2.8
+ },
+ {
+  "text": "need",
+  "start": 2.8,
+  "end": 3.04
+ },
+ {
+  "text": "them",
+  "start": 3.04,
+  "end": 3.2
+ },
+ {
+  "text": "too.",
+  "start": 3.2,
+  "end": 3.52
+ },
+ {
+  "text": "The",
+  "start": 3.68,
+  "end": 3.76
+ },
+ {
+  "text": "app",
+  "start": 3.84,
+  "end": 4.0
+ },
+ {
+  "text": "stores",
+  "start": 4.0,
+  "end": 4.4
+ },
+ {
+  "text": "each",
+  "start": 4.4,
+  "end": 4.56
+ },
+ {
+  "text": "photo",
+  "start": 4.56,
+  "end": 5.04
+ },
+ {
+  "text": "in",
+  "start": 5.04,
+  "end": 5.2
+ },
+ {
+  "text": "an",
+  "start": 5.2,
+  "end": 5.28
+ },
+ {
+  "text": "S3",
+  "start": 5.36,
+  "end": 5.76
+ },
+ {
+  "text": "bucket,",
+  "start": 5.76,
+  "end": 6.08
+ },
+ {
+  "text": "under",
+  "start": 6.24,
+  "end": 6.48
+ },
+ {
+  "text": "a",
+  "start": 6.48,
+  "end": 6.56
+ },
+ {
+  "text": "name",
+  "start": 6.56,
+  "end": 6.8
+ },
+ {
+  "text": "called",
+  "start": 6.8,
+  "end": 7.12
+ },
+ {
+  "text": "a",
+  "start": 7.2,
+  "end": 7.2
+ },
+ {
+  "text": "key.",
+  "start": 7.2,
+  "end": 7.6
+ },
+ {
+  "text": "To",
+  "start": 7.76,
+  "end": 7.84
+ },
+ {
+  "text": "show",
+  "start": 7.84,
+  "end": 8.0
+ },
+ {
+  "text": "one,",
+  "start": 8.0,
+  "end": 8.32
+ },
+ {
+  "text": "it",
+  "start": 8.48,
+  "end": 8.64
+ },
+ {
+  "text": "gives",
+  "start": 8.64,
+  "end": 8.88
+ },
+ {
+  "text": "a",
+  "start": 8.88,
+  "end": 8.88
+ },
+ {
+  "text": "customer's",
+  "start": 8.88,
+  "end": 9.36
+ },
+ {
+  "text": "browser",
+  "start": 9.36,
+  "end": 9.76
+ },
+ {
+  "text": "a",
+  "start": 9.84,
+  "end": 9.84
+ },
+ {
+  "text": "temporary",
+  "start": 9.84,
+  "end": 10.32
+ },
+ {
+  "text": "link.",
+  "start": 10.32,
+  "end": 10.64
+ },
+ {
+  "text": "The",
+  "start": 10.72,
+  "end": 10.8
+ },
+ {
+  "text": "browser",
+  "start": 10.8,
+  "end": 11.2
+ },
+ {
+  "text": "fetches",
+  "start": 11.2,
+  "end": 11.6
+ },
+ {
+  "text": "the",
+  "start": 11.6,
+  "end": 11.68
+ },
+ {
+  "text": "photo",
+  "start": 11.68,
+  "end": 12.08
+ },
+ {
+  "text": "by",
+  "start": 12.16,
+  "end": 12.32
+ },
+ {
+  "text": "name,",
+  "start": 12.32,
+  "end": 12.64
+ },
+ {
+  "text": "over",
+  "start": 12.8,
+  "end": 12.96
+ },
+ {
+  "text": "the",
+  "start": 12.96,
+  "end": 13.04
+ },
+ {
+  "text": "web,",
+  "start": 13.04,
+  "end": 13.36
+ },
+ {
+  "text": "straight",
+  "start": 13.52,
+  "end": 13.84
+ },
+ {
+  "text": "from",
+  "start": 13.84,
+  "end": 14.24
+ },
+ {
+  "text": "S3.",
+  "start": 14.32,
+  "end": 14.8
+ }
+]

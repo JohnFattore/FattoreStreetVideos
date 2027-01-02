@@ -22,6 +22,7 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [x] 015 [AWS WAF vs Shield](015-aws-waf-vs-shield/idea.md)
 - [x] 016 [SQS standard vs FIFO](016-sqs-standard-vs-fifo/idea.md)
 - [x] 017 [SNS vs EventBridge](017-sns-vs-eventbridge/idea.md)
+- [x] 019 [S3 vs EBS vs EFS](019-s3-vs-ebs-vs-efs/idea.md)
 
 ## Up next
 
@@ -63,6 +64,5 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [ ] SCP vs IAM policy
 
 ### Storage
-- [ ] S3 vs EBS vs EFS
 - [ ] EBS vs instance store
 - [ ] S3 storage classes

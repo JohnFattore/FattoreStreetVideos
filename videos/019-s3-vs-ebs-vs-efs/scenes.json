@@ -1,0 +1,877 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "type": "hook-title",
+      "audio": "audio/01.wav",
+      "durationSeconds": 5.685,
+      "props": {
+        "title": "S3 vs EBS vs EFS",
+        "subtitle": "Who needs the data?",
+        "cues": [
+          "who needs"
+        ],
+        "diagram": {
+          "height": 150,
+          "nodes": [
+            {
+              "id": "a",
+              "kind": "box",
+              "x": 150,
+              "y": 75,
+              "label": "S3",
+              "icon": "bucket",
+              "at": "S3"
+            },
+            {
+              "id": "b",
+              "kind": "box",
+              "x": 450,
+              "y": 75,
+              "label": "EBS",
+              "icon": "disk",
+              "at": "EBS"
+            },
+            {
+              "id": "c",
+              "kind": "box",
+              "x": 750,
+              "y": 75,
+              "label": "EFS",
+              "icon": "folder",
+              "at": "EFS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/02.wav",
+      "durationSeconds": 16.485,
+      "props": {
+        "title": "EBS: one server's disk",
+        "diagram": {
+          "height": 846,
+          "nodes": [
+            {
+              "id": "a0",
+              "kind": "point",
+              "x": 13,
+              "y": 15,
+              "at": "on one server"
+            },
+            {
+              "id": "a1",
+              "kind": "point",
+              "x": 431,
+              "y": 15,
+              "at": "on one server"
+            },
+            {
+              "id": "a2",
+              "kind": "point",
+              "x": 431,
+              "y": 832,
+              "at": "on one server"
+            },
+            {
+              "id": "a3",
+              "kind": "point",
+              "x": 13,
+              "y": 832,
+              "at": "on one server"
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 469,
+              "y": 15,
+              "at": "Then you"
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 887,
+              "y": 15,
+              "at": "Then you"
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 887,
+              "y": 832,
+              "at": "Then you"
+            },
+            {
+              "id": "b3",
+              "kind": "point",
+              "x": 469,
+              "y": 832,
+              "at": "Then you"
+            },
+            {
+              "id": "s1",
+              "kind": "box",
+              "x": 222,
+              "y": 130,
+              "label": "Server 1",
+              "icon": "rack",
+              "at": "one server"
+            },
+            {
+              "id": "s2",
+              "kind": "box",
+              "x": 678,
+              "y": 130,
+              "label": "Server 2",
+              "icon": "rack",
+              "at": "second server"
+            },
+            {
+              "id": "vol",
+              "kind": "box",
+              "x": 222,
+              "y": 440,
+              "label": "EBS volume",
+              "icon": "disk",
+              "at": "Its disk"
+            },
+            {
+              "id": "wall",
+              "kind": "point",
+              "x": 469,
+              "y": 272,
+              "at": "can't attach"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a0",
+              "to": "a1",
+              "at": "on one server"
+            },
+            {
+              "from": "a1",
+              "to": "a2",
+              "at": "on one server"
+            },
+            {
+              "from": "a2",
+              "to": "a3",
+              "at": "on one server"
+            },
+            {
+              "from": "a3",
+              "to": "a0",
+              "at": "on one server"
+            },
+            {
+              "from": "b0",
+              "to": "b1",
+              "at": "Then you"
+            },
+            {
+              "from": "b1",
+              "to": "b2",
+              "at": "Then you"
+            },
+            {
+              "from": "b2",
+              "to": "b3",
+              "at": "Then you"
+            },
+            {
+              "from": "b3",
+              "to": "b0",
+              "at": "Then you"
+            },
+            {
+              "from": "s1",
+              "to": "vol",
+              "at": "Its disk"
+            },
+            {
+              "from": "s2",
+              "to": "wall",
+              "at": "can't attach"
+            }
+          ],
+          "notes": [
+            {
+              "text": "Zone A",
+              "x": 222,
+              "y": -13,
+              "at": "on one server"
+            },
+            {
+              "text": "Zone B",
+              "x": 678,
+              "y": -13,
+              "at": "Then you"
+            },
+            {
+              "text": "Block storage",
+              "x": 222,
+              "y": 520,
+              "at": "EBS"
+            },
+            {
+              "text": "Operating system",
+              "x": 222,
+              "y": 575,
+              "at": "operating system"
+            },
+            {
+              "text": "Database",
+              "x": 222,
+              "y": 630,
+              "at": "database"
+            },
+            {
+              "text": "×",
+              "x": 469,
+              "y": 245,
+              "at": "can't attach+0.35",
+              "tone": "problem"
+            },
+            {
+              "text": "Can't attach",
+              "x": 690,
+              "y": 300,
+              "at": "can't attach+0.35",
+              "tone": "problem"
+            },
+            {
+              "text": "Normally one zone,",
+              "x": 222,
+              "y": 705,
+              "at": "one zone",
+              "tone": "good"
+            },
+            {
+              "text": "one instance",
+              "x": 222,
+              "y": 757,
+              "at": "one instance there",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/03.wav",
+      "durationSeconds": 16.77,
+      "props": {
+        "title": "EFS: folders many servers share",
+        "diagram": {
+          "height": 846,
+          "nodes": [
+            {
+              "id": "a0",
+              "kind": "point",
+              "x": 13,
+              "y": 15,
+              "at": -1
+            },
+            {
+              "id": "a1",
+              "kind": "point",
+              "x": 431,
+              "y": 15,
+              "at": -1
+            },
+            {
+              "id": "a2",
+              "kind": "point",
+              "x": 431,
+              "y": 290,
+              "at": -1
+            },
+            {
+              "id": "a3",
+              "kind": "point",
+              "x": 13,
+              "y": 290,
+              "at": -1
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 469,
+              "y": 15,
+              "at": -1
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 887,
+              "y": 15,
+              "at": -1
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 887,
+              "y": 290,
+              "at": -1
+            },
+            {
+              "id": "b3",
+              "kind": "point",
+              "x": 469,
+              "y": 290,
+              "at": -1
+            },
+            {
+              "id": "s1",
+              "kind": "box",
+              "x": 222,
+              "y": 130,
+              "label": "Server 1",
+              "icon": "rack",
+              "at": -1
+            },
+            {
+              "id": "s2",
+              "kind": "box",
+              "x": 678,
+              "y": 130,
+              "label": "Server 2",
+              "icon": "rack",
+              "at": -1
+            },
+            {
+              "id": "efs",
+              "kind": "box",
+              "x": 450,
+              "y": 530,
+              "label": "EFS",
+              "icon": "folder",
+              "at": "EFS"
+            },
+            {
+              "id": "j1",
+              "kind": "point",
+              "x": 222,
+              "y": 530,
+              "at": "mount it"
+            },
+            {
+              "id": "j2",
+              "kind": "point",
+              "x": 678,
+              "y": 530,
+              "at": "mount it"
+            },
+            {
+              "id": "o1",
+              "kind": "point",
+              "x": 222,
+              "y": 234,
+              "at": 999
+            },
+            {
+              "id": "o2",
+              "kind": "point",
+              "x": 678,
+              "y": 234,
+              "at": 999
+            },
+            {
+              "id": "in",
+              "kind": "point",
+              "x": 325,
+              "y": 530,
+              "at": 999
+            },
+            {
+              "id": "out",
+              "kind": "point",
+              "x": 575,
+              "y": 530,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "a0",
+              "to": "a1",
+              "at": -1
+            },
+            {
+              "from": "a1",
+              "to": "a2",
+              "at": -1
+            },
+            {
+              "from": "a2",
+              "to": "a3",
+              "at": -1
+            },
+            {
+              "from": "a3",
+              "to": "a0",
+              "at": -1
+            },
+            {
+              "from": "b0",
+              "to": "b1",
+              "at": -1
+            },
+            {
+              "from": "b1",
+              "to": "b2",
+              "at": -1
+            },
+            {
+              "from": "b2",
+              "to": "b3",
+              "at": -1
+            },
+            {
+              "from": "b3",
+              "to": "b0",
+              "at": -1
+            },
+            {
+              "from": "s1",
+              "to": "j1",
+              "at": "mount it"
+            },
+            {
+              "from": "j1",
+              "to": "efs",
+              "at": "mount it+0.35"
+            },
+            {
+              "from": "s2",
+              "to": "j2",
+              "at": "mount it"
+            },
+            {
+              "from": "j2",
+              "to": "efs",
+              "at": "mount it+0.35"
+            }
+          ],
+          "messages": [
+            {
+              "from": "o1",
+              "icon": "file",
+              "at": "edits a template",
+              "steps": [
+                {
+                  "at": "template through",
+                  "to": "j1",
+                  "seconds": 0.7
+                },
+                {
+                  "at": "template through+0.7",
+                  "to": "in",
+                  "seconds": 0.5
+                }
+              ]
+            },
+            {
+              "from": "out",
+              "icon": "file",
+              "at": "so it",
+              "steps": [
+                {
+                  "at": "sees the change",
+                  "to": "j2",
+                  "seconds": 0.4
+                },
+                {
+                  "at": "sees the change+0.4",
+                  "to": "o2",
+                  "seconds": 0.6
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Zone A",
+              "x": 222,
+              "y": -13,
+              "at": -1
+            },
+            {
+              "text": "Zone B",
+              "x": 678,
+              "y": -13,
+              "at": -1
+            },
+            {
+              "text": "Page templates",
+              "x": 450,
+              "y": 675,
+              "at": "page templates"
+            },
+            {
+              "text": "File storage",
+              "x": 450,
+              "y": 612,
+              "at": "shared file system"
+            },
+            {
+              "text": "Many Linux",
+              "x": 450,
+              "y": 320,
+              "at": "mount it at once"
+            },
+            {
+              "text": "instances",
+              "x": 450,
+              "y": 372,
+              "at": "mount it at once"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "audio": "audio/04.wav",
+      "durationSeconds": 15.285,
+      "props": {
+        "title": "S3: files by name, over the web",
+        "diagram": {
+          "height": 846,
+          "nodes": [
+            {
+              "id": "a0",
+              "kind": "point",
+              "x": 13,
+              "y": 15,
+              "at": -1
+            },
+            {
+              "id": "a1",
+              "kind": "point",
+              "x": 431,
+              "y": 15,
+              "at": -1
+            },
+            {
+              "id": "a2",
+              "kind": "point",
+              "x": 431,
+              "y": 290,
+              "at": -1
+            },
+            {
+              "id": "a3",
+              "kind": "point",
+              "x": 13,
+              "y": 290,
+              "at": -1
+            },
+            {
+              "id": "b0",
+              "kind": "point",
+              "x": 469,
+              "y": 15,
+              "at": -1
+            },
+            {
+              "id": "b1",
+              "kind": "point",
+              "x": 887,
+              "y": 15,
+              "at": -1
+            },
+            {
+              "id": "b2",
+              "kind": "point",
+              "x": 887,
+              "y": 290,
+              "at": -1
+            },
+            {
+              "id": "b3",
+              "kind": "point",
+              "x": 469,
+              "y": 290,
+              "at": -1
+            },
+            {
+              "id": "s1",
+              "kind": "box",
+              "x": 222,
+              "y": 130,
+              "label": "Server 1",
+              "icon": "rack",
+              "at": -1
+            },
+            {
+              "id": "s2",
+              "kind": "box",
+              "x": 678,
+              "y": 130,
+              "label": "Server 2",
+              "icon": "rack",
+              "at": -1
+            },
+            {
+              "id": "b",
+              "kind": "box",
+              "x": 222,
+              "y": 560,
+              "label": "S3 bucket",
+              "icon": "bucket",
+              "at": "S3"
+            },
+            {
+              "id": "br",
+              "kind": "box",
+              "x": 678,
+              "y": 560,
+              "label": "Browser",
+              "icon": "globe",
+              "at": "customer's browser"
+            },
+            {
+              "id": "o1",
+              "kind": "point",
+              "x": 222,
+              "y": 234,
+              "at": 999
+            },
+            {
+              "id": "btop",
+              "kind": "point",
+              "x": 222,
+              "y": 482,
+              "at": 999
+            },
+            {
+              "id": "bout",
+              "kind": "point",
+              "x": 347,
+              "y": 560,
+              "at": 999
+            },
+            {
+              "id": "brin",
+              "kind": "point",
+              "x": 553,
+              "y": 560,
+              "at": 999
+            },
+            {
+              "id": "lo",
+              "kind": "point",
+              "x": 344,
+              "y": 245,
+              "at": 999
+            },
+            {
+              "id": "brtop",
+              "kind": "point",
+              "x": 604,
+              "y": 490,
+              "at": 999
+            }
+          ],
+          "edges": [
+            {
+              "from": "a0",
+              "to": "a1",
+              "at": -1
+            },
+            {
+              "from": "a1",
+              "to": "a2",
+              "at": -1
+            },
+            {
+              "from": "a2",
+              "to": "a3",
+              "at": -1
+            },
+            {
+              "from": "a3",
+              "to": "a0",
+              "at": -1
+            },
+            {
+              "from": "b0",
+              "to": "b1",
+              "at": -1
+            },
+            {
+              "from": "b1",
+              "to": "b2",
+              "at": -1
+            },
+            {
+              "from": "b2",
+              "to": "b3",
+              "at": -1
+            },
+            {
+              "from": "b3",
+              "to": "b0",
+              "at": -1
+            },
+            {
+              "from": "s1",
+              "to": "b",
+              "at": "S3"
+            },
+            {
+              "from": "s1",
+              "to": "br",
+              "at": "customer's browser",
+              "until": "The browser"
+            },
+            {
+              "from": "b",
+              "to": "br",
+              "at": "The browser"
+            }
+          ],
+          "messages": [
+            {
+              "from": "o1",
+              "icon": "photo",
+              "at": "each photo",
+              "steps": [
+                {
+                  "at": "S3",
+                  "to": "btop",
+                  "seconds": 0.9
+                }
+              ]
+            },
+            {
+              "from": "lo",
+              "icon": "link",
+              "at": "customer's browser",
+              "steps": [
+                {
+                  "at": "temporary link",
+                  "to": "brtop",
+                  "seconds": 0.8
+                }
+              ]
+            },
+            {
+              "from": "bout",
+              "icon": "photo",
+              "at": "fetches",
+              "steps": [
+                {
+                  "at": "fetches the photo+0.3",
+                  "to": "brin",
+                  "seconds": 1.4
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "Zone A",
+              "x": 222,
+              "y": -13,
+              "at": -1
+            },
+            {
+              "text": "Zone B",
+              "x": 678,
+              "y": -13,
+              "at": -1
+            },
+            {
+              "text": "Object storage",
+              "x": 222,
+              "y": 645,
+              "at": "bucket"
+            },
+            {
+              "text": "Key: shoes.jpg",
+              "x": 222,
+              "y": 705,
+              "at": "called a key"
+            },
+            {
+              "text": "Temporary link",
+              "x": 655,
+              "y": 312,
+              "at": "temporary link"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "side-by-side",
+      "audio": "audio/05.wav",
+      "durationSeconds": 14.895,
+      "props": {
+        "left": {
+          "heading": "EBS",
+          "points": [
+            "Choose a size first",
+            "Most volumes charge for all of it"
+          ]
+        },
+        "right": {
+          "heading": "S3 and EFS",
+          "points": [
+            "No size to choose",
+            "Storage charged on what you keep"
+          ]
+        },
+        "cues": [
+          "EBS",
+          "choose a size",
+          "most volumes",
+          "S3",
+          "no size",
+          "storage is charged"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "audio": "audio/06.wav",
+      "durationSeconds": 17.175,
+      "props": {
+        "title": "Which one?",
+        "picks": [
+          {
+            "when": "One server needs a disk",
+            "use": "EBS",
+            "icon": "disk"
+          },
+          {
+            "when": "Many servers share folders",
+            "use": "EFS",
+            "icon": "folder"
+          },
+          {
+            "when": "Files by name, over the web",
+            "use": "S3",
+            "icon": "bucket"
+          }
+        ],
+        "cues": [
+          "one server",
+          "EBS",
+          "many servers",
+          "EFS",
+          "your app",
+          "S3"
+        ]
+      }
+    }
+  ]
+}
