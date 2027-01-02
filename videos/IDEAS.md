@@ -31,10 +31,39 @@ New ideas aren't settled or fact-checked: each one is still worked out with the 
 - [ ] Gateway Load Balancer endpoints
 - [ ] VPC endpoint policies
 - [ ] Private DNS for S3 endpoints
+- [ ] Security group vs network ACL
+- [ ] ALB vs NLB
+- [ ] CloudFront vs Global Accelerator
+- [ ] Public vs private subnet
+- [ ] Route 53 alias vs CNAME
 
 ### Messaging
 - [ ] SQS vs EventBridge
+- [ ] SNS vs EventBridge
+- [ ] SQS vs Kinesis
+- [ ] What is the visibility timeout?
+- [ ] Step Functions vs SQS
 
 ### Compute
+- [ ] ECS task role vs execution role
+- [ ] Lambda reserved vs provisioned concurrency
+- [ ] Spot vs Reserved vs Savings Plans
+- [ ] What is a Lambda cold start?
 
 ### Databases
+- [ ] RDS vs DynamoDB
+- [ ] DynamoDB GSI vs LSI
+- [ ] DynamoDB Query vs Scan
+- [ ] What is ElastiCache?
+
+### Security
+- [ ] IAM role vs IAM user
+- [ ] Identity policy vs resource policy
+- [ ] Secrets Manager vs Parameter Store
+- [ ] GuardDuty vs Inspector vs Macie
+- [ ] SCP vs IAM policy
+
+### Storage
+- [ ] S3 vs EBS vs EFS
+- [ ] EBS vs instance store
+- [ ] S3 storage classes
